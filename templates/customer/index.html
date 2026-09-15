@@ -1,0 +1,2264 @@
+<!doctype html>
+<html lang="km">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>Stor K&C - ផ្សារកសិកម្ម និងអាហារ</title>
+    <link rel="icon" type="image/png" href="/static/images/logo.png">
+    <link rel="apple-touch-icon" href="/static/images/logo.png">
+    <link rel="stylesheet" href="/static/css/customer/group3-style.css?v=brand-kc-1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.9.4/dist/dotlottie-wc.js" type="module"></script>
+    <style>
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .animate-marquee {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee 22s linear infinite;
+        }
+
+        :root {
+            --storkc-primary: #0284C7;
+            --storkc-primary-dark: #0369a1;
+            --storkc-primary-light: #e0f2fe;
+            --storkc-royal-purple: #4318FF;
+            --storkc-purple-dark: #3730a3;
+            --storkc-purple-light: #ede9fe;
+            --storkc-electric-blue: #0075FF;
+            --storkc-amber: #f59e0b;
+            --storkc-red: #ef4444;
+            --storkc-dark: #0f172a;
+            --storkc-card-border: #e2e8f0;
+        }
+
+        html, body {
+            max-width: 100vw !important;
+            overflow-x: hidden !important;
+            box-sizing: border-box;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        /* Top Promo Notification Bar - Electric Blue (bg-blue-600) */
+        .promo-bar {
+            background: #2563eb !important;
+            color: #ffffff !important;
+            font-size: 0.85rem;
+            padding: 8px 0;
+            border-bottom: 1px solid #1d4ed8;
+        }
+
+        .promo-announcement {
+            font-weight: 500;
+        }
+
+        /* Header & Logo */
+        .store-header {
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+
+        .store-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .store-logo img,
+        header img,
+        img[alt="Stor K&C"] {
+            height: 32px !important;
+            max-height: 36px !important;
+            width: auto !important;
+            max-width: 140px !important;
+            object-fit: contain !important;
+            display: inline-block !important;
+        }
+
+        @media (min-width: 768px) {
+            .store-logo img,
+            header img,
+            img[alt="Stor K&C"] {
+                height: 36px !important;
+                max-height: 36px !important;
+            }
+        }
+
+        /* STRICT SVG SIZING: GUARANTEE CART AND HEADER SVGS NEVER EXPAND */
+        header svg,
+        .store-header svg {
+            max-width: 24px !important;
+            max-height: 24px !important;
+            flex-shrink: 0 !important;
+        }
+
+        header a[title="កន្ត្រកទំនិញ"] svg,
+        header .cart-icon-svg {
+            width: 24px !important;
+            height: 24px !important;
+            max-width: 24px !important;
+            max-height: 24px !important;
+            color: #dc2626 !important; /* red-600 */
+            display: block !important;
+            object-fit: contain !important;
+            flex-shrink: 0 !important;
+        }
+
+        header .flex.items-center.justify-between {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            width: 100% !important;
+        }
+
+        header .flex.items-center.gap-3 {
+            display: flex !important;
+            align-items: center !important;
+            gap: 12px !important;
+        }
+
+        header .w-full.flex.items-center {
+            display: flex !important;
+            align-items: center !important;
+            width: 100% !important;
+        }
+
+        /* Khmer24 Modern Header & Search Bar */
+        .k24-header {
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 10px 16px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+
+        .k24-header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1240px;
+            margin: 0 auto 10px;
+        }
+
+        .k24-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .k24-icon-btn {
+            position: relative;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #334155;
+            text-decoration: none;
+            font-size: 1.05rem;
+            transition: all 0.2s ease;
+        }
+
+        .k24-icon-btn:hover {
+            background: #f0fdf4;
+            color: var(--storkc-primary);
+            border-color: #bbf7d0;
+        }
+
+        .k24-cart-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: var(--storkc-red);
+            color: #fff;
+            font-size: 0.68rem;
+            font-weight: 700;
+            min-width: 18px;
+            height: 18px;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 3px;
+        }
+
+        /* Full-width Search Bar with Location Selector */
+        .k24-search-wrapper {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .k24-search-bar {
+            display: flex;
+            align-items: center;
+            background: #ffffff;
+            border: 2px solid #15803d;
+            border-radius: 9999px;
+            padding: 2px 4px 2px 12px;
+            box-shadow: 0 3px 12px rgba(21, 128, 61, 0.08);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .k24-search-bar:focus-within {
+            border-color: #166534;
+            box-shadow: 0 4px 16px rgba(21, 128, 61, 0.2);
+        }
+
+        .k24-location-picker {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #15803d;
+            font-weight: 700;
+            font-size: 0.84rem;
+            flex-shrink: 0;
+        }
+
+        .k24-location-picker select {
+            border: none;
+            outline: none;
+            background: transparent;
+            color: #0f172a;
+            font-weight: 700;
+            font-size: 0.84rem;
+            cursor: pointer;
+            padding-right: 2px;
+        }
+
+        .k24-search-divider {
+            width: 1px;
+            height: 20px;
+            background: #cbd5e1;
+            margin: 0 8px;
+            flex-shrink: 0;
+        }
+
+        .k24-search-field {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .k24-search-field input {
+            width: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            padding: 7px 4px;
+            font-size: 0.88rem;
+            color: #0f172a;
+        }
+
+        .k24-search-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #15803d, #16a34a);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(21,128,61,0.3);
+            transition: transform 0.15s;
+        }
+
+        .k24-search-btn:active {
+            transform: scale(0.92);
+        }
+
+        /* 2. Khmer24 Multi-Category 4-Column Grid */
+        .k24-category-section {
+            margin: 14px 0 20px;
+            padding: 0 2px;
+        }
+
+        .k24-grid-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px 6px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 14px 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        @media (min-width: 900px) {
+            .k24-grid-container {
+                grid-template-columns: repeat(8, 1fr);
+            }
+        }
+
+        .k24-cat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 6px 2px;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .k24-cat-item:hover {
+            background: #f8fafc;
+            transform: translateY(-2px);
+        }
+
+        .k24-cat-item.active .k24-cat-icon {
+            transform: scale(1.08);
+            box-shadow: 0 4px 12px rgba(21, 128, 61, 0.35);
+            border-color: #15803d;
+        }
+
+        .k24-cat-item.active .k24-cat-title {
+            color: #15803d;
+            font-weight: 800;
+        }
+
+        .k24-cat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.45rem;
+            border: 1.5px solid transparent;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+
+        .icon-all { background: #f1f5f9; color: #334155; border-color: #e2e8f0; }
+        .icon-food { background: #ffedd5; border-color: #fed7aa; }
+        .icon-agri { background: #dcfce7; border-color: #bbf7d0; }
+        .icon-fert { background: #e0e7ff; border-color: #c7d2fe; }
+        .icon-guide { background: #fef3c7; border-color: #fde68a; }
+        .icon-seed { background: #ecfdf5; border-color: #a7f3d0; }
+        .icon-delivery { background: #dbeafe; border-color: #bfdbfe; }
+        .icon-promo { background: #fee2e2; border-color: #fecaca; }
+
+        .k24-cat-title {
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: #334155;
+            text-align: center;
+            line-height: 1.25;
+            white-space: normal;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* 3. Product Feed Cards (Khmer24 Style) */
+        .k24-card {
+            background: #ffffff !important;
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 12px !important;
+            overflow: hidden !important;
+            display: flex !important;
+            flex-direction: column !important;
+            position: relative !important;
+            transition: transform 0.2s, box-shadow 0.2s !important;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03) !important;
+        }
+
+        .k24-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.07) !important;
+            border-color: #cbd5e1 !important;
+        }
+
+        .k24-card-img-wrap {
+            position: relative !important;
+            width: 100% !important;
+            aspect-ratio: 1 / 1 !important;
+            overflow: hidden !important;
+            background: #f8fafc;
+        }
+
+        .k24-card-img-wrap img {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+            transition: transform 0.3s ease;
+        }
+
+        .k24-card:hover .k24-card-img-wrap img {
+            transform: scale(1.05);
+        }
+
+        .k24-badge {
+            position: absolute;
+            top: 7px;
+            left: 7px;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 0.68rem;
+            font-weight: 800;
+            color: #ffffff;
+            z-index: 3;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+        }
+
+        .badge-hot { background: linear-gradient(135deg, #dc2626, #f97316); }
+        .badge-new { background: linear-gradient(135deg, #15803d, #22c55e); }
+        .badge-discount { background: #dc2626; }
+
+        .k24-card-fav-btn {
+            position: absolute;
+            top: 7px;
+            right: 7px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(4px);
+            border: 1px solid #e2e8f0;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            cursor: pointer;
+            z-index: 3;
+            transition: all 0.2s;
+        }
+
+        .k24-card-fav-btn.active {
+            color: #dc2626;
+            background: #ffffff;
+        }
+
+        .k24-card-fav-btn:hover {
+            transform: scale(1.1);
+            color: #dc2626;
+        }
+
+        .k24-card-info {
+            padding: 8px 8px 4px !important;
+            display: flex !important;
+            flex-direction: column !important;
+            flex-grow: 1 !important;
+        }
+
+        .k24-card-title {
+            font-size: 0.85rem !important;
+            font-weight: 700 !important;
+            color: #0f172a !important;
+            line-height: 1.35 !important;
+            margin: 0 0 4px !important;
+            display: -webkit-box !important;
+            -webkit-line-clamp: 2 !important;
+            -webkit-box-orient: vertical !important;
+            overflow: hidden !important;
+            min-height: 36px !important;
+        }
+
+        .k24-card-price-row {
+            display: flex !important;
+            align-items: baseline !important;
+            gap: 3px !important;
+            margin-bottom: 4px !important;
+            flex-wrap: wrap !important;
+        }
+
+        .k24-price-usd {
+            font-size: 0.98rem !important;
+            font-weight: 800 !important;
+            color: #15803d !important;
+        }
+
+        .k24-price-riel {
+            font-size: 0.74rem !important;
+            font-weight: 700 !important;
+            color: #dc2626 !important;
+        }
+
+        .k24-unit {
+            font-size: 0.7rem !important;
+            color: #64748b !important;
+            font-weight: 600 !important;
+        }
+
+        .k24-card-meta {
+            display: flex !important;
+            align-items: center !important;
+            gap: 4px !important;
+            font-size: 0.73rem !important;
+            color: #64748b !important;
+            margin-top: auto !important;
+            padding-top: 3px !important;
+        }
+
+        .k24-loc {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            font-weight: 600;
+            color: #475569;
+        }
+
+        .k24-loc i {
+            color: #15803d;
+            font-size: 0.73rem;
+        }
+
+        .k24-dot { color: #cbd5e1; }
+        .k24-time { color: #94a3b8; }
+
+        .k24-safety-tag {
+            margin-top: 4px;
+            font-size: 0.68rem;
+            color: #b91c1c;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            padding: 2px 5px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .k24-card-actions {
+            display: flex !important;
+            gap: 5px !important;
+            padding: 5px 8px 8px !important;
+            background: #ffffff !important;
+        }
+
+        .k24-btn-detail {
+            flex: 1;
+            min-height: 30px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #334155;
+            border-radius: 6px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .k24-btn-detail:hover {
+            background: #f1f5f9;
+            border-color: #94a3b8;
+        }
+
+        .k24-btn-cart {
+            flex: 1.2;
+            min-height: 30px;
+            border: none;
+            background: linear-gradient(135deg, #4318FF, #0284C7);
+            color: #ffffff;
+            border-radius: 6px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(67, 24, 255, 0.25);
+            transition: all 0.15s ease;
+        }
+
+        .k24-btn-cart:hover { background: linear-gradient(135deg, #3730a3, #0369a1); }
+        .k24-btn-cart:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* 4. Bottom Navigation Bar (Khmer24 Mobile Style) */
+        .k24-bottom-nav {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            body.customer-body {
+                padding-bottom: 72px !important;
+            }
+
+            .k24-bottom-nav {
+                display: flex;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                height: 60px;
+                background: #ffffff;
+                border-top: 1px solid #e2e8f0;
+                z-index: 1000;
+                align-items: center;
+                justify-content: space-around;
+                box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.06);
+                padding: 0 4px max(0px, env(safe-area-inset-bottom));
+            }
+
+            .k24-nav-tab {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                flex: 1;
+                height: 100%;
+                color: #64748b;
+                text-decoration: none;
+                font-size: 0.7rem;
+                font-weight: 600;
+                gap: 3px;
+                background: none;
+                border: none;
+                cursor: pointer;
+                transition: color 0.15s;
+            }
+
+            .k24-nav-tab i {
+                font-size: 1.15rem;
+            }
+
+            .k24-nav-tab.active,
+            .k24-nav-tab:hover {
+                color: #0284C7;
+                font-weight: 700;
+            }
+
+            .k24-nav-post-btn {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                flex: 1;
+                background: none;
+                border: none;
+                cursor: pointer;
+                position: relative;
+                text-decoration: none;
+            }
+
+            .post-btn-circle {
+                width: 50px;
+                height: 50px;
+                border-radius: 50%;
+                background: linear-gradient(135deg, #4318FF 0%, #0284C7 100%);
+                color: #ffffff;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.35rem;
+                box-shadow: 0 6px 16px rgba(67, 24, 255, 0.45);
+                border: 3.5px solid #ffffff;
+                margin-top: -24px;
+                transition: transform 0.2s;
+            }
+
+            .k24-nav-post-btn:active .post-btn-circle {
+                transform: scale(0.92);
+            }
+
+            .k24-nav-post-btn span {
+                font-size: 0.7rem;
+                font-weight: 800;
+                color: #15803d;
+                margin-top: 2px;
+            }
+
+            body.customer-body .mobile-cart-bar {
+                bottom: 68px !important;
+                z-index: 999 !important;
+            }
+        }
+
+        /* 1. Top Announcement Bar (Full-width subtle gradient) */
+        .promo-bar,
+        body.customer-body .promo-bar {
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            width: 100% !important;
+            max-width: 100vw !important;
+            min-height: 30px !important;
+            height: auto !important;
+            background: linear-gradient(to right, #1d4ed8, #3730a3) !important; /* bg-gradient-to-r from-blue-700 to-indigo-800 */
+            color: #ffffff !important;
+            font-size: 0.75rem !important; /* text-xs */
+            font-weight: 500 !important;
+            padding: 6px 16px !important; /* py-1.5 px-4 */
+            box-sizing: border-box !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+        }
+
+        .promo-bar .promo-announcement {
+            overflow: hidden !important;
+            white-space: nowrap !important;
+            text-overflow: ellipsis !important;
+        }
+
+        @media (max-width: 767px) {
+            .nav-bar,
+            body.customer-body .nav-bar {
+                display: none !important;
+            }
+        }
+
+        /* Clean Header Baseline */
+        .store-header {
+            box-sizing: border-box;
+            overflow: visible !important;
+        }
+
+        .header-left {
+            display: flex !important;
+            align-items: center !important;
+            min-width: 0 !important;
+            flex-shrink: 1 !important;
+        }
+
+        .store-logo {
+            display: flex !important;
+            align-items: center !important;
+            gap: 8px !important;
+            text-decoration: none !important;
+            min-width: 0 !important;
+        }
+
+        .store-logo img {
+            height: 40px !important;
+            max-height: 48px !important;
+            width: auto !important;
+            object-fit: contain !important;
+            display: block !important;
+            cursor: pointer !important;
+        }
+
+        @media (min-width: 768px) {
+            .store-logo img {
+                height: 48px !important;
+                max-height: 56px !important;
+            }
+        }
+
+        .k24-header-actions {
+            display: flex !important;
+            align-items: center !important;
+            gap: 12px !important; /* gap-3 */
+            flex-shrink: 0 !important;
+        }
+
+        .location-btn-header {
+            display: none !important;
+        }
+
+        .mobile-search-trigger {
+            display: none !important;
+        }
+
+        .k24-icon-btn.header-cart-link,
+        .k24-icon-btn {
+            width: 32px !important;
+            height: 32px !important;
+            border-radius: 9999px !important;
+            background: #f3f4f6 !important;
+            border: 1px solid #e5e7eb !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            color: #374151 !important;
+            font-size: 0.85rem !important;
+            cursor: pointer !important;
+            position: relative !important;
+            text-decoration: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            flex-shrink: 0 !important;
+            transition: all 0.15s ease !important;
+        }
+
+        .k24-icon-btn:hover {
+            background: #ede9fe !important;
+            color: #4318FF !important;
+            border-color: #c7d2fe !important;
+        }
+
+        .k24-cart-badge {
+            position: absolute !important;
+            top: -4px !important;
+            right: -4px !important;
+            background: #4318FF !important;
+            color: #ffffff !important;
+            font-size: 0.65rem !important;
+            font-weight: 700 !important;
+            min-width: 16px !important;
+            height: 16px !important;
+            border-radius: 9999px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            padding: 0 3px !important;
+            border: 1.5px solid #ffffff !important;
+            line-height: 1 !important;
+        }
+
+        /* Profile Avatar & Account Menu */
+        .header-user-slot,
+        #userActions,
+        .account-menu {
+            position: relative !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: auto !important;
+            height: auto !important;
+            background: transparent !important;
+            border: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            box-shadow: none !important;
+        }
+
+        .account-trigger {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 6px !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            background: transparent !important;
+            border: none !important;
+            cursor: pointer !important;
+            outline: none !important;
+            min-height: unset !important;
+            line-height: 1 !important;
+        }
+
+        /* Circular Avatar Icon: w-8 h-8 rounded-full gradient text-white flex items-center justify-center font-bold text-sm */
+        .account-trigger .avatar,
+        .header-user-slot .avatar,
+        .user-avatar-circle {
+            width: 32px !important; /* w-8 = 32px */
+            height: 32px !important; /* h-8 = 32px */
+            border-radius: 9999px !important; /* rounded-full */
+            background: linear-gradient(135deg, #4318FF, #0284C7) !important;
+            color: #ffffff !important; /* text-white */
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            font-weight: 700 !important; /* font-bold */
+            font-size: 0.875rem !important; /* text-sm */
+            text-transform: uppercase !important;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15) !important;
+            flex-shrink: 0 !important;
+            border: 1.5px solid #ffffff !important;
+            object-fit: cover !important;
+            cursor: pointer !important;
+        }
+
+        /* On mobile: Hide user text and chevron arrow */
+        .account-user-name,
+        .account-chevron {
+            display: none !important;
+        }
+
+        /* Account Dropdown (Floating Menu) */
+        .account-dropdown {
+            position: absolute !important;
+            top: calc(100% + 8px) !important;
+            right: 0 !important;
+            left: auto !important;
+            z-index: 1000 !important;
+            min-width: 170px !important;
+            background: #ffffff !important;
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 12px !important;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
+            padding: 6px !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+            transform: translateY(6px) !important;
+            transition: opacity 0.15s ease, transform 0.15s ease !important;
+        }
+
+        .account-menu.open .account-dropdown {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+            pointer-events: auto !important;
+        }
+
+        @media (max-width: 767px) {
+            .account-menu:hover:not(.open) .account-dropdown {
+                opacity: 0 !important;
+                pointer-events: none !important;
+                transform: translateY(6px) !important;
+            }
+        }
+
+        .account-dropdown a {
+            display: flex !important;
+            align-items: center !important;
+            gap: 8px !important;
+            padding: 8px 12px !important;
+            font-size: 0.84rem !important;
+            font-weight: 600 !important;
+            color: #334155 !important;
+            text-decoration: none !important;
+            border-radius: 8px !important;
+            transition: background 0.15s, color 0.15s !important;
+            white-space: nowrap !important;
+        }
+
+        .account-dropdown a i {
+            font-size: 0.85rem !important;
+            color: #64748b !important;
+            width: 16px !important;
+            text-align: center !important;
+        }
+
+        .account-dropdown a:hover {
+            background: #f1f5f9 !important;
+            color: #15803d !important;
+        }
+
+        .account-dropdown a:hover i {
+            color: #15803d !important;
+        }
+
+        .account-dropdown a#logoutBtn {
+            color: #dc2626 !important;
+            border-top: 1px solid #f1f5f9 !important;
+            margin-top: 4px !important;
+            padding-top: 8px !important;
+        }
+
+        .account-dropdown a#logoutBtn i {
+            color: #dc2626 !important;
+        }
+
+        .account-dropdown a#logoutBtn:hover {
+            background: #fef2f2 !important;
+            color: #b91c1c !important;
+        }
+
+        /* ROW 2: Full-Width Search Bar */
+        .k24-search-wrapper {
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+            padding: 2px 12px 8px !important; /* px-3 py-1.5 */
+            margin: 0 !important;
+        }
+
+        .k24-search-bar {
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            background: #f3f4f6 !important; /* bg-gray-100 */
+            border: 1px solid #e5e7eb !important; /* border border-gray-200 */
+            border-radius: 9999px !important; /* rounded-full */
+            padding: 2px 4px 2px 10px !important;
+            width: 100% !important;
+            height: 38px !important;
+            box-sizing: border-box !important;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+            transition: all 0.2s ease !important;
+        }
+
+        .k24-search-bar:focus-within {
+            background: #ffffff !important;
+            border-color: #15803d !important;
+            box-shadow: 0 0 0 2px rgba(21, 128, 61, 0.15) !important;
+        }
+
+        .k24-location-picker {
+            display: flex !important;
+            align-items: center !important;
+            gap: 4px !important;
+            color: #15803d !important;
+            font-weight: 700 !important;
+            font-size: 0.8rem !important;
+            flex-shrink: 0 !important;
+            cursor: pointer !important;
+        }
+
+        .k24-location-picker i {
+            font-size: 0.82rem !important;
+            color: #15803d !important;
+        }
+
+        .k24-location-picker select {
+            border: none !important;
+            background: transparent !important;
+            color: #0f172a !important;
+            font-weight: 700 !important;
+            font-size: 0.8rem !important;
+            outline: none !important;
+            cursor: pointer !important;
+            padding: 0 !important;
+            max-width: 72px !important;
+        }
+
+        .k24-search-divider {
+            width: 1px !important;
+            height: 18px !important;
+            background: #cbd5e1 !important;
+            margin: 0 8px !important;
+            flex-shrink: 0 !important;
+        }
+
+        .k24-search-field {
+            flex: 1 !important;
+            min-width: 0 !important;
+        }
+
+        .k24-search-field input {
+            width: 100% !important;
+            border: none !important;
+            background: transparent !important;
+            outline: none !important;
+            font-size: 0.82rem !important;
+            color: #0f172a !important;
+            padding: 4px 0 !important;
+        }
+
+        .k24-search-btn {
+            width: 32px !important;
+            height: 32px !important;
+            border-radius: 50% !important; /* rounded-full */
+            background: linear-gradient(135deg, #4318FF, #0284C7) !important;
+            color: #ffffff !important;
+            border: none !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            cursor: pointer !important;
+            flex-shrink: 0 !important;
+            font-size: 0.82rem !important;
+            transition: background 0.15s, transform 0.15s !important;
+        }
+
+        .k24-search-btn:hover {
+            background: linear-gradient(135deg, #3730a3, #0369a1) !important;
+        }
+
+        .k24-search-btn:active {
+            transform: scale(0.92) !important;
+        }
+
+        /* 3. Hide Top Duplicate Category Bar */
+        .category-bar-wrapper,
+        body.customer-body .category-bar-wrapper {
+            display: none !important;
+        }
+
+        /* 4. Responsive Page Container & 12-Column Grid Layout */
+        @media (max-width: 767px) {
+            .page-container,
+            body.customer-body .page-container {
+                display: flex !important;
+                flex-direction: column !important;
+                width: 100% !important;
+                max-width: 100vw !important;
+                margin: 0 !important;
+                padding: 4px 12px 76px !important;
+                gap: 10px !important;
+                box-sizing: border-box !important;
+                overflow-x: hidden !important;
+            }
+
+            /* Strictly hide desktop sidebar and stray bullet items on mobile */
+            .sidebar-categories,
+            aside.sidebar-categories,
+            body.customer-body .sidebar-categories,
+            .desktop-only-sidebar,
+            .category-sidebar-card,
+            #sidebarCategoryNav,
+            .sidebar-cat-btn {
+                display: none !important;
+                visibility: hidden !important;
+                height: 0 !important;
+                min-height: 0 !important;
+                max-height: 0 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                border: none !important;
+                overflow: hidden !important;
+                pointer-events: none !important;
+            }
+
+            .main-content,
+            body.customer-body .main-content {
+                width: 100% !important;
+                min-width: 0 !important;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .page-container,
+            body.customer-body .page-container {
+                display: grid !important;
+                grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+                gap: 1.5rem !important; /* md:gap-6 */
+                max-width: 80rem !important; /* max-w-7xl */
+                margin-left: auto !important;
+                margin-right: auto !important;
+                padding: 1rem 1.5rem 3rem !important;
+                box-sizing: border-box !important;
+            }
+
+            .sidebar-categories,
+            aside.sidebar-categories,
+            body.customer-body .sidebar-categories {
+                display: block !important;
+                grid-column: span 3 / span 3 !important;
+                width: 100% !important;
+            }
+
+            .main-content,
+            body.customer-body .main-content {
+                grid-column: span 9 / span 9 !important;
+                width: 100% !important;
+                min-width: 0 !important;
+            }
+        }
+
+        /* Sidebar styles (used when visible on desktop) */
+        .sidebar-card {
+            background: #ffffff !important;
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 12px !important;
+            overflow: hidden !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03) !important;
+        }
+
+        .sidebar-card .category-header {
+            padding: 12px 14px 10px !important;
+            border-bottom: 1px solid #f1f5f9 !important;
+            background: #fafafa !important;
+        }
+
+        .sidebar-card .category-header h3 {
+            margin: 0 !important;
+            font-size: 0.92rem !important;
+            font-weight: 700 !important;
+            color: #0f172a !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 7px !important;
+        }
+
+        .sidebar-category-nav {
+            display: flex !important;
+            flex-direction: column !important;
+            padding: 6px 8px !important;
+            gap: 2px !important;
+        }
+
+        .sidebar-cat-btn {
+            display: flex !important;
+            align-items: center !important;
+            gap: 8px !important;
+            padding: 8px 10px !important;
+            border: none !important;
+            background: transparent !important;
+            border-radius: 8px !important;
+            color: #334155 !important;
+            font-size: 0.85rem !important;
+            font-weight: 600 !important;
+            width: 100% !important;
+            text-align: left !important;
+            cursor: pointer !important;
+            transition: all 0.15s ease !important;
+        }
+
+        .sidebar-cat-btn:hover {
+            background: #f1f5f9 !important;
+            color: #15803d !important;
+        }
+
+        .sidebar-cat-btn.active {
+            background: #f0fdf4 !important;
+            color: #15803d !important;
+            font-weight: 700 !important;
+        }
+
+        .sidebar-cat-btn .cat-bullet {
+            width: 5px !important;
+            height: 5px !important;
+            border-radius: 50% !important;
+            background: #cbd5e1 !important;
+            transition: background 0.15s !important;
+            flex-shrink: 0 !important;
+        }
+
+        .sidebar-cat-btn.active .cat-bullet {
+            background: #15803d !important;
+        }
+
+        .sidebar-card.speed-panel {
+            padding: 14px !important;
+        }
+
+        .sidebar-card.speed-panel h3 {
+            margin: 0 0 10px 0 !important;
+            font-size: 0.92rem !important;
+            font-weight: 700 !important;
+            color: #0f172a !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 7px !important;
+        }
+
+        .speed-options {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 6px !important;
+        }
+
+        .speed-btn {
+            display: flex !important;
+            align-items: center !important;
+            gap: 8px !important;
+            padding: 7px 10px !important;
+            border: 1px solid #e2e8f0 !important;
+            background: #ffffff !important;
+            border-radius: 6px !important;
+            color: #475569 !important;
+            font-size: 0.82rem !important;
+            font-weight: 600 !important;
+            cursor: pointer !important;
+            transition: all 0.15s ease !important;
+        }
+
+        .speed-btn:hover {
+            background: #ede9fe !important;
+            border-color: #a5b4fc !important;
+            color: #4318FF !important;
+        }
+
+        .speed-btn.active {
+            background: linear-gradient(135deg, #4318FF, #0284C7) !important;
+            border-color: #4318FF !important;
+            color: #ffffff !important;
+            font-weight: 700 !important;
+        }
+
+        .speed-btn.active i {
+            color: #ffffff !important;
+        }
+
+        .sidebar-card.delivery-panel {
+            padding: 14px !important;
+            background: #ede9fe !important;
+            border: 1px solid #c7d2fe !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 12px !important;
+        }
+
+        .delivery-icon-wrap {
+            width: 40px !important;
+            height: 40px !important;
+            border-radius: 10px !important;
+            background: linear-gradient(135deg, #4318FF, #0284C7) !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            font-size: 1.1rem !important;
+            color: #ffffff !important;
+            flex-shrink: 0 !important;
+        }
+
+        .delivery-panel h4 {
+            margin: 0 0 2px !important;
+            font-size: 0.88rem !important;
+            font-weight: 700 !important;
+            color: #4318FF !important;
+        }
+
+        .delivery-panel p {
+            margin: 0 0 6px !important;
+            font-size: 0.78rem !important;
+            color: #4c1d95 !important;
+        }
+
+        .delivery-panel a {
+            color: #0284C7 !important;
+            font-weight: 700 !important;
+            font-size: 0.8rem !important;
+            text-decoration: none !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 4px !important;
+        }
+
+        /* 5. Polished Hero Banner (Modern aspect ratio: w-full h-48 md:h-56 rounded-2xl overflow-hidden shadow-sm my-3) */
+        .home-banner-slider,
+        body.customer-body .home-banner-slider {
+            width: 100% !important;
+            height: 12rem !important; /* h-48 = 192px */
+            border-radius: 16px !important; /* rounded-2xl */
+            overflow: hidden !important;
+            position: relative !important;
+            margin: 0 !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08) !important; /* shadow-sm */
+        }
+
+        @media (min-width: 768px) {
+            .home-banner-slider,
+            body.customer-body .home-banner-slider {
+                height: 20rem !important; /* md:h-80 = 320px */
+            }
+        }
+
+        .home-banner-viewport,
+        body.customer-body .home-banner-viewport {
+            width: 100% !important;
+            height: 100% !important;
+            overflow: hidden !important;
+            position: relative !important;
+            border-radius: 16px !important;
+        }
+
+        .home-banner-track,
+        body.customer-body .home-banner-track {
+            height: 100% !important;
+            display: flex !important;
+            transition: transform 420ms cubic-bezier(0.4, 0, 0.2, 1) !important;
+            will-change: transform !important;
+        }
+
+        .home-banner-slide,
+        body.customer-body .home-banner-slide {
+            position: relative !important;
+            min-width: 100% !important;
+            width: 100% !important;
+            height: 100% !important;
+            display: flex !important;
+            color: #ffffff !important;
+            overflow: hidden !important;
+            background: #0f172a !important;
+            text-decoration: none !important;
+        }
+
+        /* Banner image: w-full h-full object-cover object-center */
+        .home-banner-slide img,
+        body.customer-body .home-banner-slide img {
+            position: absolute !important;
+            inset: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+            object-position: center !important;
+        }
+
+        /* Semi-transparent dark gradient overlay at the bottom: bg-gradient-to-t from-black/60 via-black/20 to-transparent */
+        .home-banner-shade,
+        body.customer-body .home-banner-shade {
+            position: absolute !important;
+            inset: 0 !important;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.28) 45%, transparent 100%) !important;
+            z-index: 1 !important;
+            pointer-events: none !important;
+        }
+
+        /* Text/badge positioned inside at the bottom */
+        .home-banner-copy,
+        body.customer-body .home-banner-copy {
+            position: absolute !important;
+            bottom: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            top: auto !important;
+            transform: none !important;
+            padding: 14px 16px 12px !important;
+            max-width: 100% !important;
+            z-index: 2 !important;
+            color: #ffffff !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 4px !important;
+            box-sizing: border-box !important;
+        }
+
+        .home-banner-copy small {
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 4px !important;
+            background: rgba(217, 119, 6, 0.95) !important;
+            color: #ffffff !important;
+            padding: 2px 8px !important;
+            border-radius: 9999px !important;
+            font-size: 0.65rem !important;
+            font-weight: 700 !important;
+            text-transform: uppercase !important;
+            letter-spacing: 0.5px !important;
+            margin-bottom: 1px !important;
+        }
+
+        .home-banner-copy strong {
+            display: block !important;
+            font-size: 1.05rem !important;
+            font-weight: 800 !important;
+            color: #ffffff !important;
+            line-height: 1.25 !important;
+            margin: 0 !important;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7) !important;
+            display: -webkit-box !important;
+            -webkit-line-clamp: 2 !important;
+            -webkit-box-orient: vertical !important;
+            overflow: hidden !important;
+        }
+
+        .home-banner-copy em {
+            display: block !important;
+            font-size: 0.72rem !important;
+            color: #f1f5f9 !important;
+            line-height: 1.2 !important;
+            opacity: 0.95 !important;
+            font-style: normal !important;
+            margin: 0 0 2px 0 !important;
+            display: -webkit-box !important;
+            -webkit-line-clamp: 1 !important;
+            -webkit-box-orient: vertical !important;
+            overflow: hidden !important;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6) !important;
+        }
+
+        .home-banner-cta {
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 4px !important;
+            background: linear-gradient(135deg, #4318FF, #0284C7) !important;
+            color: #ffffff !important;
+            padding: 5px 12px !important;
+            border-radius: 8px !important;
+            font-weight: 700 !important;
+            font-size: 0.75rem !important;
+            box-shadow: 0 2px 6px rgba(67, 24, 255, 0.35) !important;
+            text-decoration: none !important;
+            transition: background 0.2s, transform 0.15s !important;
+        }
+
+        .home-banner-cta:hover {
+            background: linear-gradient(135deg, #3730a3, #0369a1) !important;
+        }
+
+        .home-banner-arrow {
+            width: 28px !important;
+            height: 28px !important;
+            font-size: 0.75rem !important;
+        }
+
+        /* 6. Enhanced 8-Icon Grid (Center-aligned, w-10 h-10 crisp icons, Khmer24 style) */
+        .k24-category-section {
+            margin: 4px 0 16px !important;
+            padding: 0 !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+        }
+
+        .k24-grid-container {
+            display: grid !important;
+            grid-template-columns: repeat(4, 1fr) !important;
+            gap: 8px 6px !important;
+            background: #ffffff !important;
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 16px !important;
+            padding: 10px 6px !important;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03) !important;
+            box-sizing: border-box !important;
+            width: 100% !important;
+        }
+
+        .k24-cat-item {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            padding: 8px 4px !important;
+            border-radius: 12px !important;
+            background: rgba(248, 250, 252, 0.85) !important; /* bg-gray-50/80 */
+            border: 1px solid transparent !important;
+            cursor: pointer !important;
+            transition: all 0.2s ease !important;
+            text-decoration: none !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+        }
+
+        .k24-cat-item:hover {
+            background: #f1f5f9 !important; /* hover:bg-gray-100 */
+            transform: translateY(-2px) !important;
+        }
+
+        .k24-cat-item.active {
+            background: #ede9fe !important;
+            border-color: #c7d2fe !important;
+        }
+
+        .k24-cat-item.active .k24-cat-title {
+            color: #4318FF !important;
+            font-weight: 800 !important;
+        }
+
+        /* Category icons: crisp w-10 h-10 (40px) on mobile */
+        .k24-cat-icon {
+            width: 40px !important;
+            height: 40px !important;
+            border-radius: 12px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            font-size: 1.35rem !important;
+            border: 1px solid transparent !important;
+            transition: all 0.2s ease !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+            margin-bottom: 4px !important;
+            flex-shrink: 0 !important;
+        }
+
+        .k24-cat-item:hover .k24-cat-icon {
+            transform: scale(1.08) !important;
+        }
+
+        .icon-food { background: #ffedd5 !important; border-color: #fed7aa !important; }
+        .icon-agri { background: #dcfce7 !important; border-color: #bbf7d0 !important; }
+        .icon-fert { background: #e0e7ff !important; border-color: #c7d2fe !important; }
+        .icon-guide { background: #fef3c7 !important; border-color: #fde68a !important; }
+        .icon-all { background: #f1f5f9 !important; border-color: #e2e8f0 !important; }
+        .icon-delivery { background: #dbeafe !important; border-color: #bfdbfe !important; }
+        .icon-seed { background: #ecfdf5 !important; border-color: #a7f3d0 !important; }
+        .icon-promo { background: #fee2e2 !important; border-color: #fecaca !important; }
+
+        .k24-cat-title {
+            font-size: 0.72rem !important;
+            font-weight: 700 !important;
+            color: #334155 !important;
+            text-align: center !important;
+            line-height: 1.25 !important;
+            margin: 0 !important;
+            white-space: nowrap !important;
+            overflow: hidden !important;
+            text-overflow: ellipsis !important;
+            max-width: 100% !important;
+            display: block !important;
+        }
+
+        /* Clean Minimal Overrides - Allow Tailwind to control layout */
+        @media (min-width: 768px) {
+            .account-menu:hover .account-dropdown {
+                opacity: 1 !important;
+                transform: translateY(0) !important;
+                pointer-events: auto !important;
+            }
+            .sidebar-categories {
+                position: sticky !important;
+                top: 130px !important;
+                max-height: calc(100vh - 140px) !important;
+                overflow-y: auto !important;
+            }
+        }
+
+        /* Product Card Base */
+        body.customer-body .product-card {
+            border-radius: 16px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        body.customer-body .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px -3px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Hero Banner image cover */
+        .home-banner-slider img {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+            border-radius: 16px !important;
+        }
+
+        @media (max-width: 390px) {
+            body.customer-body .product-grid,
+            #foodGrid,
+            #dealsGrid,
+            #favoriteGrid {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 0.875rem !important;
+            }
+
+            body.customer-body .product-card {
+                display: flex !important;
+                flex-direction: column !important;
+                grid-template-columns: none !important;
+                grid-template-rows: none !important;
+            }
+
+            body.customer-body .product-image {
+                grid-column: auto !important;
+                grid-row: auto !important;
+                width: 100% !important;
+                aspect-ratio: 1 / 1 !important;
+                height: auto !important;
+            }
+        }
+
+        /* Desktop Sidebar Sync */
+        @media (min-width: 769px) {
+            .mobile-category-bar {
+                display: none;
+            }
+        }
+
+        /* Guide Card Extras */
+        .guide-content-card {
+            border-top: 3px solid #15803d !important;
+        }
+
+        .guide-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            z-index: 2;
+        }
+
+        .crop-tag {
+            background: #dcfce7 !important;
+            color: #15803d !important;
+        }
+
+        .animal-tag {
+            background: #fef3c7 !important;
+            color: #b45309 !important;
+        }
+
+        /* Interactive Guide Modal */
+        .guide-reading-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(4px);
+            z-index: 99999;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .guide-reading-modal.active {
+            display: flex;
+        }
+
+        .guide-modal-inner {
+            background: #fff;
+            border-radius: 18px;
+            max-width: 720px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            animation: modalPop 0.25s ease-out;
+        }
+
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .guide-modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: rgba(255,255,255,0.9);
+            border: 1px solid #cbd5e1;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .guide-modal-hero {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+        }
+
+        .guide-modal-body {
+            padding: 24px;
+        }
+
+        .guide-checklist-box {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 10px;
+            padding: 16px;
+            margin: 16px 0;
+        }
+
+        .guide-checklist-box h4 {
+            color: #166534;
+            margin: 0 0 10px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .guide-checklist-box ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .guide-checklist-box li {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            color: #15803d;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .guide-full-text {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #334155;
+            white-space: pre-line;
+        }
+    </style>
+</head>
+<body class="customer-body" aria-busy="true">
+    <div id="homepageInitialLoader" class="homepage-initial-loader" role="status" aria-live="polite" aria-label="កំពុងរៀបចំទំនិញ & ម្ហូបអាហារ" aria-atomic="true">
+        <div class="homepage-loader-card">
+            <span class="homepage-loader-kicker"><i class="fas fa-utensils" style="color: #d97706;"></i> <i class="fas fa-seedling" style="color: #15803d;"></i> Stor K&C</span>
+            <dotlottie-wc class="homepage-loader-animation" src="https://lottie.host/9c4698e6-7669-4358-bca6-a6b8e91571ba/bjTidBZOVb.lottie" autoplay loop></dotlottie-wc>
+            <strong>កំពុងរៀបចំទំនិញ & ម្ហូបអាហារ...</strong>
+            <small>សូមរង់ចាំបន្តិច</small>
+        </div>
+    </div>
+
+<!-- TOP MARQUEE BAR -->
+<div class="w-full bg-blue-700 text-white text-xs py-1.5 px-3 overflow-hidden shadow-sm">
+  <div class="whitespace-nowrap animate-marquee font-medium">
+    Stor K&C | ផ្គត់ផ្គង់ម្ហូបអាហារឆ្ងាញ់ៗ ជី ថ្នាំ ពូជកសិកម្ម និងបច្ចេកទេសដាំដុះ-ចិញ្ចឹមសត្វ | ដឹកជញ្ជូនរហ័សទាន់ចិត្ត ២៥ ខេត្ត/ក្រុង 📞 012 345 678
+  </div>
+</div>
+
+<!-- MAIN MASTER HEADER -->
+<header class="relative w-full bg-white border-b border-gray-100 shadow-sm z-30">
+  <!-- ROW 1: Logo, Desktop Navigation, and Mobile Action Cluster -->
+  <div class="flex items-center justify-between px-4 py-2 bg-white max-w-7xl mx-auto">
+    <!-- Brand Logo -->
+    <a href="/" class="flex items-center" aria-label="Stor K&C">
+      <img src="/static/images/logo.png" alt="Stor K&C" class="h-8 w-auto object-contain cursor-pointer" onerror="this.onerror=null;this.src='/static/images/logo.png';" />
+    </a>
+
+    <!-- Desktop User Navigation Links (Hidden on Mobile screens, visible on desktop md:flex) -->
+    <nav class="hidden md:flex items-center gap-4 text-xs font-semibold text-gray-700">
+      <a href="/my-account.html" class="hover:text-blue-600 transition flex items-center gap-1.5 py-1 px-2.5 rounded-lg hover:bg-gray-50">
+        <i class="fas fa-user-circle text-gray-400"></i> My Account
+      </a>
+      <a href="/history.html" class="hover:text-blue-600 transition flex items-center gap-1.5 py-1 px-2.5 rounded-lg hover:bg-gray-50">
+        <i class="fas fa-clock-rotate-left text-gray-400"></i> History
+      </a>
+      <a href="/farm/dashboard" class="hover:text-blue-600 transition flex items-center gap-1.5 py-1 px-2.5 rounded-lg hover:bg-gray-50">
+        <i class="fas fa-store text-gray-400"></i> Dashboard
+      </a>
+      <a href="#" class="logout-btn hover:text-red-600 transition flex items-center gap-1.5 py-1 px-2.5 rounded-lg hover:bg-red-50 text-red-500" id="logoutBtnDesktop">
+        <i class="fas fa-right-from-bracket"></i> Logout
+      </a>
+    </nav>
+
+    <!-- Action Icons & Avatar Cluster (clean spacing: gap-3.5) -->
+    <div class="flex items-center gap-3.5">
+      <!-- Notification -->
+      <a href="/notifications.html" class="relative text-gray-600 hover:text-blue-600 p-1.5 rounded-full hover:bg-gray-100 transition" aria-label="ការជូនដំណឹង">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+      </a>
+
+      <!-- Cart Button with Badge -->
+      <a href="/checkout.html" class="relative text-red-600 p-1.5 rounded-full hover:bg-red-50 transition" title="កន្ត្រកទំនិញ" aria-label="កន្ត្រកទំនិញ">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        <span class="k24-cart-badge absolute -top-1 -right-1 bg-red-600 text-white text-[10px] font-bold rounded-full h-4 w-4 flex items-center justify-center shadow-sm" id="cartCount">12</span>
+      </a>
+
+      <!-- Circular Avatar 'F' / User Actions -->
+      <div class="account-menu user-menu relative" id="userActions">
+        <button type="button" id="userMenuToggleBtn" class="account-trigger w-8 h-8 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center shadow-sm border-0 cursor-pointer focus:outline-none hover:ring-2 hover:ring-blue-400 transition" aria-haspopup="true" aria-expanded="false" title="គណនី">
+          F
+        </button>
+        <!-- Clean Floating Dropdown Menu (CLOSED by default: hidden) -->
+        <div id="userDropdownMenu" class="account-dropdown hidden absolute right-0 top-11 bg-white rounded-2xl shadow-xl border border-gray-100 p-2 w-48 z-50 flex flex-col gap-1 text-xs" role="menu">
+          <a href="/my-account.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-gray-700 hover:bg-gray-50 hover:text-blue-600 font-medium transition"><i class="fas fa-user-circle text-gray-400 w-4"></i> My Account</a>
+          <a href="/history.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-gray-700 hover:bg-gray-50 hover:text-blue-600 font-medium transition"><i class="fas fa-clock-rotate-left text-gray-400 w-4"></i> History</a>
+          <a href="/farm/dashboard" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-gray-700 hover:bg-gray-50 hover:text-blue-600 font-medium transition"><i class="fas fa-store text-gray-400 w-4"></i> Dashboard</a>
+          <div class="my-1 border-t border-gray-100"></div>
+          <a href="#" class="logout-btn flex items-center gap-2.5 px-3 py-2 rounded-xl text-red-600 hover:bg-red-50 font-medium transition" id="logoutBtn"><i class="fas fa-right-from-bracket text-red-400 w-4"></i> Logout</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW 2: Dedicated Search Bar Container -->
+  <div class="px-4 pb-2 bg-white max-w-7xl mx-auto">
+    <div class="w-full flex items-center bg-gray-100 rounded-full px-3.5 py-1.5 border border-gray-200 text-xs focus-within:ring-2 focus-within:ring-blue-600 focus-within:bg-white transition">
+      <div class="flex items-center gap-1 text-xs text-gray-600 font-medium shrink-0 pr-2 border-r border-gray-300">
+        <span>📍</span>
+        <select id="locationSelect" class="location-select bg-transparent focus:outline-none cursor-pointer">
+          <option value="all">គ្រប់ទីតាំង</option>
+          <option value="ភ្នំពេញ" selected>ភ្នំពេញ</option>
+          <option value="កណ្តាល">កណ្ដាល</option>
+          <option value="សៀមរាប">សៀមរាប</option>
+          <option value="កំពង់ចាម">កំពង់ចាម</option>
+          <option value="បាត់ដំបង">បាត់ដំបង</option>
+          <option value="តាកែវ">តាកែវ</option>
+          <option value="កំពត">កំពត</option>
+          <option value="ខេត្តផ្សេងៗ">ខេត្តផ្សេងៗ</option>
+        </select>
+      </div>
+      <input id="searchInput" type="text" placeholder="ស្វែងរក ជី, ថ្នាំ, ពូជ, ម្ហូប..." class="search-input bg-transparent text-xs w-full pl-2.5 focus:outline-none text-gray-800" autocomplete="off" />
+      <button id="searchSubmitBtn" class="search-submit-btn text-blue-600 p-1 flex items-center justify-center cursor-pointer" type="button" aria-label="ស្វែងរក">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+    <!-- 3. DESKTOP NAVIGATION BAR (The Red Bar: hidden md:block bg-red-600 shadow-sm) -->
+    <nav class="nav-bar hidden md:block bg-red-600 shadow-sm w-full">
+        <div class="max-w-7xl mx-auto px-6 flex items-center justify-between text-white text-sm font-medium py-2.5">
+            <div class="flex items-center gap-6">
+                <a href="#" class="nav-item active flex items-center gap-2 text-white hover:text-white/80 transition font-semibold" data-view="menu"><i class="fas fa-home"></i> ទំព័រដើម</a>
+                <a href="/guides.html" class="nav-item flex items-center gap-2 text-white hover:text-white/80 transition font-semibold"><i class="fas fa-book-open"></i> មេរៀនកសិកម្ម</a>
+            </div>
+            <div class="nav-actions flex items-center gap-6">
+                <a href="#favorites" class="nav-item nav-action-item flex items-center gap-2 text-white hover:text-white/80 transition" data-view="favorites"><i class="fas fa-heart"></i> ចំណូលចិត្ត</a>
+                <a href="/checkout.html" class="nav-item nav-action-item flex items-center gap-2 text-white hover:text-white/80 transition"><i class="fas fa-shopping-cart"></i> កន្ត្រក <span class="cart-count bg-white text-red-600 rounded-full px-1.5 py-0.2 text-xs font-bold shadow-sm" id="cartCount">0</span></a>
+                <button type="button" class="nav-item nav-action-item offer-nav-btn flex items-center gap-2 text-white hover:text-white/80 transition bg-transparent border-0 cursor-pointer text-sm font-medium" data-offer="promo">
+                    <i class="fas fa-fire text-yellow-300"></i> ប្រូម៉ូសិន 0-50%
+                </button>
+                <button type="button" class="nav-item nav-action-item offer-nav-btn flex items-center gap-2 text-white hover:text-white/80 transition bg-transparent border-0 cursor-pointer text-sm font-medium" data-offer="special">
+                    <i class="fas fa-tags text-yellow-300"></i> ពិសេស 50-100%
+                </button>
+                <a href="/contact.html" class="nav-item nav-action-item flex items-center gap-2 text-white hover:text-white/80 transition"><i class="fas fa-phone"></i> ទាក់ទងយើងខ្ញុំ</a>
+            </div>
+            <span class="hot-deal bg-green-600 text-white px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-1.5 shadow-sm"><i class="fas fa-bolt"></i> ដឹកជញ្ជូនរហ័ស</span>
+        </div>
+    </nav>
+
+    <!-- Combined Category Bar (Hidden to prioritize Khmer24 8-Icon Grid) -->
+    <div class="category-bar-wrapper" style="display: none !important;">
+        <div class="category-scroll-container category-list">
+            <button type="button" class="category-btn unified-pill active" data-category="all">
+                <i class="fas fa-border-all"></i>
+                <span>ទាំងអស់</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 4. MAIN LAYOUT (max-w-7xl mx-auto px-4 md:px-6 py-4 flex flex-col md:grid md:grid-cols-12 gap-4 md:gap-6 w-full) -->
+    <div class="page-container max-w-7xl mx-auto px-4 md:px-6 py-4 flex flex-col md:grid md:grid-cols-12 gap-4 md:gap-6 w-full">
+        <!-- Left Sidebar: col-span-3 space-y-4 (~25% width on Desktop, hidden on Mobile) -->
+        <aside class="sidebar-categories desktop-only-sidebar hidden md:block md:col-span-3 space-y-4" aria-label="ជម្រើសប្រភេទលើកុំព្យូទ័រ">
+            <!-- Categories Card (bg-white p-4 rounded-2xl border border-gray-100 shadow-sm) -->
+            <div class="sidebar-card category-sidebar-card bg-white p-4 rounded-2xl border border-gray-100 shadow-sm space-y-3">
+                <div class="category-header flex items-center gap-2 pb-2 border-b border-gray-100">
+                    <i class="fas fa-layer-group text-green-600 text-base"></i>
+                    <h3 class="font-bold text-gray-800 text-base m-0">ជម្រើសប្រភេទ</h3>
+                </div>
+                <div class="sidebar-category-nav space-y-1.5" id="sidebarCategoryNav">
+                    <button type="button" class="sidebar-cat-btn active w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition" data-category="all">
+                        <div class="flex items-center gap-2.5">
+                            <span class="cat-bullet w-2 h-2 rounded-full bg-blue-600"></span>
+                            <i class="fas fa-border-all text-gray-500"></i>
+                            <span>ទំនិញទាំងអស់</span>
+                        </div>
+                        <span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full font-bold">All</span>
+                    </button>
+                    <button type="button" class="sidebar-cat-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition hover:bg-gray-50 text-gray-700" data-category="food_drinks">
+                        <div class="flex items-center gap-2.5">
+                            <span class="cat-bullet w-2 h-2 rounded-full bg-transparent"></span>
+                            <span class="cat-emoji text-base">🍽️</span>
+                            <span>ម្ហូប & ភេសជ្ជៈ</span>
+                        </div>
+                        <span class="text-xs bg-amber-50 text-amber-600 px-2 py-0.5 rounded-full font-semibold">Hot</span>
+                    </button>
+                    <button type="button" class="sidebar-cat-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition hover:bg-gray-50 text-gray-700" data-category="agri_fert_pest">
+                        <div class="flex items-center gap-2.5">
+                            <span class="cat-bullet w-2 h-2 rounded-full bg-transparent"></span>
+                            <span class="cat-emoji text-base">🌱</span>
+                            <span>ជី & ថ្នាំកសិកម្ម</span>
+                        </div>
+                    </button>
+                    <button type="button" class="sidebar-cat-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition hover:bg-gray-50 text-gray-700" data-category="agri_seed">
+                        <div class="flex items-center gap-2.5">
+                            <span class="cat-bullet w-2 h-2 rounded-full bg-transparent"></span>
+                            <span class="cat-emoji text-base">🌾</span>
+                            <span>គ្រាប់ពូជដំណាំ</span>
+                        </div>
+                    </button>
+                    <button type="button" class="sidebar-cat-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition hover:bg-gray-50 text-gray-700" data-category="agri_live">
+                        <div class="flex items-center gap-2.5">
+                            <span class="cat-bullet w-2 h-2 rounded-full bg-transparent"></span>
+                            <span class="cat-emoji text-base">🐥</span>
+                            <span>ពូជសត្វចិញ្ចឹម</span>
+                        </div>
+                    </button>
+                    <button type="button" class="sidebar-cat-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition hover:bg-gray-50 text-gray-700" data-category="guides">
+                        <div class="flex items-center gap-2.5">
+                            <span class="cat-bullet w-2 h-2 rounded-full bg-transparent"></span>
+                            <span class="cat-emoji text-base">📚</span>
+                            <span>មេរៀន & ការថែទាំ</span>
+                        </div>
+                        <span class="text-xs bg-green-50 text-green-600 px-2 py-0.5 rounded-full font-semibold">Free</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Delivery Speed Card -->
+            <div class="sidebar-card speed-panel bg-white p-4 rounded-2xl border border-gray-100 shadow-sm space-y-3">
+                <div class="flex items-center gap-2 pb-2 border-b border-gray-100">
+                    <i class="fas fa-bolt text-amber-500 text-base"></i>
+                    <h3 class="font-bold text-gray-800 text-base m-0">ល្បឿនដឹក</h3>
+                </div>
+                <div class="speed-options grid grid-cols-3 gap-2" aria-label="ជម្រើសល្បឿនដឹក">
+                    <button type="button" class="speed-btn active py-2 px-2 rounded-xl text-xs font-bold border border-blue-600 bg-blue-50 text-blue-700 flex flex-col items-center gap-1 transition" data-speed="all">
+                        <i class="fas fa-layer-group"></i>
+                        <span>ទាំងអស់</span>
+                    </button>
+                    <button type="button" class="speed-btn py-2 px-2 rounded-xl text-xs font-semibold border border-gray-200 bg-gray-50 text-gray-700 hover:border-gray-300 flex flex-col items-center gap-1 transition" data-speed="fast">
+                        <i class="fas fa-bolt text-amber-500"></i>
+                        <span>លឿន</span>
+                    </button>
+                    <button type="button" class="speed-btn py-2 px-2 rounded-xl text-xs font-semibold border border-gray-200 bg-gray-50 text-gray-700 hover:border-gray-300 flex flex-col items-center gap-1 transition" data-speed="normal">
+                        <i class="fas fa-clock text-gray-400"></i>
+                        <span>ធម្មតា</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Free Delivery Promo Card -->
+            <div class="sidebar-card delivery-panel bg-gradient-to-br from-green-50 to-emerald-50 p-4 rounded-2xl border border-green-100 shadow-sm flex items-center gap-3.5">
+                <div class="delivery-icon-wrap w-12 h-12 rounded-xl bg-green-600 text-white flex items-center justify-center text-xl shrink-0 shadow-sm">
+                    <i class="fas fa-truck-fast"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-green-900 text-sm m-0">ដឹកឥតគិតថ្លៃ</h4>
+                    <p class="text-xs text-green-700 m-0 mt-0.5">បញ្ជាទិញចាប់ពី 3 មុខឡើង</p>
+                    <a href="/free-delivery.html" class="inline-flex items-center gap-1 text-xs font-bold text-green-800 hover:text-green-900 mt-1 transition">មើលព័ត៌មាន <i class="fas fa-arrow-right text-[10px]"></i></a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Right Main Area: col-span-12 md:col-span-9 space-y-5 -->
+        <main class="main-content col-span-12 md:col-span-9 space-y-5" style="flex: 1; min-width: 0;">
+            <section id="menuView" class="view active space-y-5">
+                <!-- 5. Hero Banner: On mobile h-48, on desktop h-80. Image w-full h-full object-cover rounded-2xl -->
+                <section id="homeBannerSlider" class="home-banner-slider w-full h-48 md:h-80 rounded-2xl overflow-hidden shadow-sm relative" aria-label="Promotion banners"></section>
+
+                <!-- 5. 8-Icon Grid: On mobile grid-cols-4 gap-2, on desktop grid-cols-8 gap-3 -->
+                <section class="k24-category-section" id="khmer24Categories" aria-label="ប្រភេទមុខទំនិញ Khmer24">
+                    <div class="k24-grid-container grid grid-cols-4 md:grid-cols-8 gap-2 md:gap-3">
+                        <button type="button" class="k24-cat-item bg-white hover:bg-blue-50 border border-gray-100 hover:border-blue-200 p-2.5 md:p-3 rounded-2xl shadow-sm flex flex-col items-center justify-center text-center transition group cursor-pointer" data-category="food_drinks">
+                            <div class="k24-cat-icon w-10 h-10 md:w-12 md:h-12 rounded-xl bg-orange-50 flex items-center justify-center text-xl md:text-2xl mb-1.5 group-hover:scale-110 transition">
+                                <span>🍔</span>
+                            </div>
+                            <span class="k24-cat-title text-xs font-medium text-gray-700 line-clamp-1">ម្ហូប & ភេសជ្ជៈ</span>
+                        </button>
+                        <button type="button" class="k24-cat-item bg-white hover:bg-blue-50 border border-gray-100 hover:border-blue-200 p-2.5 md:p-3 rounded-2xl shadow-sm flex flex-col items-center justify-center text-center transition group cursor-pointer" data-category="agri_live">
+                            <div class="k24-cat-icon w-10 h-10 md:w-12 md:h-12 rounded-xl bg-green-50 flex items-center justify-center text-xl md:text-2xl mb-1.5 group-hover:scale-110 transition">
+                                <span>🌱</span>
+                            </div>
+                            <span class="k24-cat-title text-xs font-medium text-gray-700 line-clamp-1">កសិកម្ម & ពូជសត្វ</span>
+                        </button>
+                        <button type="button" class="k24-cat-item bg-white hover:bg-blue-50 border border-gray-100 hover:border-blue-200 p-2.5 md:p-3 rounded-2xl shadow-sm flex flex-col items-center justify-center text-center transition group cursor-pointer" data-category="agri_fert_pest">
+                            <div class="k24-cat-icon w-10 h-10 md:w-12 md:h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-xl md:text-2xl mb-1.5 group-hover:scale-110 transition">
+                                <span>💊</span>
+                            </div>
+                            <span class="k24-cat-title text-xs font-medium text-gray-700 line-clamp-1">ជី & ថ្នាំកសិកម្ម</span>
+                        </button>
+                        <button type="button" class="k24-cat-item bg-white hover:bg-blue-50 border border-gray-100 hover:border-blue-200 p-2.5 md:p-3 rounded-2xl shadow-sm flex flex-col items-center justify-center text-center transition group cursor-pointer" data-category="guides">
+                            <div class="k24-cat-icon w-10 h-10 md:w-12 md:h-12 rounded-xl bg-amber-50 flex items-center justify-center text-xl md:text-2xl mb-1.5 group-hover:scale-110 transition">
+                                <span>📚</span>
+                            </div>
+                            <span class="k24-cat-title text-xs font-medium text-gray-700 line-clamp-1">មេរៀន & បច្ចេកទេស</span>
+                        </button>
+                        <button type="button" class="k24-cat-item active bg-white hover:bg-blue-50 border border-gray-100 hover:border-blue-200 p-2.5 md:p-3 rounded-2xl shadow-sm flex flex-col items-center justify-center text-center transition group cursor-pointer" data-category="all">
+                            <div class="k24-cat-icon w-10 h-10 md:w-12 md:h-12 rounded-xl bg-slate-100 flex items-center justify-center text-xl md:text-2xl mb-1.5 group-hover:scale-110 transition">
+                                <span>🛒</span>
+                            </div>
+                            <span class="k24-cat-title text-xs font-medium text-gray-700 line-clamp-1">ទំនិញទូទៅ</span>
+                        </button>
+                        <button type="button" class="k24-cat-item bg-white hover:bg-blue-50 border border-gray-100 hover:border-blue-200 p-2.5 md:p-3 rounded-2xl shadow-sm flex flex-col items-center justify-center text-center transition group cursor-pointer" data-action="delivery">
+                            <div class="k24-cat-icon w-10 h-10 md:w-12 md:h-12 rounded-xl bg-sky-50 flex items-center justify-center text-xl md:text-2xl mb-1.5 group-hover:scale-110 transition">
+                                <span>🚚</span>
+                            </div>
+                            <span class="k24-cat-title text-xs font-medium text-gray-700 line-clamp-1">សេវាដឹកជញ្ជូន</span>
+                        </button>
+                        <button type="button" class="k24-cat-item bg-white hover:bg-blue-50 border border-gray-100 hover:border-blue-200 p-2.5 md:p-3 rounded-2xl shadow-sm flex flex-col items-center justify-center text-center transition group cursor-pointer" data-category="agri_seed">
+                            <div class="k24-cat-icon w-10 h-10 md:w-12 md:h-12 rounded-xl bg-emerald-50 flex items-center justify-center text-xl md:text-2xl mb-1.5 group-hover:scale-110 transition">
+                                <span>🌾</span>
+                            </div>
+                            <span class="k24-cat-title text-xs font-medium text-gray-700 line-clamp-1">គ្រាប់ពូជដំណាំ</span>
+                        </button>
+                        <button type="button" class="k24-cat-item bg-white hover:bg-blue-50 border border-gray-100 hover:border-blue-200 p-2.5 md:p-3 rounded-2xl shadow-sm flex flex-col items-center justify-center text-center transition group cursor-pointer" data-offer="promo">
+                            <div class="k24-cat-icon w-10 h-10 md:w-12 md:h-12 rounded-xl bg-rose-50 flex items-center justify-center text-xl md:text-2xl mb-1.5 group-hover:scale-110 transition">
+                                <span>🔥</span>
+                            </div>
+                            <span class="k24-cat-title text-xs font-medium text-gray-700 line-clamp-1">ប្រូម៉ូសិនពិសេស</span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Featured Products -->
+                <section class="product-section">
+                    <div class="section-header flex justify-between items-center mb-3.5">
+                        <h2 class="text-lg font-bold text-slate-900 m-0 flex items-center gap-2">
+                            <i class="fas fa-sparkles text-amber-500"></i> ទំនិញ & មេរៀនពេញនិយម
+                        </h2>
+                        <a href="/guides.html" class="text-green-700 font-bold text-sm hover:underline">
+                            មជ្ឈមណ្ឌលមេរៀន <i class="fas fa-chevron-right text-xs"></i>
+                        </a>
+                    </div>
+                    <div id="foodGrid" class="product-grid grid grid-cols-2 gap-3.5 px-3 md:px-0 md:grid-cols-3 lg:grid-cols-4"></div>
+                    <div id="foodPagination" class="product-pagination mt-4 flex justify-center" aria-label="Product pages"></div>
+                </section>
+            </section>
+
+            <section id="favoritesView" class="view space-y-5">
+                <div class="section-header">
+                    <h2><i class="fas fa-heart text-red-600"></i> មុខម្ហូប និងសម្ភារចំណូលចិត្ត</h2>
+                    <a href="#" class="see-all" data-view="menu">ត្រឡប់ទៅ Menu</a>
+                </div>
+                <div id="favoriteGrid" class="product-grid grid grid-cols-2 gap-3.5 px-3 md:px-0 md:grid-cols-3 lg:grid-cols-4"></div>
+                <div id="favoritePagination" class="product-pagination" aria-label="Favorite product pages"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Guide Reading Modal -->
+    <div id="guideReadingModal" class="guide-reading-modal" onclick="if(event.target===this) closeGuideDetailModal()">
+        <div class="guide-modal-inner">
+            <button class="guide-modal-close" onclick="closeGuideDetailModal()" aria-label="Close modal">
+                <i class="fas fa-times"></i>
+            </button>
+            <img id="modalGuideImage" class="guide-modal-hero" src="" alt="">
+            <div class="guide-modal-body">
+                <span id="modalGuideCategory" class="guide-badge crop-tag" style="position: static; display: inline-block; margin-bottom: 8px;"></span>
+                <h2 id="modalGuideTitle" style="font-size: 1.35rem; color: #0f172a; margin: 0 0 10px; line-height: 1.35;"></h2>
+                <div style="font-size: 0.85rem; color: #64748b; margin-bottom: 16px; display: flex; gap: 12px;">
+                    <span><i class="fas fa-user-pen"></i> <span id="modalGuideAuthor"></span></span>
+                    <span>•</span>
+                    <span><i class="fas fa-calendar"></i> <span id="modalGuideDate"></span></span>
+                </div>
+                <div id="modalGuidelinesContainer" class="guide-checklist-box">
+                    <h4><i class="fas fa-clipboard-check"></i> គោលការណ៍ណែនាំ & ការអនុវត្តសំខាន់ៗ</h4>
+                    <ul id="modalGuidelinesList"></ul>
+                </div>
+                <div id="modalGuideContent" class="guide-full-text"></div>
+                <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center;">
+                    <a href="/guides.html" style="color: #15803d; font-weight: 700; text-decoration: none;">
+                        <i class="fas fa-book-open"></i> មើលមេរៀនផ្សេងទៀត
+                    </a>
+                    <button type="button" onclick="closeGuideDetailModal()" style="background: #15803d; color: #fff; border: none; padding: 8px 18px; border-radius: 8px; font-weight: 700; cursor: pointer;">
+                        យល់ព្រម
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="store-footer">
+        <div class="footer-guarantees">
+            <div class="guarantee-item">
+                <i class="fas fa-utensils" style="color: #d97706;"></i>
+                <div>
+                    <strong>ម្ហូបឆ្ងាញ់ក្តៅៗ 100%</strong>
+                    <small>អនាម័យខ្ពស់</small>
+                </div>
+            </div>
+            <div class="guarantee-item">
+                <i class="fas fa-seedling" style="color: #15803d;"></i>
+                <div>
+                    <strong>ពូជ & ជីកសិកម្មស្តង់ដារ</strong>
+                    <small>គុណភាពខ្ពស់</small>
+                </div>
+            </div>
+            <div class="guarantee-item">
+                <i class="fas fa-truck-fast" style="color: #15803d;"></i>
+                <strong>ដឹកជញ្ជូនរហ័សទាន់ចិត្ត</strong>
+            </div>
+            <div class="guarantee-item">
+                <i class="fas fa-headset" style="color: #d97706;"></i>
+                <strong>ជំនួយ 24/7</strong>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Cart Bar -->
+    <a id="mobileCartBar" class="mobile-cart-bar" href="/checkout.html" hidden>
+        <span id="mobileCartCount">0</span>
+        <strong>មើលកន្ត្រក</strong>
+        <em id="mobileCartTotal">$0.00</em>
+    </a>
+
+    <!-- Khmer24 Style Mobile Bottom Navigation Bar -->
+    <nav class="k24-bottom-nav" aria-label="Mobile Navigation">
+        <a href="/" class="k24-nav-tab active" data-view="menu">
+            <i class="fas fa-home"></i>
+            <span>ទំព័រដើម</span>
+        </a>
+        <button type="button" class="k24-nav-tab" id="k24NavCategoryBtn" aria-label="ជំពូកទំនិញ">
+            <i class="fas fa-shapes"></i>
+            <span>ជំពូក</span>
+        </button>
+        <button type="button" class="k24-nav-post-btn" id="k24NavPostBtn" aria-label="ដាក់លក់ទំនិញ">
+            <div class="post-btn-circle">
+                <i class="fas fa-plus"></i>
+            </div>
+            <span>ដាក់លក់</span>
+        </button>
+        <a href="/contact.html" class="k24-nav-tab" id="k24NavChatBtn" aria-label="សារ និងជំនួយ">
+            <i class="fas fa-comment-dots"></i>
+            <span>សារ</span>
+        </a>
+        <a href="/my-account.html" class="k24-nav-tab" id="k24NavAccountBtn" aria-label="គណនី">
+            <i class="fas fa-user"></i>
+            <span>គណនី</span>
+        </a>
+    </nav>
+
+    <!-- Quick Post Classified Ad Modal (ដាក់លក់ទំនិញ) -->
+    <div id="postAdModal" class="guide-reading-modal" onclick="if(event.target===this) closePostAdModal()">
+        <div class="guide-modal-inner" style="max-width: 520px;">
+            <button class="guide-modal-close" onclick="closePostAdModal()" aria-label="Close modal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div style="padding: 24px;">
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                    <div style="width: 46px; height: 46px; border-radius: 12px; background: #dcfce7; color: #15803d; display: flex; align-items: center; justify-content: center; font-size: 1.3rem;">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div>
+                        <h3 style="margin: 0; font-size: 1.25rem; color: #0f172a; font-weight: 800;">ដាក់លក់ទំនិញ / កសិផល</h3>
+                        <small style="color: #64748b;">ផ្សព្វផ្សាយទំនិញ និងផលិតផលរបស់អ្នកលើ Stor K&C</small>
+                    </div>
+                </div>
+
+                <form id="postAdForm">
+                    <div style="margin-bottom: 12px;">
+                        <label style="display: block; font-size: 0.85rem; font-weight: 700; color: #334155; margin-bottom: 4px;">ឈ្មោះទំនិញ *</label>
+                        <input type="text" id="postTitle" required placeholder="ឧ. មាន់ស្រែធម្មជាតិ, ជីសរីរាង្គ, ស្វាយកែវរមៀត..." style="width: 100%; padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem; outline: none;">
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
+                        <div>
+                            <label style="display: block; font-size: 0.85rem; font-weight: 700; color: #334155; margin-bottom: 4px;">ប្រភេទ *</label>
+                            <select id="postCategory" style="width: 100%; padding: 9px 10px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.88rem; outline: none; background: #fff;">
+                                <option value="cat1">ម្ហូប & ភេសជ្ជៈ</option>
+                                <option value="cat_live">កសិកម្ម & ពូជសត្វ</option>
+                                <option value="cat_fert">ជីកសិកម្ម</option>
+                                <option value="cat_pest">ថ្នាំកសិកម្ម</option>
+                                <option value="cat_seed">គ្រាប់ពូជដំណាំ</option>
+                                <option value="other">ទំនិញទូទៅ</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="display: block; font-size: 0.85rem; font-weight: 700; color: #334155; margin-bottom: 4px;">ទីតាំង *</label>
+                            <select id="postLocation" style="width: 100%; padding: 9px 10px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.88rem; outline: none; background: #fff;">
+                                <option value="ភ្នំពេញ" selected>ភ្នំពេញ</option>
+                                <option value="កណ្តាល">កណ្តាល</option>
+                                <option value="កំពង់ចាម">កំពង់ចាម</option>
+                                <option value="សៀមរាប">សៀមរាប</option>
+                                <option value="បាត់ដំបង">បាត់ដំបង</option>
+                                <option value="តាកែវ">តាកែវ</option>
+                                <option value="កំពត">កំពត</option>
+                                <option value="ខេត្តផ្សេងៗ">ខេត្តផ្សេងៗ</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
+                        <div>
+                            <label style="display: block; font-size: 0.85rem; font-weight: 700; color: #334155; margin-bottom: 4px;">តម្លៃ ($ USD) *</label>
+                            <input type="number" id="postPrice" step="0.01" min="0.1" required placeholder="ឧ. 15.00" style="width: 100%; padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem; outline: none;">
+                        </div>
+                        <div>
+                            <label style="display: block; font-size: 0.85rem; font-weight: 700; color: #334155; margin-bottom: 4px;">ខ្នាត (Unit)</label>
+                            <input type="text" id="postUnit" placeholder="ឧ. គីឡូ, បាវ, ចាន, ក្បាល" style="width: 100%; padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem; outline: none;">
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 12px;">
+                        <label style="display: block; font-size: 0.85rem; font-weight: 700; color: #334155; margin-bottom: 4px;">លេខទូរស័ព្ទ ឬ Telegram *</label>
+                        <input type="text" id="postContact" required placeholder="ឧ. 012 345 678 (@username)" style="width: 100%; padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem; outline: none;">
+                    </div>
+
+                    <div style="margin-bottom: 12px;">
+                        <label style="display: block; font-size: 0.85rem; font-weight: 700; color: #334155; margin-bottom: 4px;">តំណភ្ជាប់រូបភាព (Image URL)</label>
+                        <input type="url" id="postImage" placeholder="https://..." style="width: 100%; padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem; outline: none;">
+                    </div>
+
+                    <div style="margin-bottom: 16px;">
+                        <label style="display: block; font-size: 0.85rem; font-weight: 700; color: #334155; margin-bottom: 4px;">ពិពណ៌នាបន្ថែម</label>
+                        <textarea id="postDesc" rows="2" placeholder="ពណ៌នាអំពីគុណភាព ការដឹកជញ្ជូន ឬព័ត៌មានបន្ថែម..." style="width: 100%; padding: 8px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.88rem; outline: none;"></textarea>
+                    </div>
+
+                    <button type="submit" style="width: 100%; background: linear-gradient(135deg, #4318FF, #0284C7); color: #fff; border: none; padding: 12px; border-radius: 8px; font-weight: 700; font-size: 0.95rem; cursor: pointer; box-shadow: 0 3px 10px rgba(67,24,255,0.3);">
+                        <i class="fas fa-paper-plane"></i> ផ្សាយលក់ឥឡូវនេះ
+                    </button>
+                </form>
+
+                <div id="farmDashboardShortcut" style="margin-top: 14px; text-align: center; padding-top: 12px; border-top: 1px dashed #cbd5e1;">
+                    <a href="/dashboard/foods" style="color: #0284C7; font-weight: 700; font-size: 0.85rem; text-decoration: none;">
+                        <i class="fas fa-gear"></i> ចូលទៅកាន់ផ្ទាំងគ្រប់គ្រងកសិដ្ឋាន (Farm Dashboard) <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/static/js/customer/app.js?v=mobile-home-5"></script>
+    <script src="/static/js/customer/delivery-arrival-alert.js?v=arrival-tip-1"></script>
+</body>
+</html>

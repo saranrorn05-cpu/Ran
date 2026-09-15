@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="km">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Contact Stor K&C for food orders, delivery support, payment assistance, and agricultural information.">
+    <title>Stor K&C - ទំនាក់ទំនងយើងខ្ញុំ</title>
+    <link rel="icon" type="image/png" href="/static/images/logo.png">
+    <link rel="apple-touch-icon" href="/static/images/logo.png">
+
+    <!-- Google Fonts (Kantumruy Pro & Battambang) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700;900&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- FontAwesome 6.5.1 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Kantumruy Pro', 'Battambang', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Kantumruy Pro', 'Battambang', sans-serif;
+            background-color: #f8fafc;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .animate-marquee {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee 22s linear infinite;
+        }
+
+        /* Bottom Navigation */
+        .k24-bottom-nav {
+            display: none;
+        }
+        @media (max-width: 768px) {
+            body {
+                padding-bottom: 74px !important;
+            }
+            .k24-bottom-nav {
+                display: flex;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                height: 60px;
+                background: #ffffff;
+                border-top: 1px solid #e2e8f0;
+                z-index: 1000;
+                align-items: center;
+                justify-content: space-around;
+                box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.06);
+                padding: 0 4px max(0px, env(safe-area-inset-bottom));
+            }
+            .k24-nav-tab {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                flex: 1;
+                height: 100%;
+                color: #64748b;
+                text-decoration: none;
+                font-size: 0.7rem;
+                font-weight: 600;
+                gap: 3px;
+                background: none;
+                border: none;
+                cursor: pointer;
+                transition: color 0.15s;
+            }
+            .k24-nav-tab i {
+                font-size: 1.15rem;
+            }
+            .k24-nav-tab.active,
+            .k24-nav-tab:hover {
+                color: #1d4ed8;
+                font-weight: 700;
+            }
+            .k24-nav-post-btn {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                flex: 1;
+                background: none;
+                border: none;
+                cursor: pointer;
+                position: relative;
+                text-decoration: none;
+            }
+            .post-btn-circle {
+                width: 48px;
+                height: 48px;
+                border-radius: 50%;
+                background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
+                color: #ffffff;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.25rem;
+                margin-top: -18px;
+                box-shadow: 0 6px 14px rgba(29, 78, 216, 0.35);
+                border: 3px solid #ffffff;
+                transition: transform 0.15s ease;
+            }
+            .k24-nav-post-btn:active .post-btn-circle {
+                transform: scale(0.92);
+            }
+            .k24-nav-post-btn span {
+                font-size: 0.7rem;
+                font-weight: 800;
+                color: #1d4ed8;
+                margin-top: 2px;
+            }
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #1e293b;
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 9999px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 99999;
+            white-space: nowrap;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* FAQ Chevron Rotate */
+        details[open] summary .faq-chevron {
+            transform: rotate(180deg);
+        }
+
+        /* Account Dropdown Styles */
+        .account-dropdown.hidden {
+            display: none !important;
+        }
+        .account-dropdown:not(.hidden) {
+            display: flex !important;
+        }
+        .account-menu.open .account-dropdown,
+        .user-menu.open .account-dropdown {
+            display: flex !important;
+        }
+    </style>
+</head>
+
+<body class="customer-body text-gray-800 antialiased">
+
+    <!-- TOP RUNNING MARQUEE BAR -->
+    <div class="w-full bg-blue-700 text-white text-xs py-1.5 px-3 overflow-hidden shadow-sm">
+        <div class="whitespace-nowrap animate-marquee font-medium">
+            Stor K&C | ផ្គត់ផ្គង់ម្ហូបអាហារឆ្ងាញ់ៗ ជី ថ្នាំ ពូជកសិកម្ម និងបច្ចេកទេសដាំដុះ-ចិញ្ចឹមសត្វ | ដឹកជញ្ជូនរហ័សទាន់ចិត្ត ២៥ ខេត្ត/ក្រុង 📞 012 345 678
+        </div>
+    </div>
+
+    <!-- 1. CLEAN MASTER HEADER (2-Row Layout, No Overlapping Buttons, No Bulky User Pill) -->
+    <header class="relative w-full bg-white border-b border-gray-100 shadow-sm z-30">
+        <!-- ROW 1: Logo, Desktop Navigation, and Mobile Action Cluster -->
+        <div class="flex items-center justify-between px-4 py-2 bg-white max-w-7xl mx-auto">
+            <!-- Brand Logo -->
+            <a href="/" class="flex items-center" aria-label="Stor K&C">
+                <img src="/static/images/logo.png" alt="Stor K&C" class="h-8 w-auto object-contain cursor-pointer" onerror="this.onerror=null;this.src='/static/images/logo.png';" />
+            </a>
+
+            <!-- Desktop User Navigation Links (Hidden on Mobile screens, visible on desktop md:flex) -->
+            <nav class="hidden md:flex items-center gap-4 text-xs font-semibold text-gray-700">
+                <a href="/my-account.html" class="hover:text-blue-600 transition flex items-center gap-1.5 py-1 px-2.5 rounded-lg hover:bg-gray-50">
+                    <i class="fas fa-user-circle text-gray-400"></i> My Account
+                </a>
+                <a href="/history.html" class="hover:text-blue-600 transition flex items-center gap-1.5 py-1 px-2.5 rounded-lg hover:bg-gray-50">
+                    <i class="fas fa-clock-rotate-left text-gray-400"></i> History
+                </a>
+                <a href="/farm/dashboard" class="hover:text-blue-600 transition flex items-center gap-1.5 py-1 px-2.5 rounded-lg hover:bg-gray-50">
+                    <i class="fas fa-store text-gray-400"></i> Dashboard
+                </a>
+                <a href="#" class="logout-btn hover:text-red-600 transition flex items-center gap-1.5 py-1 px-2.5 rounded-lg hover:bg-red-50 text-red-500" id="logoutBtnDesktop">
+                    <i class="fas fa-right-from-bracket"></i> Logout
+                </a>
+            </nav>
+
+            <!-- Action Icons & Avatar Cluster (clean spacing: gap-3.5) -->
+            <div class="flex items-center gap-3.5">
+                <!-- Notification Bell -->
+                <a href="/notifications.html" class="relative text-gray-600 hover:text-blue-600 p-1.5 rounded-full hover:bg-gray-100 transition" aria-label="ការជូនដំណឹង" title="ការជូនដំណឹង">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                    </svg>
+                </a>
+
+                <!-- Cart Button with Red Badge -->
+                <a href="/checkout.html" class="relative text-red-600 p-1.5 rounded-full hover:bg-red-50 transition" title="កន្ត្រកទំនិញ" aria-label="កន្ត្រកទំនិញ">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <span class="absolute -top-1 -right-1 bg-red-600 text-white text-[10px] font-bold rounded-full h-4 w-4 flex items-center justify-center shadow-sm" id="cartCount">12</span>
+                </a>
+
+                <!-- Circular Avatar 'F' / User Actions -->
+                <div class="account-menu user-menu relative" id="userActions">
+                    <button type="button" id="userMenuToggleBtn" class="account-trigger w-8 h-8 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center shadow-sm border-0 cursor-pointer focus:outline-none hover:ring-2 hover:ring-blue-400 transition" aria-haspopup="true" aria-expanded="false" title="គណនី">
+                        F
+                    </button>
+                    <!-- Clean Floating Dropdown Menu (CLOSED by default: hidden) -->
+                    <div id="userDropdownMenu" class="account-dropdown hidden absolute right-0 top-11 bg-white rounded-2xl shadow-xl border border-gray-100 p-2 w-48 z-50 flex flex-col gap-1 text-xs" role="menu">
+                        <a href="/my-account.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-gray-700 hover:bg-gray-50 hover:text-blue-600 font-medium transition">
+                            <i class="fas fa-user-circle text-gray-400 w-4"></i> My Account
+                        </a>
+                        <a href="/history.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-gray-700 hover:bg-gray-50 hover:text-blue-600 font-medium transition">
+                            <i class="fas fa-clock-rotate-left text-gray-400 w-4"></i> History
+                        </a>
+                        <a href="/farm/dashboard" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-gray-700 hover:bg-gray-50 hover:text-blue-600 font-medium transition">
+                            <i class="fas fa-store text-gray-400 w-4"></i> Dashboard
+                        </a>
+                        <div class="my-1 border-t border-gray-100"></div>
+                        <a href="#" class="logout-btn flex items-center gap-2.5 px-3 py-2 rounded-xl text-red-600 hover:bg-red-50 font-medium transition" id="logoutBtn">
+                            <i class="fas fa-right-from-bracket text-red-400 w-4"></i> Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ROW 2: Dedicated Full-Width Search Bar -->
+        <div class="px-4 pb-2 bg-white max-w-7xl mx-auto">
+            <div class="w-full flex items-center bg-gray-100 rounded-full px-3.5 py-1.5 border border-gray-200 text-xs focus-within:ring-2 focus-within:ring-blue-600 focus-within:bg-white transition">
+                <div class="flex items-center gap-1 text-xs text-gray-600 font-medium shrink-0 pr-2 border-r border-gray-300">
+                    <span>📍</span>
+                    <select id="locationSelect" class="location-select bg-transparent focus:outline-none cursor-pointer">
+                        <option value="all">គ្រប់ទីតាំង</option>
+                        <option value="ភ្នំពេញ" selected>ភ្នំពេញ</option>
+                        <option value="កណ្តាល">កណ្ដាល</option>
+                        <option value="សៀមរាប">សៀមរាប</option>
+                        <option value="កំពង់ចាម">កំពង់ចាម</option>
+                        <option value="បាត់ដំបង">បាត់ដំបង</option>
+                        <option value="តាកែវ">តាកែវ</option>
+                        <option value="កំពត">កំពត</option>
+                        <option value="ខេត្តផ្សេងៗ">ខេត្តផ្សេងៗ</option>
+                    </select>
+                </div>
+                <input id="searchInput" type="text" placeholder="ស្វែងរក ជី, ថ្នាំ, ពូជ, ម្ហូប..." class="search-input bg-transparent text-xs w-full pl-2.5 focus:outline-none text-gray-800" autocomplete="off" />
+                <button id="searchSubmitBtn" class="search-submit-btn text-blue-600 p-1 flex items-center justify-center cursor-pointer" type="button" aria-label="ស្វែងរក">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. MAIN CONTACT VIEW (max-w-md mx-auto px-4 py-4 space-y-4 pb-24) -->
+    <main class="max-w-md mx-auto px-4 py-4 space-y-4 pb-24">
+
+        <!-- HEADER SECTION (Khmer Localization) -->
+        <div class="text-center pt-2 pb-1">
+            <span class="inline-block bg-orange-100 text-orange-700 text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wide mb-2">
+                ទំនាក់ទំនងយើងខ្ញុំ
+            </span>
+            <h1 class="text-xl font-black text-gray-900 leading-tight">
+                ទាក់ទងមកកាន់ Stor K&C
+            </h1>
+            <p class="text-xs text-gray-500 mt-1.5 leading-relaxed px-2">
+                ត្រូវការជំនួយលើការកុម្ម៉ង់ ការទូទាត់ ម្ហូបអាហារ ការដឹកជញ្ជូន ឬគណនី? ក្រុមការងារយើងខ្ញុំត្រៀមខ្លួនជាស្រេចដើម្បីជួយអ្នក។
+            </p>
+        </div>
+
+        <!-- CONTACT CARDS GRID -->
+        <div class="grid grid-cols-1 gap-3">
+            <!-- 1. CALL US CARD -->
+            <article class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 text-center">
+                <div class="w-12 h-12 rounded-full bg-red-50 text-red-600 flex items-center justify-center mx-auto mb-3 text-lg">
+                    <i class="fas fa-phone-alt"></i>
+                </div>
+                <h3 class="font-bold text-gray-900 text-sm">ទូរស័ព្ទមកយើង</h3>
+                <p class="text-[11px] text-gray-400 mt-0.5">លេខទំនាក់ទំនងរហ័ស</p>
+                <a href="tel:0888319665" class="text-base font-bold text-gray-900 block my-1 hover:text-red-600 transition">
+                    088 831 9665
+                </a>
+                <p class="text-xs text-gray-500 mb-1">
+                    ទំនាក់ទំនងសម្រាប់ជំនួយការបញ្ជាទិញ ដឹកជញ្ជូន និងទូទាត់ប្រាក់
+                </p>
+                <a href="tel:0888319665" class="w-full py-3 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-xl mt-4 shadow-sm active:scale-95 transition flex items-center justify-center gap-2 text-xs">
+                    <i class="fas fa-phone-volume"></i> ខលឥឡូវនេះ
+                </a>
+            </article>
+
+            <!-- 2. EMAIL SUPPORT CARD -->
+            <article class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 text-center">
+                <div class="w-12 h-12 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-3 text-lg">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <h3 class="font-bold text-gray-900 text-sm">អ៊ីមែលជំនួយ</h3>
+                <a href="mailto:storkc@gmail.com" class="text-sm font-bold text-gray-900 block my-1 hover:text-blue-600 transition">
+                    storkc@gmail.com
+                </a>
+                <p class="text-xs text-gray-500 mb-1">
+                    ផ្ញើសំណួរ មតិយោបល់ ឬសំណើជំនួយផ្សេងៗ
+                </p>
+                <a href="mailto:storkc@gmail.com" class="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl mt-3 shadow-sm active:scale-95 transition flex items-center justify-center gap-2 text-xs">
+                    <i class="fas fa-paper-plane"></i> ផ្ញើអ៊ីមែល
+                </a>
+            </article>
+
+            <!-- 3. WORKING HOURS CARD -->
+            <article class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 text-center">
+                <div class="w-12 h-12 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center mx-auto mb-3 text-lg">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3 class="font-bold text-gray-900 text-sm">ម៉ោងធ្វើការ</h3>
+                <span class="text-sm font-bold text-gray-900 block my-1">ច័ន្ទ - អាទិត្យ (រាល់ថ្ងៃ)</span>
+                <span class="inline-block bg-amber-50 text-amber-800 text-xs font-bold px-3 py-1 rounded-full my-1 border border-amber-200">
+                    8:00 AM - 9:00 PM
+                </span>
+                <p class="text-xs text-gray-500 mt-1">
+                    បើកបម្រើការដឹកជញ្ជូន និងទទួលការកុម្ម៉ង់ជារៀងរាល់ថ្ងៃ
+                </p>
+            </article>
+        </div>
+
+        <!-- "SEND US A MESSAGE" FORM CARD -->
+        <section class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 space-y-3">
+            <div>
+                <h2 class="font-bold text-gray-900 text-base flex items-center gap-2">
+                    <i class="fas fa-comment-dots text-blue-600"></i> ផ្ញើសារមកកាន់យើងខ្ញុំ
+                </h2>
+                <p class="text-xs text-gray-500 mt-1 leading-relaxed">
+                    សូមបំពេញព័ត៌មានខាងក្រោម ក្រុមការងារយើងនឹងឆ្លើយតបវិញឱ្យបានឆាប់រហ័ស។
+                </p>
+            </div>
+
+            <form id="contactForm" class="space-y-3">
+                <!-- Name -->
+                <div>
+                    <label for="name" class="block text-xs font-semibold text-gray-700 mb-1">ឈ្មោះពេញ *</label>
+                    <input type="text" id="name" name="name" placeholder="បញ្ចូលឈ្មោះពេញរបស់អ្នក" required class="w-full py-2.5 px-3.5 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white text-xs focus:ring-2 focus:ring-blue-600 outline-none transition" />
+                </div>
+
+                <!-- Email -->
+                <div>
+                    <label for="email" class="block text-xs font-semibold text-gray-700 mb-1">អាសយដ្ឋានអ៊ីមែល *</label>
+                    <input type="email" id="email" name="email" placeholder="example@domain.com" required class="w-full py-2.5 px-3.5 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white text-xs focus:ring-2 focus:ring-blue-600 outline-none transition" />
+                </div>
+
+                <!-- Phone -->
+                <div>
+                    <label for="phone" class="block text-xs font-semibold text-gray-700 mb-1">លេខទូរស័ព្ទ</label>
+                    <input type="tel" id="phone" name="phone" placeholder="012 345 678" class="w-full py-2.5 px-3.5 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white text-xs focus:ring-2 focus:ring-blue-600 outline-none transition" />
+                </div>
+
+                <!-- Order Number -->
+                <div>
+                    <label for="order_number" class="block text-xs font-semibold text-gray-700 mb-1">លេខកូដកុម្ម៉ង់ (បើមាន)</label>
+                    <input type="text" id="order_number" name="order_number" placeholder="ឧ. ORD-10001" class="w-full py-2.5 px-3.5 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white text-xs focus:ring-2 focus:ring-blue-600 outline-none transition" />
+                </div>
+
+                <!-- Topic Select -->
+                <div>
+                    <label for="subject" class="block text-xs font-semibold text-gray-700 mb-1">ប្រធានបទជំនួយ *</label>
+                    <select id="subject" name="subject" required class="w-full py-2.5 px-3.5 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white text-xs focus:ring-2 focus:ring-blue-600 outline-none transition cursor-pointer">
+                        <option value="">-- សូមជ្រើសរើសប្រធានបទ --</option>
+                        <option value="order">បញ្ហាការបញ្ជាទិញ (Order Problem)</option>
+                        <option value="delivery">ស្ថានភាពដឹកជញ្ជូន (Delivery Status)</option>
+                        <option value="payment">បញ្ហាការទូទាត់ (Payment Problem)</option>
+                        <option value="refund">សំណើសងប្រាក់វិញ (Refund Request)</option>
+                        <option value="account">ជំនួយគណនី (Account Support)</option>
+                        <option value="restaurant">ព័ត៌មានកសិដ្ឋាន & អាហារ (Store Information)</option>
+                        <option value="feedback">មតិកែលម្អ (Feedback)</option>
+                        <option value="other">ផ្សេងៗ (Other)</option>
+                    </select>
+                </div>
+
+                <!-- Message -->
+                <div>
+                    <label for="message" class="block text-xs font-semibold text-gray-700 mb-1">ខ្លឹមសារសារ *</label>
+                    <textarea id="message" name="message" rows="3" placeholder="ពិពណ៌នាអំពីបញ្ហា ឬសំណើរបស់អ្នកឱ្យបានលម្អិត..." required class="w-full py-2.5 px-3.5 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white text-xs focus:ring-2 focus:ring-blue-600 outline-none transition"></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" id="submitBtn" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-sm text-sm active:scale-95 transition flex items-center justify-center gap-2">
+                    <i class="fas fa-paper-plane text-xs"></i> ផ្ញើសារឥឡូវនេះ
+                </button>
+            </form>
+        </section>
+
+        <!-- MAP & SOCIAL LINKS -->
+        <section class="space-y-3">
+            <!-- Map Embed -->
+            <div class="w-full h-48 rounded-2xl overflow-hidden shadow-sm border border-gray-100 my-2">
+                <iframe title="Stor K&C Location Map" src="https://www.google.com/maps?q=Phnom%20Penh%20Cambodia&output=embed" class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+
+            <!-- Social Media Chips -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 text-center space-y-2">
+                <span class="text-xs font-bold text-gray-700">តាមដានបណ្តាញសង្គម Stor K&C</span>
+                <div class="flex justify-center gap-2 pt-1">
+                    <a href="#" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-600 hover:bg-blue-100 transition shadow-sm" aria-label="Facebook">
+                        <i class="fab fa-facebook text-sm"></i> Facebook
+                    </a>
+                    <a href="#" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-sky-50 text-sky-500 hover:bg-sky-100 transition shadow-sm" aria-label="Telegram">
+                        <i class="fab fa-telegram text-sm"></i> Telegram
+                    </a>
+                    <a href="#" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-gray-50 text-gray-800 hover:bg-gray-100 transition shadow-sm" aria-label="TikTok">
+                        <i class="fab fa-tiktok text-sm"></i> TikTok
+                    </a>
+                    <a href="#" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-pink-50 text-pink-600 hover:bg-pink-100 transition shadow-sm" aria-label="Instagram">
+                        <i class="fab fa-instagram text-sm"></i> IG
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FREQUENTLY ASKED QUESTIONS (Accordion Card Group) -->
+        <section class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
+            <h3 class="font-bold text-gray-900 text-sm mb-3 flex items-center gap-2 pb-2 border-b border-gray-100">
+                <i class="fas fa-circle-question text-blue-600"></i> សំណួរដែលសួរញឹកញាប់ (FAQs)
+            </h3>
+            <div class="divide-y divide-gray-100">
+                <details class="py-3 group cursor-pointer">
+                    <summary class="flex items-center justify-between text-xs font-bold text-gray-800 list-none">
+                        <span>តើខ្ញុំអាចពិនិត្យស្ថានភាពកុម្ម៉ង់ដោយរបៀបណា?</span>
+                        <i class="fas fa-chevron-down text-gray-400 text-[10px] transition-transform faq-chevron"></i>
+                    </summary>
+                    <p class="text-xs text-gray-500 mt-2 leading-relaxed pl-2 border-l-2 border-blue-500">
+                        លោកអ្នកអាចចូលទៅកាន់ទំព័រ "ប្រវត្តិការបញ្ជាទិញ" (Order History) ក្នុងគណនីរបស់អ្នក ដើម្បីពិនិត្យមើលការរៀបចំ និងទីតាំងដឹកជញ្ជូនផ្ទាល់។
+                    </p>
+                </details>
+
+                <details class="py-3 group cursor-pointer">
+                    <summary class="flex items-center justify-between text-xs font-bold text-gray-800 list-none">
+                        <span>តើខ្ញុំគួរធ្វើដូចម្តេច ប្រសិនបើការដឹកជញ្ជូនយឺតយ៉ាវ?</span>
+                        <i class="fas fa-chevron-down text-gray-400 text-[10px] transition-transform faq-chevron"></i>
+                    </summary>
+                    <p class="text-xs text-gray-500 mt-2 leading-relaxed pl-2 border-l-2 border-blue-500">
+                        សូមពិនិត្យមើលលេខកូដកុម្ម៉ង់របស់អ្នក ហើយទាក់ទងមកកាន់លេខទូរស័ព្ទ <a href="tel:0888319665" class="text-blue-600 font-bold">088 831 9665</a> ឬផ្ញើសារក្នុងទម្រង់ខាងលើដើម្បីទទួលបានជំនួយភ្លាមៗ។
+                    </p>
+                </details>
+
+                <details class="py-3 group cursor-pointer">
+                    <summary class="flex items-center justify-between text-xs font-bold text-gray-800 list-none">
+                        <span>តើខ្ញុំអាចស្នើសុំការសងប្រាក់វិញ (Refund) បានទេ?</span>
+                        <i class="fas fa-chevron-down text-gray-400 text-[10px] transition-transform faq-chevron"></i>
+                    </summary>
+                    <p class="text-xs text-gray-500 mt-2 leading-relaxed pl-2 border-l-2 border-blue-500">
+                        ការសងប្រាក់វិញអាស្រ័យលើស្ថានភាពនៃការបញ្ជាទិញ។ ប្រសិនបើមានបញ្ហាគុណភាព សូមទាក់ទងមកកាន់ផ្នែកគាំទ្រអតិថិជនជាមួយលេខវិក្កយបត្ររបស់អ្នក។
+                    </p>
+                </details>
+
+                <details class="py-3 group cursor-pointer">
+                    <summary class="flex items-center justify-between text-xs font-bold text-gray-800 list-none">
+                        <span>តើខ្ញុំអាចផ្លាស់ប្តូរអាសយដ្ឋានដឹកជញ្ជូនបានទេ?</span>
+                        <i class="fas fa-chevron-down text-gray-400 text-[10px] transition-transform faq-chevron"></i>
+                    </summary>
+                    <p class="text-xs text-gray-500 mt-2 leading-relaxed pl-2 border-l-2 border-blue-500">
+                        លោកអ្នកអាចកែប្រែអាសយដ្ឋានដឹកជញ្ជូនបាន មុនពេលខាងកសិដ្ឋាន/ភោជនីយដ្ឋានចាប់ផ្តើមរៀបចំទំនិញរបស់អ្នក។
+                    </p>
+                </details>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="toast"></div>
+
+    <!-- KHMER24 STYLE MOBILE BOTTOM NAVIGATION BAR -->
+    <nav class="k24-bottom-nav" aria-label="Mobile Navigation">
+        <a href="/" class="k24-nav-tab" data-view="menu">
+            <i class="fas fa-home"></i>
+            <span>ទំព័រដើម</span>
+        </a>
+        <a href="/?category=all" class="k24-nav-tab" id="k24NavCategoryBtn" aria-label="ជំពូកទំនិញ">
+            <i class="fas fa-shapes"></i>
+            <span>ជំពូក</span>
+        </a>
+        <a href="/#post" class="k24-nav-post-btn" id="k24NavPostBtn" aria-label="ដាក់លក់ទំនិញ">
+            <div class="post-btn-circle">
+                <i class="fas fa-plus"></i>
+            </div>
+            <span>ដាក់លក់</span>
+        </a>
+        <a href="/contact.html" class="k24-nav-tab active" id="k24NavChatBtn" aria-label="សារ និងជំនួយ">
+            <i class="fas fa-comment-dots"></i>
+            <span>សារ</span>
+        </a>
+        <a href="/my-account.html" class="k24-nav-tab" id="k24NavAccountBtn" aria-label="គណនី">
+            <i class="fas fa-user"></i>
+            <span>គណនី</span>
+        </a>
+    </nav>
+
+    <!-- SCRIPTS -->
+    <script src="/static/js/customer/app.js?v=auth-session-fix-2"></script>
+    <script>
+        function toast(message) {
+            const toastEl = document.getElementById('toast');
+            if (!toastEl) return;
+            toastEl.textContent = message;
+            toastEl.classList.add('show');
+            setTimeout(() => {
+                toastEl.classList.remove('show');
+            }, 2600);
+        }
+
+        const contactForm = document.getElementById("contactForm");
+        if (contactForm) {
+            contactForm.addEventListener("submit", async function(event) {
+                event.preventDefault();
+                const submitBtn = document.getElementById("submitBtn");
+                const originalText = submitBtn.innerHTML;
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin text-xs"></i> កំពុងផ្ញើ...';
+
+                try {
+                    const payload = Object.fromEntries(new FormData(contactForm).entries());
+                    const response = await fetch("/api/contact", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload)
+                    });
+                    const data = await response.json();
+                    if (!response.ok || data.success === false) {
+                        throw new Error(data.detail || data.message || "មិនអាចផ្ញើសារបានទេ");
+                    }
+                    toast("សាររបស់អ្នកត្រូវបានផ្ញើដោយជោគជ័យ!");
+                    contactForm.reset();
+                } catch (error) {
+                    toast(error.message || "មានបញ្ហាក្នុងការផ្ញើសារ សូមព្យាយាមម្តងទៀត។");
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalText;
+                }
+            });
+        }
+
+        // Account Dropdown Toggle logic
+        const userMenuBtn = document.getElementById('userMenuToggleBtn') || document.querySelector('.account-trigger');
+        const userDropdown = document.getElementById('userDropdownMenu') || document.querySelector('.account-dropdown');
+        const userMenuContainer = document.getElementById('userActions') || document.querySelector('.user-menu, .account-menu');
+
+        if (userMenuBtn && userDropdown) {
+            userMenuBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                const isHidden = userDropdown.classList.contains('hidden');
+                if (isHidden) {
+                    userDropdown.classList.remove('hidden');
+                    userMenuContainer?.classList.add('open');
+                    userMenuBtn.setAttribute('aria-expanded', 'true');
+                } else {
+                    userDropdown.classList.add('hidden');
+                    userMenuContainer?.classList.remove('open');
+                    userMenuBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            document.addEventListener('click', function(e) {
+                if (!userMenuContainer?.contains(e.target)) {
+                    userDropdown.classList.add('hidden');
+                    userMenuContainer?.classList.remove('open');
+                    userMenuBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    userDropdown.classList.add('hidden');
+                    userMenuContainer?.classList.remove('open');
+                    userMenuBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
+
+        // Logout handlers
+        document.querySelectorAll('#logoutBtn, #logoutBtnDesktop, .logout-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                localStorage.removeItem('user');
+                localStorage.removeItem('of_user');
+                localStorage.removeItem('token');
+                localStorage.removeItem('of_access_token');
+                window.location.href = '/login';
+            });
+        });
+    </script>
+</body>
+
+</html>

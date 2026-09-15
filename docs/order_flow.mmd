@@ -1,0 +1,51 @@
+flowchart TD
+    A[Customer browses menu] --> B[Select food]
+    B --> C[Add to cart]
+    C --> D[Checkout]
+    D --> E{Payment method}
+    E -- Online / Bakong / Wallet --> F[Create order and wait for paid status]
+    E -- Pay on delivery --> G[Create pending order]
+    F --> H{Payment paid?}
+    H -- Yes --> I[Notify restaurant and customer]
+    H -- No --> J[Keep order pending, no restaurant sound yet]
+    G --> I
+
+    I --> K[Restaurant receives new order]
+    K --> L{Accept order?}
+    L -- Reject --> M[Notify customer and refund online payment if paid]
+    L -- Accept --> N[Prepare food]
+    N --> O[Food ready]
+    O --> P[Delivery staff receives available order]
+
+    P --> Q{Driver accepts?}
+    Q -- No --> R[Keep searching for another driver]
+    Q -- Yes --> S[Driver goes to restaurant]
+    S --> T[Driver checks food]
+    T --> U{Problem found?}
+    U -- No --> V[Picked up / out for delivery]
+    U -- Yes --> W[Driver reports problem with reason, note, optional photo]
+
+    W --> X[Notify restaurant, admin, and customer]
+    X --> Y[Admin reviews report]
+    Y --> Z{Admin resolution}
+    Z -- Continue delivery --> V
+    Z -- Remake food --> N
+    Z -- Change driver --> P
+    Z -- Cancel order --> AA[Cancel order, restore stock, refund if online]
+
+    V --> AB[Live GPS tracking]
+    AB --> AC[Arrive at customer location]
+    AC --> AD{Customer receives food?}
+    AD -- Yes --> AE[Delivered / completed]
+    AD -- No --> AF[Driver calls or chats, waits, uploads evidence]
+    AF --> AG[Mark delivery failed]
+    AG --> X
+
+    AE --> AH{Payment on delivery?}
+    AH -- Yes --> AI[Collect/mark payment]
+    AH -- No --> AJ[Payment already paid]
+    AI --> AK[Customer receives order]
+    AJ --> AK
+    AK --> AL[Award loyalty points and driver earnings]
+    AL --> AM[Customer review]
+    AM --> AN[Audit log saved]

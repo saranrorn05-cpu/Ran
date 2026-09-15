@@ -1,0 +1,983 @@
+<!doctype html>
+<html lang="km">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ផ្ទាំងការងារបុគ្គលិកកសិដ្ឋាន (Farm Staff Dashboard) - StorFarm</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Battambang:wght@300;400;700;900&display=swap">
+    <style>
+        :root {
+            --primary: #16a34a;
+            --primary-dark: #15803d;
+            --primary-light: #f0fdf4;
+            --primary-border: #bbf7d0;
+            --ink: #172335;
+            --muted: #64748b;
+            --line: #e2e8f0;
+            --surface: #ffffff;
+            --surface-2: #f8fafc;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #3b82f6;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Battambang', sans-serif !important;
+        }
+
+        body {
+            margin: 0;
+            background: #f1f5f9;
+            color: var(--ink);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header.staff-header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--line);
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--ink);
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            display: grid;
+            place-items: center;
+            font-size: 20px;
+            box-shadow: 0 4px 10px rgba(22, 163, 74, 0.25);
+        }
+
+        .brand-title {
+            font-size: 18px;
+            font-weight: 900;
+            line-height: 1.2;
+        }
+
+        .brand-title small {
+            display: block;
+            font-size: 12px;
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+
+        .header-user {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .user-pill {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--primary-light);
+            border: 1px solid var(--primary-border);
+            padding: 6px 14px;
+            border-radius: 999px;
+        }
+
+        .user-pill i {
+            color: var(--primary);
+            font-size: 15px;
+        }
+
+        .user-name {
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .role-badge {
+            background: var(--primary);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 900;
+        }
+
+        .btn-logout {
+            border: 1px solid #fecaca;
+            background: #fef2f2;
+            color: var(--danger);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-logout:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        main.container {
+            max-width: 1200px;
+            margin: 24px auto;
+            padding: 0 20px;
+            width: 100%;
+            flex: 1;
+        }
+
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .page-title h1 {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 900;
+            color: #0f172a;
+        }
+
+        .page-title p {
+            margin: 4px 0 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 18px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            border: 0;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background: white;
+            border: 1px solid var(--line);
+            color: var(--ink);
+        }
+
+        .btn-secondary:hover {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 18px 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .stat-info span {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--muted);
+            display: block;
+        }
+
+        .stat-info strong {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--ink);
+            line-height: 1.2;
+            margin-top: 4px;
+            display: block;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+        }
+
+        .icon-total { background: #f1f5f9; color: #475569; }
+        .icon-pending { background: #fef3c7; color: #b45309; }
+        .icon-progress { background: #e0f2fe; color: #0284c7; }
+        .icon-completed { background: var(--primary-light); color: var(--primary); }
+
+        /* Filter Toolbar */
+        .filter-bar {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 12px 18px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            border: 1px solid var(--line);
+            background: transparent;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            color: var(--muted);
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            color: var(--primary-dark);
+        }
+
+        .filter-selects {
+            display: flex;
+            gap: 10px;
+        }
+
+        .filter-select {
+            padding: 6px 12px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            font-size: 12px;
+            background: white;
+            color: var(--ink);
+            outline: none;
+        }
+
+        /* Task Cards List */
+        .task-grid {
+            display: grid;
+            gap: 14px;
+        }
+
+        .task-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 18px 22px;
+            box-shadow: var(--shadow);
+            display: grid;
+            grid-template-columns: auto 1fr auto auto;
+            align-items: center;
+            gap: 20px;
+            transition: transform 0.15s ease, border-color 0.15s ease;
+        }
+
+        .task-card:hover {
+            border-color: var(--primary-border);
+            transform: translateY(-2px);
+        }
+
+        .task-type-badge {
+            width: 46px;
+            height: 46px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            font-size: 20px;
+        }
+
+        .type-watering { background: #e0f2fe; color: #0284c7; }
+        .type-feeding { background: #fef3c7; color: #d97706; }
+        .type-fertilizing { background: #f3e8ff; color: #9333ea; }
+        .type-harvesting { background: #dcfce7; color: #16a34a; }
+        .type-maintenance { background: #ffedd5; color: #ea580c; }
+        .type-inspection { background: #f1f5f9; color: #475569; }
+
+        .task-details h3 {
+            margin: 0 0 6px;
+            font-size: 16px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .task-details p {
+            margin: 0;
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.4;
+        }
+
+        .task-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 8px;
+            font-size: 11px;
+            color: #64748b;
+        }
+
+        .priority-pill {
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 900;
+            font-size: 10px;
+            text-transform: uppercase;
+        }
+
+        .priority-Urgent { background: #fee2e2; color: #b91c1c; }
+        .priority-High { background: #ffedd5; color: #c2410c; }
+        .priority-Medium { background: #e0f2fe; color: #0369a1; }
+        .priority-Low { background: #f1f5f9; color: #475569; }
+
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-Pending { background: #fef3c7; color: #b45309; }
+        .status-In-Progress { background: #e0f2fe; color: #0284c7; }
+        .status-Completed { background: #dcfce7; color: #15803d; }
+        .status-Cancelled { background: #fee2e2; color: #b91c1c; }
+
+        .task-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-status-action {
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            border: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .btn-start {
+            background: #0284c7;
+            color: white;
+        }
+
+        .btn-start:hover {
+            background: #0369a1;
+        }
+
+        .btn-complete {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-complete:hover {
+            background: var(--primary-dark);
+        }
+
+        .empty-state {
+            background: var(--surface);
+            border: 2px dashed var(--line);
+            border-radius: 12px;
+            padding: 48px 20px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .empty-state i {
+            font-size: 40px;
+            color: #94a3b8;
+            margin-bottom: 12px;
+        }
+
+        /* Modal styling */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            place-items: center;
+            z-index: 100;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: grid;
+        }
+
+        .modal-card {
+            background: white;
+            border-radius: 14px;
+            max-width: 520px;
+            width: 100%;
+            padding: 24px;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 900;
+        }
+
+        .modal-close {
+            background: transparent;
+            border: 0;
+            font-size: 18px;
+            color: var(--muted);
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #334155;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        #toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #1e293b;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            display: none;
+            z-index: 200;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+
+        #toast.show { display: block; }
+
+        @media (max-width: 768px) {
+            .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .task-card { grid-template-columns: 1fr; }
+            .task-actions { justify-content: flex-start; }
+        }
+    </style>
+</head>
+<body>
+    <header class="staff-header">
+        <a href="/" class="header-brand">
+            <div class="brand-icon">
+                <i class="fas fa-seedling"></i>
+            </div>
+            <div class="brand-title">
+                StorFarm
+                <small>កសិដ្ឋានយើង • Farm Staff</small>
+            </div>
+        </a>
+
+        <div class="header-user">
+            <div class="user-pill">
+                <i class="fas fa-user-circle"></i>
+                <span class="user-name" id="staffUserName">បុគ្គលិកកសិដ្ឋាន</span>
+                <span class="role-badge" id="staffRoleBadge">Staff</span>
+            </div>
+            <button class="btn-logout" id="btnLogout">
+                <i class="fas fa-sign-out-alt"></i> ចាកចេញ
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <div class="page-title">
+                <h1>ផ្ទាំងគ្រប់គ្រងកិច្ចការប្រចាំថ្ងៃ (Daily Farm Tasks)</h1>
+                <p>តាមដាន និងកត់ត្រាវឌ្ឍនភាពការងារកសិកម្មប្រចាំថ្ងៃរបស់អ្នក</p>
+            </div>
+            <div class="action-btns">
+                <button class="btn-action btn-secondary" id="btnRefreshTasks">
+                    <i class="fas fa-sync-alt"></i> ផ្ទុកឡើងវិញ
+                </button>
+                <button class="btn-action btn-primary" id="btnOpenNewTaskModal">
+                    <i class="fas fa-plus"></i> បន្ថែមកិច្ចការថ្មី
+                </button>
+            </div>
+        </div>
+
+        <!-- Stat Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-info">
+                    <span>កិច្ចការសរុប (Total Tasks)</span>
+                    <strong id="statTotal">0</strong>
+                </div>
+                <div class="stat-icon icon-total">
+                    <i class="fas fa-clipboard-list"></i>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <span>រង់ចាំអនុវត្ត (Pending)</span>
+                    <strong id="statPending">0</strong>
+                </div>
+                <div class="stat-icon icon-pending">
+                    <i class="fas fa-clock"></i>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <span>កំពុងអនុវត្ត (In Progress)</span>
+                    <strong id="statInProgress">0</strong>
+                </div>
+                <div class="stat-icon icon-progress">
+                    <i class="fas fa-spinner"></i>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <span>បានបញ្ចប់ (Completed)</span>
+                    <strong id="statCompleted">0</strong>
+                </div>
+                <div class="stat-icon icon-completed">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+            <div class="filter-tabs">
+                <button class="tab-btn active" data-filter="all">ទាំងអស់ (All)</button>
+                <button class="tab-btn" data-filter="Pending">រង់ចាំ (Pending)</button>
+                <button class="tab-btn" data-filter="In Progress">កំពុងធ្វើ (In Progress)</button>
+                <button class="tab-btn" data-filter="Completed">បានបញ្ចប់ (Completed)</button>
+            </div>
+
+            <div class="filter-selects">
+                <select class="filter-select" id="typeFilter">
+                    <option value="">ប្រភេទកិច្ចការទាំងអស់</option>
+                    <option value="Watering">💧 ស្រោចទឹក (Watering)</option>
+                    <option value="Feeding">🌾 ផ្តល់ចំណី (Feeding)</option>
+                    <option value="Fertilizing">🧪 ដាក់ជី (Fertilizing)</option>
+                    <option value="Harvesting">🥕 ប្រមូលផល (Harvesting)</option>
+                    <option value="Inspection">🔍 ត្រួតពិនិត្យ (Inspection)</option>
+                    <option value="Maintenance">🔧 ថែទាំ/ជួសជុល (Maintenance)</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Task List -->
+        <div class="task-grid" id="taskList">
+            <!-- Rendered by JS -->
+        </div>
+    </main>
+
+    <!-- Create Task Modal -->
+    <div class="modal-overlay" id="newTaskModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2><i class="fas fa-plus-circle" style="color:var(--primary)"></i> បន្ថែមកិច្ចការកសិដ្ឋានថ្មី</h2>
+                <button class="modal-close" id="btnCloseModal">&times;</button>
+            </div>
+            <form id="newTaskForm">
+                <div class="form-group">
+                    <label>ចំណងជើងកិច្ចការ *</label>
+                    <input type="text" id="taskTitle" name="title" required placeholder="ឧ. ស្រោចទឹករោងសំណាញ់ A">
+                </div>
+                <div class="form-group">
+                    <label>ប្រភេទកិច្ចការ (Task Type) *</label>
+                    <select id="taskType" name="task_type" required>
+                        <option value="Watering">💧 ស្រោចទឹក (Watering)</option>
+                        <option value="Feeding">🌾 ផ្តល់ចំណីសត្វ (Feeding)</option>
+                        <option value="Fertilizing">🧪 ដាក់ជីកំប៉ុស្ត (Fertilizing)</option>
+                        <option value="Harvesting">🥕 ប្រមូលផលកសិផល (Harvesting)</option>
+                        <option value="Inspection">🔍 ត្រួតពិនិត្យសំណើម/ជំងឺ (Inspection)</option>
+                        <option value="Maintenance">🔧 ថែទាំប្រព័ន្ធដំណក់ទឹក (Maintenance)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>អាទិភាព (Priority)</label>
+                    <select id="taskPriority" name="priority">
+                        <option value="Medium">Medium (មធ្យម)</option>
+                        <option value="High">High (ខ្ពស់)</option>
+                        <option value="Urgent">Urgent (បន្ទាន់)</option>
+                        <option value="Low">Low (ទាប)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>កាលបរិច្ឆេទកំណត់ (Due Date)</label>
+                    <input type="date" id="taskDueDate" name="due_date">
+                </div>
+                <div class="form-group">
+                    <label>ការណែនាំ / សេចក្តីលម្អិត</label>
+                    <textarea id="taskDesc" name="description" rows="3" placeholder="ពិពណ៌នាការងារដែលត្រូវធ្វើ..."></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-action btn-secondary" id="btnCancelModal">បោះបង់</button>
+                    <button type="submit" class="btn-action btn-primary">រក្សាទុក</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast"></div>
+
+    <script>
+        const TYPE_ICONS = {
+            Watering: { icon: "fa-droplet", class: "type-watering", label: "ស្រោចទឹក" },
+            Feeding: { icon: "fa-wheat-awn", class: "type-feeding", label: "ផ្តល់ចំណី" },
+            Fertilizing: { icon: "fa-flask", class: "type-fertilizing", label: "ដាក់ជី" },
+            Harvesting: { icon: "fa-carrot", class: "type-harvesting", label: "ប្រមូលផល" },
+            Maintenance: { icon: "fa-wrench", class: "type-maintenance", label: "ថែទាំ" },
+            Inspection: { icon: "fa-magnifying-glass", class: "type-inspection", label: "ត្រួតពិនិត្យ" },
+        };
+
+        let currentTasks = [];
+        let activeFilter = "all";
+        let typeFilterValue = "";
+
+        function showToast(msg) {
+            const t = document.getElementById("toast");
+            t.textContent = msg;
+            t.classList.add("show");
+            setTimeout(() => t.classList.remove("show"), 3000);
+        }
+
+        function getAuthToken() {
+            return localStorage.getItem("of_access_token") || "";
+        }
+
+        function getAuthHeaders() {
+            const token = getAuthToken();
+            return {
+                "Content-Type": "application/json",
+                ...(token ? { "Authorization": `Bearer ${token}` } : {})
+            };
+        }
+
+        function checkAuth() {
+            const userStr = localStorage.getItem("of_user");
+            if (!userStr) {
+                window.location.href = "/login";
+                return null;
+            }
+            try {
+                const user = JSON.parse(userStr);
+                document.getElementById("staffUserName").textContent = user.name || user.email || "បុគ្គលិក";
+                document.getElementById("staffRoleBadge").textContent = user.role_name || "Staff";
+                return user;
+            } catch (e) {
+                window.location.href = "/login";
+                return null;
+            }
+        }
+
+        async function fetchTasks() {
+            try {
+                const res = await fetch("/api/tasks/my", { credentials: "omit", headers: getAuthHeaders() });
+                if (res.status === 401) {
+                    window.location.href = "/login";
+                    return;
+                }
+                const data = await res.json();
+                if (data.success) {
+                    currentTasks = data.tasks || [];
+                    updateStats(data.stats);
+                    renderTasks();
+                } else {
+                    showToast(data.detail || "Error loading tasks");
+                }
+            } catch (err) {
+                console.error("Error loading tasks:", err);
+                showToast("Failed to connect to task API");
+            }
+        }
+
+        function updateStats(stats) {
+            if (!stats) return;
+            document.getElementById("statTotal").textContent = stats.total || 0;
+            document.getElementById("statPending").textContent = stats.pending || 0;
+            document.getElementById("statInProgress").textContent = stats.in_progress || 0;
+            document.getElementById("statCompleted").textContent = stats.completed || 0;
+        }
+
+        function renderTasks() {
+            const container = document.getElementById("taskList");
+            const filtered = currentTasks.filter(t => {
+                const matchesStatus = activeFilter === "all" || t.status === activeFilter;
+                const matchesType = !typeFilterValue || t.task_type === typeFilterValue;
+                return matchesStatus && matchesType;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-clipboard-check"></i>
+                        <h3>មិនមានកិច្ចការក្នុងបញ្ជីនេះទេ</h3>
+                        <p>កិច្ចការថ្មីនឹងបង្ហាញនៅទីនេះនៅពេលមានការចាត់តាំង</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(t => {
+                const typeInfo = TYPE_ICONS[t.task_type] || { icon: "fa-tasks", class: "type-inspection", label: t.task_type };
+                const priorityClass = "priority-" + (t.priority || "Medium");
+                const statusClass = "status-" + (t.status ? t.status.replace(" ", "-") : "Pending");
+
+                let actionBtn = "";
+                if (t.status === "Pending") {
+                    actionBtn = `
+                        <button class="btn-status-action btn-start" onclick="updateStatus('${t._id}', 'In Progress')">
+                            <i class="fas fa-play"></i> ចាប់ផ្តើម (Start)
+                        </button>
+                    `;
+                } else if (t.status === "In Progress") {
+                    actionBtn = `
+                        <button class="btn-status-action btn-complete" onclick="updateStatus('${t._id}', 'Completed')">
+                            <i class="fas fa-check"></i> បញ្ចប់ (Done)
+                        </button>
+                    `;
+                } else if (t.status === "Completed") {
+                    actionBtn = `
+                        <span style="color:#16a34a; font-weight:800; font-size:12px;">
+                            <i class="fas fa-check-double"></i> បានរួចរាល់
+                        </span>
+                    `;
+                }
+
+                return `
+                    <div class="task-card">
+                        <div class="task-type-badge ${typeInfo.class}">
+                            <i class="fas ${typeInfo.icon}"></i>
+                        </div>
+                        <div class="task-details">
+                            <h3>${escapeHtml(t.title)}</h3>
+                            <p>${escapeHtml(t.description || "គ្មានការពិពណ៌នាបន្ថែម")}</p>
+                            <div class="task-meta">
+                                <span class="priority-pill ${priorityClass}">អាទិភាព: ${t.priority || 'Medium'}</span>
+                                <span><i class="fas fa-tag"></i> ${typeInfo.label}</span>
+                                <span><i class="fas fa-calendar"></i> ${t.due_date || 'ថ្ងៃនេះ'}</span>
+                                ${t.notes ? `<span><i class="fas fa-sticky-note"></i> ${escapeHtml(t.notes)}</span>` : ''}
+                            </div>
+                        </div>
+                        <div>
+                            <span class="status-badge ${statusClass}">
+                                ${t.status === 'Completed' ? '<i class="fas fa-check"></i>' : '<i class="fas fa-clock"></i>'}
+                                ${t.status}
+                            </span>
+                        </div>
+                        <div class="task-actions">
+                            ${actionBtn}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        async function updateStatus(taskId, newStatus) {
+            try {
+                let note = "";
+                if (newStatus === "Completed") {
+                    note = prompt("បញ្ចូលកំណត់សម្គាល់ការបញ្ចប់ (Optional note):", "") || "";
+                }
+                const res = await fetch(`/api/tasks/${taskId}/status`, {
+                    method: "PATCH",
+                    headers: getAuthHeaders(),
+                    body: JSON.stringify({ status: newStatus, notes: note })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showToast(`ស្ថានភាពបានផ្លាស់ប្តូរទៅជា: ${newStatus}`);
+                    fetchTasks();
+                } else {
+                    showToast(data.detail || "Error updating task");
+                }
+            } catch (err) {
+                console.error("Error updating status:", err);
+                showToast("Failed to update task status");
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // Event Listeners
+        document.addEventListener("DOMContentLoaded", () => {
+            const user = checkAuth();
+            if (user) {
+                fetchTasks();
+            }
+
+            // Set default date in modal
+            document.getElementById("taskDueDate").value = new Date().toISOString().split("T")[0];
+
+            // Tab filter click
+            document.querySelectorAll(".tab-btn").forEach(btn => {
+                btn.addEventListener("click", (e) => {
+                    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+                    e.currentTarget.classList.add("active");
+                    activeFilter = e.currentTarget.dataset.filter;
+                    renderTasks();
+                });
+            });
+
+            // Type filter change
+            document.getElementById("typeFilter").addEventListener("change", (e) => {
+                typeFilterValue = e.target.value;
+                renderTasks();
+            });
+
+            // Refresh button
+            document.getElementById("btnRefreshTasks").addEventListener("click", fetchTasks);
+
+            // Logout button
+            document.getElementById("btnLogout").addEventListener("click", () => {
+                localStorage.removeItem("of_user");
+                localStorage.removeItem("of_access_token");
+                window.location.href = "/login";
+            });
+
+            // Modal open/close
+            const modal = document.getElementById("newTaskModal");
+            document.getElementById("btnOpenNewTaskModal").addEventListener("click", () => {
+                modal.classList.add("active");
+            });
+            document.getElementById("btnCloseModal").addEventListener("click", () => {
+                modal.classList.remove("active");
+            });
+            document.getElementById("btnCancelModal").addEventListener("click", () => {
+                modal.classList.remove("active");
+            });
+
+            // Submit New Task Form
+            document.getElementById("newTaskForm").addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const payload = {
+                    title: document.getElementById("taskTitle").value,
+                    task_type: document.getElementById("taskType").value,
+                    priority: document.getElementById("taskPriority").value,
+                    due_date: document.getElementById("taskDueDate").value,
+                    description: document.getElementById("taskDesc").value,
+                };
+                try {
+                    const res = await fetch("/api/tasks", {
+                        method: "POST",
+                        headers: getAuthHeaders(),
+                        body: JSON.stringify(payload)
+                    });
+                    const data = await res.json();
+                    if (data.success) {
+                        showToast("បានបង្កើតកិច្ចការថ្មីដោយជោគជ័យ!");
+                        modal.classList.remove("active");
+                        document.getElementById("newTaskForm").reset();
+                        fetchTasks();
+                    } else {
+                        showToast(data.detail || "Error creating task");
+                    }
+                } catch (err) {
+                    console.error("Error creating task:", err);
+                    showToast("Failed to create task");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

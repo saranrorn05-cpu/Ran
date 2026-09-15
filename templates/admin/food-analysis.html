@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="km">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Cache-Control" content="no-store">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>វិភាគមុខម្ហូប - Stor K&C Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/css/dashboard/styles.css?v=khmer-font-1">
+    <link rel="stylesheet" href="/static/css/dashboard/role-dashboard.css?v=khmer-font-1">
+    <link rel="stylesheet" href="/static/css/dashboard/dashboard.css?v=khmer-font-1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @media (max-width: 768px) {
+            .role-shell {
+                display: block !important;
+            }
+            .role-sidebar {
+                position: fixed !important;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                width: 280px !important;
+                z-index: 10000 !important;
+                background: #ffffff !important;
+                box-shadow: 4px 0 25px rgba(0,0,0,0.15) !important;
+                transform: translateX(-100%);
+                transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+                display: flex !important;
+                flex-direction: column !important;
+            }
+            .role-sidebar.mobile-open,
+            .role-shell.sidebar-open .role-sidebar {
+                transform: translateX(0) !important;
+            }
+            .sidebar-scrim {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.45);
+                backdrop-filter: blur(2px);
+                z-index: 9998;
+            }
+            .role-shell.sidebar-open .sidebar-scrim {
+                display: block !important;
+            }
+            .role-main {
+                padding: 0 0 84px !important;
+                max-width: 100vw;
+                overflow-x: hidden;
+            }
+            .dashboard-section {
+                padding: 14px !important;
+            }
+        }
+        .role-header {
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            padding: 12px 16px !important;
+            margin-bottom: 0 !important;
+            border-radius: 0 !important;
+            background: #ffffff !important;
+            border: none !important;
+            border-bottom: 1px solid #f1f5f9 !important;
+            width: 100% !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+        }
+        .role-header h1 {
+            margin: 0 !important;
+        }
+        .dashboard-header-actions {
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            gap: 12px !important;
+        }
+        .dashboard-menu-toggle {
+            min-height: 36px !important;
+            height: 36px !important;
+            width: 36px !important;
+            padding: 0 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            border-radius: 12px !important;
+            background: #f3f4f6 !important;
+            color: #374151 !important;
+            box-shadow: none !important;
+            border: none !important;
+            cursor: pointer;
+        }
+        .dashboard-menu-toggle strong {
+            display: none !important;
+        }
+        .dashboard-menu-toggle span {
+            width: auto !important;
+            font-size: 16px !important;
+            color: #374151 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="role-dashboard-body" data-role-dashboard="Admin" data-admin-page="food-analysis">
+    <div class="role-shell">
+        <aside class="role-sidebar">
+            <div class="role-brand">
+                <span class="role-brand-mark">G3</span>
+                <div>
+                    <strong>GROUP3 Admin</strong>
+                    <small>ផ្ទាំងគ្រប់គ្រង</small>
+                </div>
+            </div>
+            <nav class="role-nav" aria-label="ផ្ទាំងគ្រប់គ្រង">
+                <a href="/dashboard"><i class="fas fa-gauge-high" aria-hidden="true"></i> ផ្ទាំងគ្រប់គ្រង</a>
+                <a class="active" href="/dashboard/food-analysis"><i class="fas fa-chart-pie" aria-hidden="true"></i> វិភាគមុខម្ហូប</a>
+                <a href="/dashboard/reports"><i class="fas fa-chart-line" aria-hidden="true"></i> របាយការណ៍</a>
+                <a href="/dashboard/foods"><i class="fas fa-burger" aria-hidden="true"></i> គ្រប់គ្រងមុខម្ហូប</a>
+                <a href="/dashboard/foods/categories"><i class="fas fa-tags" aria-hidden="true"></i> ប្រភេទម្ហូប</a>
+                <a href="/dashboard/orders"><i class="fas fa-clipboard-list" aria-hidden="true"></i> ការបញ្ជាទិញ</a>
+                <a href="/dashboard/cashouts" id="nav-cashout"><i class="fas fa-money-bill-transfer" aria-hidden="true"></i> ដកលុយអ្នកដឹក</a>
+                <a href="/dashboard/coupons"><i class="fas fa-ticket" aria-hidden="true"></i> Promo Code / Coupon</a>
+                <div class="nav-group">
+    <div class="nav-group-header">
+        <span><i class="fas fa-users-cog"></i> គ្រប់គ្រងអ្នកប្រើប្រាស់</span>
+        <i class="fas fa-chevron-down toggle-icon"></i>
+    </div>
+    <div class="nav-group-items">
+        <a href="/dashboard/reviews"><i class="fas fa-star" aria-hidden="true"></i> Review អតិថិជន</a>
+        <a href="/dashboard/users/staff"><i class="fas fa-user-tie" aria-hidden="true"></i> បុគ្គលិក</a>
+        <a href="/dashboard/users/delivery"><i class="fas fa-motorcycle" aria-hidden="true"></i> អ្នកដឹកជញ្ជូន</a>
+        <a href="/dashboard/users/restaurants"><i class="fas fa-store" aria-hidden="true"></i> ម្ចាស់ភោជនីយដ្ឋាន</a>
+    </div>
+</div>
+
+                <div class="nav-group">
+    <div class="nav-group-header">
+        <span><i class="fas fa-star-half-alt"></i> Review & Feedback</span>
+        <i class="fas fa-chevron-down toggle-icon"></i>
+    </div>
+    <div class="nav-group-items">
+        <a href="/dashboard/reviews/food"><i class="fas fa-star" aria-hidden="true"></i> ការវាយតម្លៃម្ហូប</a>
+        <a href="/dashboard/reviews/restaurant"><i class="fas fa-star-half-alt" aria-hidden="true"></i> ការវាយតម្លៃភោជនីយដ្ឋាន</a>
+        <a href="/dashboard/reviews/delivery"><i class="fas fa-truck-fast" aria-hidden="true"></i> ការវាយតម្លៃអ្នកដឹកជញ្ជូន</a>
+        <a href="/dashboard/reviews/feedback"><i class="fas fa-comment-dots" aria-hidden="true"></i> មតិរបស់អតិថិជន</a>
+        <a href="/dashboard/reviews/complaints"><i class="fas fa-exclamation-circle" aria-hidden="true"></i> បណ្ដឹងរបស់អតិថិជន</a>
+    </div>
+</div>
+
+                <div class="nav-group">
+    <div class="nav-group-header">
+        <span><i class="fas fa-clipboard-user"></i> សកម្មភាពបុគ្គលិក</span>
+        <i class="fas fa-chevron-down toggle-icon"></i>
+    </div>
+    <div class="nav-group-items">
+        <a href="/dashboard/staff/login-history"><i class="fas fa-sign-in-alt" aria-hidden="true"></i> ប្រវត្តិ Login</a>
+        <a href="/dashboard/staff/activity-history"><i class="fas fa-history" aria-hidden="true"></i> ប្រវត្តិ Insert / Update / Delete</a>
+        <a href="/dashboard/staff/working-hours"><i class="fas fa-clock" aria-hidden="true"></i> ម៉ោងធ្វើការ</a>
+        <a href="/dashboard/staff/status"><i class="fas fa-toggle-on" aria-hidden="true"></i> ស្ថានភាព Active / Inactive</a>
+    </div>
+</div>
+                
+                <div style="margin-top:16px;"></div>
+                <a href="/"><i class="fas fa-house" aria-hidden="true"></i> មើលគេហទំព័រ</a>
+            </nav>
+            <div class="role-sidebar-footer">
+                <a id="roleLogout" href="#" data-dashboard-action="logout">ចាកចេញ</a>
+            </div>
+        </aside>
+        <main class="role-main bg-slate-50 min-h-screen pb-20 md:pb-8">
+            <!-- 1. Single-Row Top App Bar -->
+            <header class="role-header flex items-center justify-between px-4 py-3 bg-white border-b border-gray-100 shadow-sm sticky top-0 z-40">
+                <div class="flex items-center gap-3">
+                    <button type="button" id="mobileMenuToggle" class="dashboard-menu-toggle flex items-center justify-center w-9 h-9 rounded-xl bg-gray-100 text-gray-700 hover:bg-gray-200 transition focus:outline-none" aria-label="Toggle Navigation">
+                        <i class="fas fa-bars text-gray-700 text-base"></i>
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <h1 id="roleDashboardTitle" class="text-lg font-bold text-gray-800 leading-none">វិភាគមុខម្ហូប</h1>
+                        <span class="text-xs font-semibold text-gray-400 hidden sm:inline">(Analytics)</span>
+                    </div>
+                </div>
+                
+                <div class="dashboard-header-actions flex items-center gap-3">
+                    <!-- Notification Bell with red badge -->
+                    <div class="dashboard-notification-widget relative">
+                        <a href="/dashboard/reviews/complaints" class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center hover:bg-gray-200 transition relative shadow-sm inline-flex" aria-label="Notifications" title="Notifications">
+                            <i class="fas fa-bell text-xs"></i>
+                            <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-red-500 ring-2 ring-white"></span>
+                        </a>
+                    </div>
+
+                    <!-- User Avatar Circle -->
+                    <div class="role-user-pill w-8 h-8 rounded-full bg-emerald-700 text-white font-bold flex items-center justify-center text-xs shadow-sm flex-shrink-0" title="Admin Account">
+                        <span id="roleUserName">A</span>
+                    </div>
+                </div>
+            </header>
+
+            <section class="dashboard-section active p-4 max-w-7xl mx-auto">
+                <!-- 2. Summary & Stat Cards -->
+                <!-- Filter: Clean full-width period selector -->
+                <div class="mb-4">
+                    <div class="relative">
+                        <select id="analysisPeriod" class="w-full py-2 px-3 rounded-xl bg-gray-50 border border-gray-200 text-gray-800 text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 appearance-none shadow-sm cursor-pointer pr-10">
+                            <option value="today">ថ្ងៃនេះ (Today)</option>
+                            <option value="yesterday">ម្សិលមិញ (Yesterday)</option>
+                            <option value="7_days">៧ ថ្ងៃចុងក្រោយ (Last 7 Days)</option>
+                            <option value="30_days" selected>៣០ ថ្ងៃចុងក្រោយ (Last 30 Days)</option>
+                            <option value="this_month">ខែនេះ (This Month)</option>
+                            <option value="this_year">ឆ្នាំនេះ (This Year)</option>
+                            <option value="all">ទាំងអស់ (All Time)</option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-500">
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats: Clean 2x2 or 2x3 Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-4">
+                    <!-- Total Menu -->
+                    <article class="bg-white p-3.5 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between hover:shadow-md transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-semibold text-gray-500">មុខម្ហូបសរុប (Total)</span>
+                            <div class="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center text-xs">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <strong id="kpi-total-menu" class="text-xl font-black text-gray-900 tracking-tight">0</strong>
+                        </div>
+                    </article>
+
+                    <!-- Available -->
+                    <article class="bg-white p-3.5 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between hover:shadow-md transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-semibold text-gray-500">មានលក់ (Available)</span>
+                            <div class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center text-xs">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <strong id="kpi-available-menu" class="text-xl font-black text-emerald-600 tracking-tight">0</strong>
+                        </div>
+                    </article>
+
+                    <!-- Out of Stock (Red tag) -->
+                    <article class="bg-white p-3.5 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between hover:shadow-md transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-semibold text-gray-500">អស់ស្តុក (Out Stock)</span>
+                            <div class="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center text-xs">
+                                <i class="fas fa-triangle-exclamation"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="inline-block bg-rose-50 text-rose-600 border border-rose-200 px-2 py-0.5 rounded-lg">
+                                <strong id="kpi-out-of-stock" class="text-lg font-black leading-none">0</strong>
+                            </span>
+                        </div>
+                    </article>
+
+                    <!-- Revenue -->
+                    <article class="bg-white p-3.5 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between hover:shadow-md transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-semibold text-gray-500">ចំណូល (Revenue)</span>
+                            <div class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center text-xs">
+                                <i class="fas fa-sack-dollar"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <strong id="kpi-total-revenue" class="text-xl font-black text-emerald-600 tracking-tight">$0.00</strong>
+                        </div>
+                    </article>
+
+                    <!-- Profit -->
+                    <article class="bg-white p-3.5 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between hover:shadow-md transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-semibold text-gray-500">ប្រាក់ចំណេញ (Profit)</span>
+                            <div class="w-7 h-7 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center text-xs">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <strong id="kpi-total-profit" class="text-xl font-black text-purple-600 tracking-tight">$0.00</strong>
+                        </div>
+                    </article>
+
+                    <!-- Best Seller -->
+                    <article class="bg-white p-3.5 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between hover:shadow-md transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-semibold text-gray-500">លក់ដាច់បំផុត (Best)</span>
+                            <div class="w-7 h-7 rounded-lg bg-amber-50 text-amber-500 flex items-center justify-center text-xs">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                        </div>
+                        <div class="min-w-0">
+                            <strong id="kpi-best-seller" class="text-xs font-black text-gray-800 truncate block">N/A</strong>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Hidden compatibility elements for API scripts -->
+                <div style="display:none;" aria-hidden="true">
+                    <span id="kpi-total-items-sold"></span>
+                    <span id="kpi-lowest-seller"></span>
+                </div>
+
+                <!-- 3. Stack the Charts Vertically -->
+                <div class="flex flex-col gap-4 mb-4">
+                    <!-- Card 1: Bar Chart (Top 10 Best Selling Menu) -->
+                    <section class="w-full bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
+                        <div class="flex items-center justify-between mb-3 pb-2 border-b border-gray-50">
+                            <h2 class="text-sm font-bold text-gray-800 flex items-center gap-2">
+                                <i class="fas fa-chart-bar text-blue-500"></i>
+                                <span>Top 10 Best Selling Menu</span>
+                            </h2>
+                        </div>
+                        <div class="relative w-full h-64">
+                            <canvas id="top10Chart"></canvas>
+                        </div>
+                    </section>
+
+                    <!-- Card 2: Donut Chart (Sales by Category) -->
+                    <section class="w-full bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
+                        <div class="flex items-center justify-between mb-3 pb-2 border-b border-gray-50">
+                            <h2 class="text-sm font-bold text-gray-800 flex items-center gap-2">
+                                <i class="fas fa-chart-pie text-amber-500"></i>
+                                <span>Sales by Category</span>
+                            </h2>
+                        </div>
+                        <div class="relative w-full h-64 flex items-center justify-center">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- 4. Convert Analytics Table to Mobile List Cards -->
+                <div class="mb-3">
+                    <div class="flex items-center justify-between mb-2.5">
+                        <h2 class="text-sm font-bold text-gray-800 flex items-center gap-2">
+                            <i class="fas fa-list-check text-emerald-600"></i>
+                            <span>តារាងវិភាគមុខម្ហូប (Food Analytics)</span>
+                        </h2>
+                    </div>
+
+                    <!-- Export Buttons: CSV, Excel, and PDF in a clean horizontal row -->
+                    <div class="flex gap-2 mb-3">
+                        <a id="downloadFoodCsv" href="/api/analytics/food/export/csv?period=30_days" download class="flex-1 py-2 px-3 bg-white border border-gray-200 text-gray-700 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm hover:bg-gray-50 active:scale-95 transition">
+                            <i class="fas fa-file-csv text-blue-500 text-sm"></i>
+                            <span>CSV</span>
+                        </a>
+                        <a id="downloadFoodExcel" href="/api/analytics/food/export/excel?period=30_days" download class="flex-1 py-2 px-3 bg-emerald-600 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm hover:bg-emerald-700 active:scale-95 transition">
+                            <i class="fas fa-file-excel text-emerald-100 text-sm"></i>
+                            <span>Excel</span>
+                        </a>
+                        <button type="button" onclick="window.print()" class="flex-1 py-2 px-3 bg-blue-600 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm hover:bg-blue-700 active:scale-95 transition">
+                            <i class="fas fa-file-pdf text-blue-100 text-sm"></i>
+                            <span>PDF</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile Card List (REPLACES raw table on mobile) -->
+                <div id="analyticsCardList" class="space-y-3 md:hidden">
+                    <div class="p-8 text-center bg-white rounded-2xl border border-gray-100 text-gray-500 text-sm">
+                        <i class="fas fa-circle-notch fa-spin text-emerald-600 mr-2"></i> កំពុងផ្ទុកទិន្នន័យ...
+                    </div>
+                </div>
+
+                <!-- Desktop Table (Rendered cleanly on tablets & desktop >= 768px) -->
+                <div class="hidden md:block bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full border-collapse text-left">
+                            <thead class="bg-gray-50/80 border-b border-gray-100 text-gray-600 text-xs font-bold">
+                                <tr>
+                                    <th class="p-3">#</th>
+                                    <th class="p-3">មុខម្ហូប (Food Item)</th>
+                                    <th class="p-3">ប្រភេទ (Category)</th>
+                                    <th class="p-3">តម្លៃ (Price)</th>
+                                    <th class="p-3">ចំនួនលក់ (Sold)</th>
+                                    <th class="p-3">ចំណូល (Revenue)</th>
+                                    <th class="p-3">ថ្លៃដើម (Cost)</th>
+                                    <th class="p-3">ចំណេញ (Profit)</th>
+                                    <th class="p-3">Margin %</th>
+                                    <th class="p-3">Stock</th>
+                                    <th class="p-3">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="analyticsTableBody">
+                                <tr><td colspan="11" class="text-center py-6 text-gray-500">Loading data...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Backdrop for slide-over drawer on mobile -->
+    <div id="sidebarBackdrop" class="hidden fixed inset-0 bg-black/50 z-40 md:hidden"></div>
+
+    <!-- Fixed Bottom Navigation Bar -->
+    <nav class="fixed bottom-0 left-0 right-0 h-16 bg-white border-t border-gray-100 flex justify-around items-center z-50 md:hidden shadow-lg" aria-label="Mobile Navigation">
+        <a href="/dashboard" class="flex flex-col items-center justify-center gap-1 text-gray-500 hover:text-green-600 transition">
+            <i class="fas fa-gauge-high text-base"></i>
+            <span class="text-[10px] font-medium">ផ្ទាំងដើម</span>
+        </a>
+        <a href="/dashboard/orders" class="flex flex-col items-center justify-center gap-1 text-gray-500 hover:text-green-600 transition">
+            <i class="fas fa-clipboard-list text-base"></i>
+            <span class="text-[10px] font-medium">ការកុម្ម៉ង់</span>
+        </a>
+        <a href="/dashboard/food-analysis" class="flex flex-col items-center justify-center gap-1 text-green-600">
+            <i class="fas fa-chart-pie text-base"></i>
+            <span class="text-[10px] font-bold">វិភាគ</span>
+        </a>
+        <a href="/dashboard/foods" class="flex flex-col items-center justify-center gap-1 text-gray-500 hover:text-green-600 transition">
+            <i class="fas fa-burger text-base"></i>
+            <span class="text-[10px] font-medium">ទំនិញ/ម្ហូប</span>
+        </a>
+        <a href="/dashboard/reports" class="flex flex-col items-center justify-center gap-1 text-gray-500 hover:text-green-600 transition">
+            <i class="fas fa-chart-line text-base"></i>
+            <span class="text-[10px] font-medium">របាយការណ៍</span>
+        </a>
+    </nav>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/static/js/dashboard/shared.js?v=authorized-download-2"></script>
+    <script src="/static/js/dashboard/food-analysis.js?v=authorized-analytics-2"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuBtn = document.getElementById('mobileMenuToggle');
+            const sidebar = document.querySelector('.role-sidebar');
+            const backdrop = document.getElementById('sidebarBackdrop');
+            if (menuBtn && sidebar) {
+                menuBtn.addEventListener('click', () => {
+                    sidebar.classList.toggle('mobile-open');
+                    backdrop?.classList.toggle('hidden');
+                });
+            }
+            if (backdrop) {
+                backdrop.addEventListener('click', () => {
+                    sidebar?.classList.remove('mobile-open');
+                    backdrop.classList.add('hidden');
+                });
+            }
+
+            document.getElementById('roleLogout')?.addEventListener('click', (event) => {
+                event.preventDefault();
+                localStorage.removeItem("of_user");
+                document.cookie = "token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+                window.location.href = "/login";
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

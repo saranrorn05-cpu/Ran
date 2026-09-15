@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="km">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Stor K&C - មេរៀន និងការថែទាំកសិកម្ម</title>
+    <link rel="icon" type="image/png" href="/static/images/logo.png">
+    <link rel="stylesheet" href="/static/css/customer/group3-style.css?v=mobile-home-4">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #16a34a;
+            --primary-dark: #15803d;
+            --primary-light: #dcfce7;
+            --primary-border: #86efac;
+            --accent: #ca8a04;
+        }
+
+        .guides-hero {
+            background: linear-gradient(135deg, rgba(22, 163, 74, 0.95), rgba(21, 128, 61, 0.9)), url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=1600&auto=format&fit=crop&q=80') center/cover;
+            color: #fff;
+            padding: 48px 24px;
+            border-radius: 16px;
+            margin: 20px auto;
+            max-width: 1200px;
+            text-align: center;
+            box-shadow: 0 10px 25px -5px rgba(22, 163, 74, 0.25);
+        }
+
+        .guides-hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .guides-hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 24px;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        .guides-filter-bar {
+            max-width: 1200px;
+            margin: 0 auto 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 0 16px;
+        }
+
+        .guides-tabs {
+            display: flex;
+            gap: 10px;
+            background: #f1f5f9;
+            padding: 6px;
+            border-radius: 12px;
+        }
+
+        .guide-tab-btn {
+            background: transparent;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .guide-tab-btn.active {
+            background: #fff;
+            color: var(--primary-dark);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .guide-search-box {
+            position: relative;
+            min-width: 280px;
+        }
+
+        .guide-search-box input {
+            width: 100%;
+            padding: 10px 16px 10px 40px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .guide-search-box input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+        }
+
+        .guide-search-box i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+        }
+
+        .guides-grid {
+            max-width: 1200px;
+            margin: 0 auto 48px;
+            padding: 0 16px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 24px;
+        }
+
+        .guide-card {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            cursor: pointer;
+        }
+
+        .guide-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+            border-color: var(--primary-border);
+        }
+
+        .guide-card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: #e2e8f0;
+        }
+
+        .guide-card-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .guide-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            width: fit-content;
+            margin-bottom: 12px;
+        }
+
+        .guide-badge.crops {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .guide-badge.animals {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .guide-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .guide-summary {
+            font-size: 0.9rem;
+            color: #64748b;
+            line-height: 1.5;
+            margin-bottom: 16px;
+            flex-grow: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .guide-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        .guide-tag {
+            font-size: 0.75rem;
+            background: #f1f5f9;
+            color: #475569;
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+
+        .guide-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 14px;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .read-btn {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .read-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Modal Styles */
+        .guide-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(4px);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .guide-modal.active {
+            display: flex;
+        }
+
+        .guide-modal-content {
+            background: #fff;
+            border-radius: 20px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #334155;
+            font-size: 1.1rem;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+            z-index: 10;
+        }
+
+        .modal-hero-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .modal-inner {
+            padding: 28px;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 12px;
+            line-height: 1.35;
+        }
+
+        .modal-author-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .guidelines-box {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .guidelines-box h4 {
+            color: #166534;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.05rem;
+        }
+
+        .guidelines-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .guidelines-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            color: #15803d;
+            font-size: 0.92rem;
+            line-height: 1.45;
+        }
+
+        .guidelines-list li i {
+            color: #16a34a;
+            margin-top: 3px;
+        }
+
+        .modal-article-body {
+            font-size: 1rem;
+            line-height: 1.75;
+            color: #334155;
+            white-space: pre-line;
+            margin-bottom: 28px;
+        }
+
+        .modal-actions-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+        }
+
+        .modal-actions-footer .shop-btn {
+            background: var(--primary);
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .admin-add-guide-btn {
+            display: none;
+            background: #0f766e;
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            align-items: center;
+            gap: 8px;
+        }
+    </style>
+</head>
+<body class="customer-body">
+    <!-- Top Promo Bar -->
+    <div class="promo-bar promo-bar--ticker" aria-label="ព័ត៌មានប្រូម៉ូសិន">
+        <div class="promo-announcement">
+            <span>ស្វាគមន៍មកកាន់ StorFarm - ផ្គត់ផ្គង់ជី ពូជដំណាំ ថ្នាំកសិកម្ម និងពូជសត្វគុណភាពខ្ពស់ | មេរៀនកសិកម្មឥតគិតថ្លៃ | ដឹកជញ្ជូនរហ័សដល់កសិដ្ឋាន</span>
+            <span aria-hidden="true">ស្វាគមន៍មកកាន់ StorFarm - ផ្គត់ផ្គង់ជី ពូជដំណាំ ថ្នាំកសិកម្ម និងពូជសត្វគុណភាពខ្ពស់ | មេរៀនកសិកម្មឥតគិតថ្លៃ | ដឹកជញ្ជូនរហ័សដល់កសិដ្ឋាន</span>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="store-header">
+        <div class="header-left">
+            <a class="store-logo" href="/" aria-label="Stor K&C home">
+                <img src="/static/images/logo.png" alt="Stor K&C" class="h-10 md:h-12 w-auto object-contain cursor-pointer" class="h-10 md:h-12 w-auto object-contain cursor-pointer" style="height: 40px; max-height: 48px; width: auto; object-fit: contain; cursor: pointer;">
+            </a>
+        </div>
+
+        <div class="header-center">
+            <div class="search-box">
+                <input id="headerSearch" type="search" placeholder="ស្វែងរកជី, ពូជដំណាំ, ថ្នាំកសិកម្ម..." onkeypress="if(event.key==='Enter') window.location.href='/?search='+encodeURIComponent(this.value)">
+                <button class="search-btn" onclick="window.location.href='/?search='+encodeURIComponent(document.getElementById('headerSearch').value)"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+
+        <div class="header-right">
+            <a class="icon-btn" href="/" title="ទៅកាន់ហាងកសិកម្ម" style="margin-right: 8px;">
+                <i class="fas fa-store"></i>
+            </a>
+            <div class="user-menu" id="userActions">
+                <i class="fas fa-user-circle"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Bar -->
+    <nav class="nav-bar">
+        <a href="/" class="nav-item"><i class="fas fa-home"></i> ទំព័រដើមហាង</a>
+        <a href="/guides.html" class="nav-item active" style="color: #16a34a; font-weight: 700;"><i class="fas fa-book-open"></i> មេរៀនកសិកម្ម</a>
+        <div class="nav-actions">
+            <a href="/#favorites" class="nav-item nav-action-item"><i class="fas fa-heart"></i> ចំណូលចិត្ត</a>
+            <a href="/checkout.html" class="nav-item nav-action-item"><i class="fas fa-shopping-cart"></i> កន្ត្រក</a>
+            <a href="/contact.html" class="nav-item nav-action-item"><i class="fas fa-phone"></i> ទាក់ទងយើងខ្ញុំ</a>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <div class="guides-hero">
+        <h1><i class="fas fa-graduation-cap"></i> មជ្ឈមណ្ឌលចំណេះដឹង & បច្ចេកទេសកសិកម្ម</h1>
+        <p>ប្រមូលផ្តុំមេរៀន បច្ចេកទេសដាំដុះដំណាំ វិធីសាស្រ្តចិញ្ចឹមសត្វ និងការប្រើប្រាស់ថ្នាំកសិកម្មប្រកបដោយសុវត្ថិភាពខ្ពស់ ពីអ្នកជំនាញកសិកម្មកម្ពុជា</p>
+        <button id="adminAddGuideBtn" class="admin-add-guide-btn" onclick="openCreateGuideModal()">
+            <i class="fas fa-plus-circle"></i> បង្ហោះមេរៀនថ្មី (Admin/Manager)
+        </button>
+    </div>
+
+    <!-- Filter & Search Bar -->
+    <div class="guides-filter-bar">
+        <div class="guides-tabs">
+            <button class="guide-tab-btn active" data-category="all" onclick="filterCategory('all')">
+                <i class="fas fa-layer-group"></i> មេរៀនទាំងអស់
+            </button>
+            <button class="guide-tab-btn" data-category="ដំណាំ" onclick="filterCategory('ដំណាំ')">
+                <i class="fas fa-wheat-awn"></i> បច្ចេកទេសដំណាំ
+            </button>
+            <button class="guide-tab-btn" data-category="សត្វ" onclick="filterCategory('សត្វ')">
+                <i class="fas fa-paw"></i> ការចិញ្ចឹមសត្វ
+            </button>
+        </div>
+
+        <div class="guide-search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="guideSearchInput" placeholder="ស្វែងរកតាមចំណងជើង មេរៀន ឬពាក្យគន្លឹះ..." oninput="handleSearch(this.value)">
+        </div>
+    </div>
+
+    <!-- Guides Grid -->
+    <div id="guidesGrid" class="guides-grid">
+        <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: #64748b;">
+            <i class="fas fa-spinner fa-spin fa-2x"></i>
+            <p style="margin-top: 10px;">កំពុងផ្ទុកមេរៀនកសិកម្ម...</p>
+        </div>
+    </div>
+
+    <!-- Guide Reading Modal -->
+    <div id="guideModal" class="guide-modal" onclick="if(event.target===this) closeGuideModal()">
+        <div class="guide-modal-content">
+            <button class="modal-close-btn" onclick="closeGuideModal()"><i class="fas fa-times"></i></button>
+            <img id="modalGuideImage" class="modal-hero-img" src="" alt="">
+            <div class="modal-inner">
+                <span id="modalGuideCategory" class="guide-badge crops"></span>
+                <h2 id="modalGuideTitle" class="modal-title"></h2>
+                <div class="modal-author-info">
+                    <span><i class="fas fa-user-tie"></i> <span id="modalGuideAuthor"></span></span>
+                    <span>•</span>
+                    <span><i class="fas fa-calendar-alt"></i> <span id="modalGuideDate"></span></span>
+                </div>
+
+                <div id="modalGuidelinesContainer" class="guidelines-box">
+                    <h4><i class="fas fa-clipboard-check"></i> គោលការណ៍ណែនាំ និងការអនុវត្តសំខាន់ៗ</h4>
+                    <ul id="modalGuidelinesList" class="guidelines-list"></ul>
+                </div>
+
+                <div id="modalGuideContent" class="modal-article-body"></div>
+
+                <div class="modal-actions-footer">
+                    <span id="modalGuideTags" class="guide-tags" style="margin-bottom: 0;"></span>
+                    <a href="/" class="shop-btn"><i class="fas fa-bag-shopping"></i> មើលសម្ភារកសិកម្មពាក់ព័ន្ធ</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Guide Modal (For Admin & Farm Manager) -->
+    <div id="createGuideModal" class="guide-modal" onclick="if(event.target===this) closeCreateGuideModal()">
+        <div class="guide-modal-content" style="max-width: 650px;">
+            <button class="modal-close-btn" onclick="closeCreateGuideModal()"><i class="fas fa-times"></i></button>
+            <div class="modal-inner">
+                <h2 style="margin-bottom: 20px; color: #166534;"><i class="fas fa-plus-circle"></i> បង្ហោះមេរៀនកសិកម្មថ្មី</h2>
+                <form id="createGuideForm" onsubmit="handleCreateGuide(event)">
+                    <div style="margin-bottom: 16px;">
+                        <label style="display: block; font-weight: 600; margin-bottom: 6px;">ចំណងជើងមេរៀន *</label>
+                        <input type="text" id="newGuideTitle" required style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px;">
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+                        <div>
+                            <label style="display: block; font-weight: 600; margin-bottom: 6px;">ប្រភេទកសិកម្ម *</label>
+                            <select id="newGuideCategory" required style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px;">
+                                <option value="ដំណាំ">ដំណាំ (Crops)</option>
+                                <option value="សត្វ">សត្វ (Livestock)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="display: block; font-weight: 600; margin-bottom: 6px;">តំណភ្ជាប់រូបភាព (Image URL)</label>
+                            <input type="url" id="newGuideImage" placeholder="https://..." style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px;">
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 16px;">
+                        <label style="display: block; font-weight: 600; margin-bottom: 6px;">សេចក្តីសង្ខេបខ្លី (Summary)</label>
+                        <textarea id="newGuideSummary" rows="2" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px;"></textarea>
+                    </div>
+                    <div style="margin-bottom: 16px;">
+                        <label style="display: block; font-weight: 600; margin-bottom: 6px;">គោលការណ៍អនុវត្តសំខាន់ៗ (១ ជួរ ១ ចំណុច)</label>
+                        <textarea id="newGuideGuidelines" rows="3" placeholder="ឧទាហរណ៍៖ ភ្ជួរដីឱ្យម៉ដ្ឋ&#10;ដាក់ជីកំប៉ុស្តទ្រាប់បាត" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px;"></textarea>
+                    </div>
+                    <div style="margin-bottom: 16px;">
+                        <label style="display: block; font-weight: 600; margin-bottom: 6px;">ខ្លឹមសារមេរៀនទាំងមូល *</label>
+                        <textarea id="newGuideContent" rows="6" required style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px;"></textarea>
+                    </div>
+                    <div style="margin-bottom: 24px;">
+                        <label style="display: block; font-weight: 600; margin-bottom: 6px;">ពាក្យគន្លឹះ Tags (ខណ្ឌដោយសញ្ញាក្បៀស)</label>
+                        <input type="text" id="newGuideTags" placeholder="ស្រូវ, ជី, ថ្នាំកសិកម្ម" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px;">
+                    </div>
+                    <div style="display: flex; justify-content: flex-end; gap: 12px;">
+                        <button type="button" onclick="closeCreateGuideModal()" style="padding: 10px 20px; border: 1px solid #cbd5e1; background: #fff; border-radius: 8px; cursor: pointer;">បោះបង់</button>
+                        <button type="submit" class="read-btn" style="padding: 10px 24px; font-size: 1rem;"><i class="fas fa-check"></i> បង្ហោះមេរៀន</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="store-footer" style="margin-top: 60px;">
+        <div class="footer-guarantees">
+            <div class="guarantee-item">
+                <i class="fas fa-seedling" style="color: #16a34a;"></i>
+                <div>
+                    <strong>គុណភាពពូជ & ជី 100%</strong>
+                    <small>ស្តង់ដារកសិកម្មជាតិ</small>
+                </div>
+            </div>
+            <div class="guarantee-item">
+                <i class="fas fa-truck-fast" style="color: #16a34a;"></i>
+                <div>
+                    <strong>ដឹកជញ្ជូនរហ័ស</strong>
+                    <small>ដល់កសិដ្ឋាន</small>
+                </div>
+            </div>
+            <div class="guarantee-item">
+                <i class="fas fa-headset" style="color: #16a34a;"></i>
+                <div>
+                    <strong>ប្រឹក្សាបច្ចេកទេស 24/7</strong>
+                    <small>ដោយអ្នកជំនាញកសិកម្ម</small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let allGuides = [];
+        let currentCategory = 'all';
+        let searchQuery = '';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchGuides();
+            checkUserRole();
+        });
+
+        function checkUserRole() {
+            try {
+                const rawUser = localStorage.getItem('of_user');
+                if (rawUser) {
+                    const user = JSON.parse(rawUser);
+                    const role = (user.role || '').toLowerCase();
+                    if (role === 'admin' || role === 'restaurant' || role === 'farm manager' || role === 'manager') {
+                        const btn = document.getElementById('adminAddGuideBtn');
+                        if (btn) btn.style.display = 'inline-flex';
+                    }
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        async function fetchGuides() {
+            try {
+                const res = await fetch('/api/guides');
+                const data = await res.json();
+                if (data.success && Array.isArray(data.guides)) {
+                    allGuides = data.guides;
+                    renderGuides();
+                } else {
+                    document.getElementById('guidesGrid').innerHTML = '<div style="grid-column: 1/-1; text-align: center; color: #dc2626;">មិនអាចទាញយកទិន្នន័យមេរៀនបានទេ។</div>';
+                }
+            } catch (err) {
+                console.error(err);
+                document.getElementById('guidesGrid').innerHTML = '<div style="grid-column: 1/-1; text-align: center; color: #dc2626;">មានបញ្ហាក្នុងការតភ្ជាប់បណ្តាញ។</div>';
+            }
+        }
+
+        function filterCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.guide-tab-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.category === cat);
+            });
+            renderGuides();
+        }
+
+        function handleSearch(query) {
+            searchQuery = query.toLowerCase().trim();
+            renderGuides();
+        }
+
+        function renderGuides() {
+            const grid = document.getElementById('guidesGrid');
+            if (!grid) return;
+
+            const filtered = allGuides.filter(g => {
+                const matchesCat = currentCategory === 'all' || g.category_type === currentCategory;
+                const haystack = `${g.title} ${g.summary || ''} ${g.content || ''} ${(g.tags || []).join(' ')}`.toLowerCase();
+                const matchesSearch = !searchQuery || haystack.includes(searchQuery);
+                return matchesCat && matchesSearch;
+            });
+
+            if (!filtered.length) {
+                grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 60px; color: #64748b;"><i class="fas fa-book-open fa-3x" style="opacity: 0.3; margin-bottom: 12px;"></i><p>មិនមានមេរៀនដែលត្រូវនឹងលក្ខខណ្ឌស្វែងរកនេះទេ។</p></div>';
+                return;
+            }
+
+            grid.innerHTML = filtered.map(g => {
+                const isCrop = g.category_type === 'ដំណាំ';
+                const badgeClass = isCrop ? 'crops' : 'animals';
+                const badgeIcon = isCrop ? 'fa-wheat-awn' : 'fa-paw';
+                const dateStr = (g.created_at || '').slice(0, 10);
+                const tagsHtml = (g.tags || []).map(t => `<span class="guide-tag">#${escapeHtml(t)}</span>`).join('');
+
+                return `
+                    <div class="guide-card" onclick="openGuideModal('${escapeHtml(g.id || g._id)}')">
+                        <img class="guide-card-img" src="${escapeHtml(g.image || 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=600')}" alt="${escapeHtml(g.title)}" onerror="this.src='https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=600'">
+                        <div class="guide-card-body">
+                            <span class="guide-badge ${badgeClass}"><i class="fas ${badgeIcon}"></i> ${escapeHtml(g.category_type || 'ទូទៅ')}</span>
+                            <h3 class="guide-title">${escapeHtml(g.title)}</h3>
+                            <p class="guide-summary">${escapeHtml(g.summary || g.content.slice(0, 120) + '...')}</p>
+                            <div class="guide-tags">${tagsHtml}</div>
+                            <div class="guide-card-footer">
+                                <span><i class="fas fa-user-pen"></i> ${escapeHtml(g.author_name || 'អ្នកជំនាញ')}</span>
+                                <button class="read-btn" type="button"><i class="fas fa-book-reader"></i> អានមេរៀន</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openGuideModal(guideId) {
+            const guide = allGuides.find(g => String(g.id || g._id) === String(guideId));
+            if (!guide) return;
+
+            document.getElementById('modalGuideImage').src = guide.image || 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=800';
+            document.getElementById('modalGuideTitle').textContent = guide.title;
+            document.getElementById('modalGuideAuthor').textContent = guide.author_name || 'អ្នកជំនាញកសិកម្ម';
+            document.getElementById('modalGuideDate').textContent = (guide.created_at || '').slice(0, 10);
+            
+            const catBadge = document.getElementById('modalGuideCategory');
+            const isCrop = guide.category_type === 'ដំណាំ';
+            catBadge.className = `guide-badge ${isCrop ? 'crops' : 'animals'}`;
+            catBadge.innerHTML = `<i class="fas ${isCrop ? 'fa-wheat-awn' : 'fa-paw'}"></i> ${guide.category_type || 'ទូទៅ'}`;
+
+            // Guidelines
+            const guidelinesBox = document.getElementById('modalGuidelinesContainer');
+            const guidelinesList = document.getElementById('modalGuidelinesList');
+            if (guide.care_guidelines && guide.care_guidelines.length > 0) {
+                guidelinesBox.style.display = 'block';
+                guidelinesList.innerHTML = guide.care_guidelines.map(item => `<li><i class="fas fa-circle-check"></i> <span>${escapeHtml(item)}</span></li>`).join('');
+            } else {
+                guidelinesBox.style.display = 'none';
+            }
+
+            document.getElementById('modalGuideContent').textContent = guide.content;
+            document.getElementById('modalGuideTags').innerHTML = (guide.tags || []).map(t => `<span class="guide-tag">#${escapeHtml(t)}</span>`).join('');
+
+            document.getElementById('guideModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeGuideModal() {
+            document.getElementById('guideModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function openCreateGuideModal() {
+            document.getElementById('createGuideModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCreateGuideModal() {
+            document.getElementById('createGuideModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        async function handleCreateGuide(e) {
+            e.preventDefault();
+            const token = localStorage.getItem('of_access_token');
+            if (!token) {
+                alert('សូមចូលប្រើប្រាស់ជាមុនសិន!');
+                return;
+            }
+
+            const title = document.getElementById('newGuideTitle').value.trim();
+            const category_type = document.getElementById('newGuideCategory').value;
+            const image = document.getElementById('newGuideImage').value.trim();
+            const summary = document.getElementById('newGuideSummary').value.trim();
+            const content = document.getElementById('newGuideContent').value.trim();
+            const guidelinesText = document.getElementById('newGuideGuidelines').value.trim();
+            const tagsText = document.getElementById('newGuideTags').value.trim();
+
+            const care_guidelines = guidelinesText ? guidelinesText.split('\n').map(s => s.trim()).filter(Boolean) : [];
+            const tags = tagsText ? tagsText.split(',').map(s => s.trim()).filter(Boolean) : [];
+
+            try {
+                const res = await fetch('/api/guides', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        title,
+                        category_type,
+                        image,
+                        summary,
+                        content,
+                        care_guidelines,
+                        tags,
+                        status: 'Published'
+                    })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    alert('មេរៀនត្រូវបានបង្ហោះជោគជ័យ!');
+                    closeCreateGuideModal();
+                    fetchGuides();
+                } else {
+                    alert(data.detail || 'មិនអាចបង្ហោះមេរៀនបានទេ។');
+                }
+            } catch (err) {
+                console.error(err);
+                alert('មានបញ្ហាក្នុងការបង្ហោះមេរៀន។');
+            }
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+    </script>
+</body>
+</html>
+

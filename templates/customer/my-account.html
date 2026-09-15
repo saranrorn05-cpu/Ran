@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="km">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Stor K&C - គណនី & កសិដ្ឋាន</title>
+    <link rel="icon" type="image/png" href="/static/images/logo.png">
+    <link rel="apple-touch-icon" href="/static/images/logo.png">
+    <!-- Google Fonts (Kantumruy Pro & Battambang) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700;900&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome 6.5.1 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Kantumruy Pro', 'Battambang', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Kantumruy Pro', 'Battambang', sans-serif;
+            background-color: #f8fafc;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .animate-marquee {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee 22s linear infinite;
+        }
+
+        /* Bottom Nav */
+        .k24-bottom-nav {
+            display: none;
+        }
+        @media (max-width: 768px) {
+            body {
+                padding-bottom: 74px !important;
+            }
+            .k24-bottom-nav {
+                display: flex;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                height: 60px;
+                background: #ffffff;
+                border-top: 1px solid #e2e8f0;
+                z-index: 1000;
+                align-items: center;
+                justify-content: space-around;
+                box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.06);
+                padding: 0 4px max(0px, env(safe-area-inset-bottom));
+            }
+            .k24-nav-tab {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                flex: 1;
+                height: 100%;
+                color: #64748b;
+                text-decoration: none;
+                font-size: 0.7rem;
+                font-weight: 600;
+                gap: 3px;
+                background: none;
+                border: none;
+                cursor: pointer;
+                transition: color 0.15s;
+            }
+            .k24-nav-tab i {
+                font-size: 1.15rem;
+            }
+            .k24-nav-tab.active,
+            .k24-nav-tab:hover {
+                color: #1d4ed8;
+                font-weight: 700;
+            }
+            .k24-nav-post-btn {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                flex: 1;
+                background: none;
+                border: none;
+                cursor: pointer;
+                position: relative;
+                text-decoration: none;
+            }
+            .post-btn-circle {
+                width: 48px;
+                height: 48px;
+                border-radius: 50%;
+                background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
+                color: #ffffff;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.25rem;
+                margin-top: -18px;
+                box-shadow: 0 6px 14px rgba(29, 78, 216, 0.35);
+                border: 3px solid #ffffff;
+                transition: transform 0.15s ease;
+            }
+            .k24-nav-post-btn:active .post-btn-circle {
+                transform: scale(0.92);
+            }
+            .k24-nav-post-btn span {
+                font-size: 0.7rem;
+                font-weight: 800;
+                color: #1d4ed8;
+                margin-top: 2px;
+            }
+        }
+
+        /* Order pagination */
+        .order-pagination {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid #f1f5f9;
+        }
+        .order-page-btn {
+            min-width: 34px;
+            height: 34px;
+            display: inline-grid;
+            place-items: center;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            color: #334155;
+            background: #ffffff;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .order-page-btn:hover {
+            color: #1d4ed8;
+            border-color: #93c5fd;
+            background: #eff6ff;
+        }
+        .order-page-btn.active {
+            color: #ffffff;
+            border-color: #1d4ed8;
+            background: #1d4ed8;
+        }
+        .order-page-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #1e293b;
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 9999px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 99999;
+            white-space: nowrap;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Simple Modal */
+        .app-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .app-modal.active {
+            display: flex;
+        }
+        .app-modal-inner {
+            background: #ffffff;
+            border-radius: 20px;
+            max-width: 480px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            animation: modalFadeIn 0.2s ease-out;
+        }
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+
+<body class="customer-body text-gray-800 antialiased">
+
+    <!-- TOP RUNNING MARQUEE BAR -->
+    <div class="w-full bg-blue-700 text-white text-xs py-1.5 px-3 overflow-hidden shadow-sm">
+        <div class="whitespace-nowrap animate-marquee font-medium">
+            Stor K&C | ផ្គត់ផ្គង់ម្ហូបអាហារឆ្ងាញ់ៗ ជី ថ្នាំ ពូជកសិកម្ម និងបច្ចេកទេសដាំដុះ-ចិញ្ចឹមសត្វ | ដឹកជញ្ជូនរហ័សទាន់ចិត្ត ២៥ ខេត្ត/ក្រុង 📞 012 345 678
+        </div>
+    </div>
+
+    <!-- CLEAN MOBILE HEADER (Logo Left, Cart + Notification Right, No User Name Collision) -->
+    <header class="w-full bg-white border-b border-gray-100 px-4 py-2.5 shadow-sm sticky top-0 z-40">
+        <div class="max-w-2xl mx-auto flex items-center justify-between">
+            <!-- Left: Brand Logo -->
+            <a href="/" class="flex items-center" aria-label="ទំព័រដើម Stor K&C">
+                <img src="/static/images/logo.png" alt="Stor K&C" class="h-8 w-auto max-h-8 object-contain cursor-pointer" />
+            </a>
+
+            <!-- Right: Notifications & Cart Actions -->
+            <div class="flex items-center gap-3">
+                <!-- Notification Bell -->
+                <a href="/notifications.html" class="relative text-gray-600 hover:text-blue-600 p-1.5 rounded-full hover:bg-gray-100 transition" aria-label="ការជូនដំណឹង" title="ការជូនដំណឹង">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                    </svg>
+                </a>
+
+                <!-- Cart Icon with Red Badge -->
+                <a href="/checkout.html" class="relative text-red-600 p-1.5 rounded-full hover:bg-red-50 transition" title="កន្ត្រកទំនិញ" aria-label="កន្ត្រកទំនិញ">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <span class="absolute -top-1 -right-1 bg-red-600 text-white text-[10px] font-bold rounded-full h-4 w-4 flex items-center justify-center shadow-sm" id="cartCount">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN PROFILE VIEW CONTAINER -->
+    <main class="max-w-2xl mx-auto pb-24 pt-2">
+
+        <!-- 2. MODERN USER PROFILE CARD (Farm Manager / Owner) -->
+        <div class="bg-gradient-to-r from-blue-700 to-indigo-800 text-white rounded-3xl p-5 shadow-lg mx-4 my-3 flex items-center gap-4 relative overflow-hidden">
+            <!-- Subtle decorative background blur -->
+            <div class="absolute -right-8 -top-8 w-32 h-32 bg-white/10 rounded-full blur-xl pointer-events-none"></div>
+
+            <!-- Left: Large Circular Avatar -->
+            <div class="relative shrink-0">
+                <div class="w-16 h-16 rounded-full border-2 border-white/80 bg-white/20 flex items-center justify-center text-xl font-bold text-white shadow-inner overflow-hidden">
+                    <img id="avatarPreview" src="" alt="Avatar" class="w-full h-full object-cover hidden">
+                    <span id="profileAvatarInitial" class="text-xl font-bold">F</span>
+                </div>
+                <!-- Quick Camera Button -->
+                <label for="avatarInput" class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-white text-blue-700 flex items-center justify-center text-[10px] shadow-md cursor-pointer hover:bg-gray-100 transition" title="ប្ដូររូបភាព">
+                    <i class="fas fa-camera"></i>
+                </label>
+                <input type="file" id="avatarInput" accept="image/png, image/jpeg, image/gif, image/webp" class="hidden">
+            </div>
+
+            <!-- Right: User Details -->
+            <div class="flex-1 min-w-0">
+                <span id="accountRoleBadge" class="bg-blue-500/40 text-blue-100 text-[11px] font-semibold px-2.5 py-0.5 rounded-full backdrop-blur-sm inline-block">Farm Manager / Owner</span>
+                <h2 id="accountName" class="text-lg font-bold text-white mt-1 truncate">កសិដ្ឋាន Stor K&C</h2>
+                <p id="accountEmail" class="text-xs text-blue-200 truncate">restaurant@example.com</p>
+            </div>
+        </div>
+
+        <!-- 3. WALLET & LOYALTY POINTS (Modern E-Wallet Style Card) -->
+        <section class="bg-white rounded-2xl p-4 mx-4 shadow-sm border border-gray-100 mb-4">
+            <div class="flex items-center justify-between pb-3 border-b border-gray-100">
+                <div class="flex items-center gap-2 font-bold text-gray-800 text-sm sm:text-base">
+                    <span>💳 កាបូបប្រាក់ & ពិន្ទុ</span>
+                </div>
+                <button type="button" onclick="openTopUpModal()" class="text-xs font-semibold text-blue-600 hover:text-blue-700 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-full transition flex items-center gap-1 cursor-pointer">
+                    <i class="fas fa-plus-circle text-xs"></i> Top Up / ដកប្រាក់
+                </button>
+            </div>
+
+            <!-- 3-Column Metrics -->
+            <div class="grid grid-cols-3 divide-x divide-gray-100 text-center pt-3">
+                <div class="px-1">
+                    <div class="text-xs text-gray-500">សមតុល្យ</div>
+                    <div class="text-base font-black text-gray-900 mt-1" id="walletBalance" data-wallet-balance>$0.00</div>
+                </div>
+                <div class="px-1">
+                    <div class="text-xs text-gray-500">ពិន្ទុសន្សំ</div>
+                    <div class="text-base font-black text-blue-600 mt-1" id="loyaltyPoints" data-wallet-points>0 pts</div>
+                </div>
+                <div class="px-1">
+                    <div class="text-xs text-gray-500">ដឹកមិនជោគជ័យ</div>
+                    <div class="text-base font-black text-red-500 mt-1" id="failedDeliveryCount">0</div>
+                </div>
+            </div>
+
+            <!-- Wallet Policy Warning (if any) -->
+            <div id="walletPolicyAlert" class="mt-3 p-2.5 rounded-lg bg-red-50 text-red-700 text-xs border border-red-200 font-medium" hidden></div>
+        </section>
+
+        <!-- 4. QUICK ACTION LINKS (List Group with iOS/Android style rows) -->
+        <section class="bg-white rounded-2xl mx-4 shadow-sm border border-gray-100 mb-5 overflow-hidden divide-y divide-gray-100">
+            <!-- 1. Store Profile / Farm Dashboard -->
+            <a href="/farm/dashboard" id="storeDashboardRow" class="flex items-center justify-between p-4 hover:bg-gray-50 transition group cursor-pointer">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-green-50 text-green-600 flex items-center justify-center text-base shrink-0">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="text-sm font-bold text-gray-900">ផ្ទាំងគ្រប់គ្រងកសិដ្ឋាន (Farm Manager)</div>
+                        <div class="text-xs text-gray-500 truncate">គ្រប់គ្រងទំនិញ ការបញ្ជាទិញ និងរបាយការណ៍</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-[11px] font-semibold text-green-700 bg-green-100 px-2 py-0.5 rounded-md">Manager</span>
+                    <i class="fas fa-chevron-right text-gray-400 text-xs group-hover:translate-x-0.5 transition-transform"></i>
+                </div>
+            </a>
+
+            <!-- 2. Order History -->
+            <button type="button" onclick="toggleSection('ordersSection')" class="w-full flex items-center justify-between p-4 hover:bg-gray-50 transition group cursor-pointer text-left">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-base shrink-0">
+                        <i class="fas fa-receipt"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="text-sm font-bold text-gray-900">ប្រវត្តិការបញ្ជាទិញ (Order History)</div>
+                        <div class="text-xs text-gray-500 truncate">ពិនិត្យការបញ្ជាទិញ និងស្ថានភាពដឹកជញ្ជូន</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-xs text-gray-500 font-medium" id="orderCountBadge"></span>
+                    <i class="fas fa-chevron-right text-gray-400 text-xs group-hover:translate-x-0.5 transition-transform" id="chevron-ordersSection"></i>
+                </div>
+            </button>
+
+            <!-- 3. Profile Settings (Edit Name/Phone) -->
+            <button type="button" onclick="toggleSection('profileEditSection')" class="w-full flex items-center justify-between p-4 hover:bg-gray-50 transition group cursor-pointer text-left">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-base shrink-0">
+                        <i class="fas fa-user-gear"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="text-sm font-bold text-gray-900">ការកំណត់គណនី (Profile Settings)</div>
+                        <div class="text-xs text-gray-500 truncate">កែប្រែឈ្មោះ លេខទូរស័ព្ទ និងរូបភាព</div>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right text-gray-400 text-xs group-hover:translate-x-0.5 transition-transform" id="chevron-profileEditSection"></i>
+            </button>
+
+            <!-- 4. Change Password -->
+            <button type="button" onclick="toggleSection('passwordSection')" class="w-full flex items-center justify-between p-4 hover:bg-gray-50 transition group cursor-pointer text-left">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-base shrink-0">
+                        <i class="fas fa-key"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="text-sm font-bold text-gray-900">ផ្លាស់ប្ដូរពាក្យសម្ងាត់ (Password)</div>
+                        <div class="text-xs text-gray-500 truncate">ការពារសុវត្ថិភាពគណនីរបស់អ្នក</div>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right text-gray-400 text-xs group-hover:translate-x-0.5 transition-transform" id="chevron-passwordSection"></i>
+            </button>
+
+            <!-- 5. Referral Program -->
+            <button type="button" onclick="toggleSection('referralSection')" class="w-full flex items-center justify-between p-4 hover:bg-gray-50 transition group cursor-pointer text-left">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center text-base shrink-0">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="text-sm font-bold text-gray-900">កម្មវិធីណែនាំមិត្តភក្ដិ (Referral)</div>
+                        <div class="text-xs text-gray-500 truncate">ទទួលបាន 10 ពិន្ទុពេលមិត្តភក្ដិចុះឈ្មោះ</div>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right text-gray-400 text-xs group-hover:translate-x-0.5 transition-transform" id="chevron-referralSection"></i>
+            </button>
+
+            <!-- 6. Language Selection -->
+            <div class="flex items-center justify-between p-4 hover:bg-gray-50 transition group cursor-pointer" onclick="toggleSection('languageSection')">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-base shrink-0">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="text-sm font-bold text-gray-900">ភាសា & រូបិយប័ណ្ណ (Language)</div>
+                        <div class="text-xs text-gray-500 truncate">កំណត់ភាសាបង្ហាញក្នុងកម្មវិធី</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <span class="text-xs text-gray-600 font-semibold bg-gray-100 px-2 py-0.5 rounded">🇰🇭 ខ្មែរ ($)</span>
+                    <i class="fas fa-chevron-right text-gray-400 text-xs group-hover:translate-x-0.5 transition-transform" id="chevron-languageSection"></i>
+                </div>
+            </div>
+
+            <!-- 7. Logout -->
+            <button type="button" onclick="logout()" class="w-full flex items-center justify-between p-4 hover:bg-red-50/50 transition group cursor-pointer text-left">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center text-base shrink-0">
+                        <i class="fas fa-right-from-bracket"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="text-sm font-bold text-red-600">ចាកចេញពីគណនី (Logout)</div>
+                        <div class="text-xs text-red-400 truncate">ចាកចេញពីសម័យកាលបច្ចុប្បន្ន</div>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right text-red-400 text-xs group-hover:translate-x-0.5 transition-transform"></i>
+            </button>
+        </section>
+
+        <!-- ================= EXPANDABLE DETAIL PANELS ================= -->
+
+        <!-- 1. Order History Panel (Active by default) -->
+        <section id="ordersSection" class="bg-white rounded-2xl p-4 mx-4 shadow-sm border border-gray-100 mb-4">
+            <div class="flex items-center justify-between pb-3 border-b border-gray-100 mb-3">
+                <h3 class="font-bold text-gray-900 text-sm flex items-center gap-2">
+                    <i class="fas fa-receipt text-blue-600"></i> ប្រវត្តិការបញ្ជាទិញ
+                </h3>
+                <span class="text-xs text-gray-400">ទំនិញថ្មីៗ</span>
+            </div>
+            <div id="orderList" class="space-y-3">
+                <div class="p-6 text-center text-xs text-gray-400">កំពុងទាញយកទិន្នន័យ...</div>
+            </div>
+        </section>
+
+        <!-- 2. Profile Settings Panel (Collapsed) -->
+        <section id="profileEditSection" class="bg-white rounded-2xl p-4 mx-4 shadow-sm border border-gray-100 mb-4 hidden">
+            <div class="flex items-center justify-between pb-3 border-b border-gray-100 mb-3">
+                <h3 class="font-bold text-gray-900 text-sm flex items-center gap-2">
+                    <i class="fas fa-user-pen text-purple-600"></i> កែប្រែព័ត៌មានផ្ទាល់ខ្លួន
+                </h3>
+                <button type="button" onclick="toggleSection('profileEditSection')" class="text-gray-400 hover:text-gray-600 text-xs">បិទ</button>
+            </div>
+            <form id="profileForm" class="space-y-3">
+                <div>
+                    <label for="profileName" class="block text-xs font-semibold text-gray-700 mb-1">ឈ្មោះ</label>
+                    <input type="text" id="profileName" name="name" required class="w-full text-xs px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 transition">
+                </div>
+                <div>
+                    <label for="profilePhone" class="block text-xs font-semibold text-gray-700 mb-1">លេខទូរស័ព្ទ</label>
+                    <input type="tel" id="profilePhone" name="phone" class="w-full text-xs px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 transition">
+                </div>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2.5 rounded-xl shadow transition">
+                    រក្សាទុកការកែប្រែ
+                </button>
+            </form>
+        </section>
+
+        <!-- 3. Password Change Panel (Collapsed) -->
+        <section id="passwordSection" class="bg-white rounded-2xl p-4 mx-4 shadow-sm border border-gray-100 mb-4 hidden">
+            <div class="flex items-center justify-between pb-3 border-b border-gray-100 mb-3">
+                <h3 class="font-bold text-gray-900 text-sm flex items-center gap-2">
+                    <i class="fas fa-lock text-amber-600"></i> ផ្លាស់ប្ដូរពាក្យសម្ងាត់
+                </h3>
+                <button type="button" onclick="toggleSection('passwordSection')" class="text-gray-400 hover:text-gray-600 text-xs">បិទ</button>
+            </div>
+            <form id="passwordForm" class="space-y-3">
+                <div>
+                    <label for="currentPassword" class="block text-xs font-semibold text-gray-700 mb-1">ពាក្យសម្ងាត់បច្ចុប្បន្ន</label>
+                    <input type="password" id="currentPassword" name="current_password" required class="w-full text-xs px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 transition">
+                </div>
+                <div>
+                    <label for="newPassword" class="block text-xs font-semibold text-gray-700 mb-1">ពាក្យសម្ងាត់ថ្មី</label>
+                    <input type="password" id="newPassword" name="new_password" required minlength="6" class="w-full text-xs px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 transition">
+                    <div class="text-[11px] text-red-500 mt-1 hidden" id="newPasswordMsg">ពាក្យសម្ងាត់ត្រូវមានយ៉ាងតិច 6 តួអក្សរ</div>
+                </div>
+                <div>
+                    <label for="confirmPassword" class="block text-xs font-semibold text-gray-700 mb-1">បញ្ជាក់ពាក្យសម្ងាត់ថ្មី</label>
+                    <input type="password" id="confirmPassword" name="confirm_password" required class="w-full text-xs px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 transition">
+                    <div class="text-[11px] text-red-500 mt-1 hidden" id="confirmPasswordMsg">ពាក្យសម្ងាត់មិនផ្ទៀងផ្ទាត់គ្នាទេ</div>
+                </div>
+                <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold py-2.5 rounded-xl shadow transition">
+                    ប្ដូរពាក្យសម្ងាត់
+                </button>
+            </form>
+        </section>
+
+        <!-- 4. Referral Program Panel (Collapsed) -->
+        <section id="referralSection" class="bg-white rounded-2xl p-4 mx-4 shadow-sm border border-gray-100 mb-4 hidden">
+            <div class="flex items-center justify-between pb-3 border-b border-gray-100 mb-3">
+                <h3 class="font-bold text-gray-900 text-sm flex items-center gap-2">
+                    <i class="fas fa-gift text-pink-600"></i> កម្មវិធីណែនាំមិត្តភក្ដិ
+                </h3>
+                <button type="button" onclick="toggleSection('referralSection')" class="text-gray-400 hover:text-gray-600 text-xs">បិទ</button>
+            </div>
+            <p class="text-xs text-gray-600 leading-relaxed mb-3">
+                ចែករំលែកតំណនេះទៅមិត្តភក្ដិ។ ពេលមិត្តភក្ដិចុះឈ្មោះដោយប្រើកូដរបស់អ្នក អ្នកទាំងពីរនឹងទទួលបាន <span class="font-bold text-blue-600">+10 ពិន្ទុ</span> ក្នុងកាបូបប្រាក់។
+            </p>
+            <div class="flex items-center gap-2">
+                <input type="text" id="referralLink" readonly class="flex-1 text-xs px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl text-gray-600 focus:outline-none select-all truncate">
+                <button type="button" onclick="copyReferralLink()" class="shrink-0 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2 rounded-xl shadow transition flex items-center gap-1.5">
+                    <i class="fas fa-copy"></i> ចម្លង
+                </button>
+            </div>
+        </section>
+
+        <!-- 5. Language Panel (Collapsed) -->
+        <section id="languageSection" class="bg-white rounded-2xl p-4 mx-4 shadow-sm border border-gray-100 mb-4 hidden">
+            <div class="flex items-center justify-between pb-3 border-b border-gray-100 mb-3">
+                <h3 class="font-bold text-gray-900 text-sm flex items-center gap-2">
+                    <i class="fas fa-globe text-teal-600"></i> ភាសា & រូបិយប័ណ្ណ
+                </h3>
+                <button type="button" onclick="toggleSection('languageSection')" class="text-gray-400 hover:text-gray-600 text-xs">បិទ</button>
+            </div>
+            <div class="space-y-2">
+                <label class="flex items-center justify-between p-3 rounded-xl border border-blue-200 bg-blue-50/50 cursor-pointer">
+                    <div class="flex items-center gap-2">
+                        <span class="text-base">🇰🇭</span>
+                        <span class="text-xs font-bold text-gray-800">ភាសាខ្មែរ (Khmer - USD $)</span>
+                    </div>
+                    <input type="radio" name="app_lang" checked class="text-blue-600">
+                </label>
+                <label class="flex items-center justify-between p-3 rounded-xl border border-gray-100 hover:bg-gray-50 cursor-pointer">
+                    <div class="flex items-center gap-2">
+                        <span class="text-base">🇬🇧</span>
+                        <span class="text-xs font-semibold text-gray-700">English (USD $)</span>
+                    </div>
+                    <input type="radio" name="app_lang" class="text-blue-600">
+                </label>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- TOP UP / WITHDRAW MODAL -->
+    <div id="topUpModal" class="app-modal" onclick="if(event.target===this) closeTopUpModal()">
+        <div class="app-modal-inner p-5 space-y-4">
+            <div class="flex items-center justify-between pb-2 border-b border-gray-100">
+                <h3 class="font-bold text-gray-900 text-base flex items-center gap-2">
+                    <i class="fas fa-wallet text-blue-600"></i> បញ្ចូលប្រាក់ / ដកប្រាក់ (Top Up)
+                </h3>
+                <button type="button" onclick="closeTopUpModal()" class="text-gray-400 hover:text-gray-600 text-sm p-1" aria-label="Close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="space-y-3 text-xs text-gray-600">
+                <div class="p-3 bg-blue-50 border border-blue-100 rounded-xl text-blue-800">
+                    <div class="font-bold text-sm mb-1">🏦 ជម្រើសទូទាត់រហ័ស</div>
+                    <p>លោកអ្នកអាចបញ្ចូលប្រាក់តាមរយៈ <strong>Bakong KHQR</strong> ឬ <strong>ABA PayWay</strong> ដោយស្វ័យប្រវត្តិនៅពេល Checkout ឬទំនាក់ទំនងផ្នែកគាំទ្រ។</p>
+                </div>
+                <div class="p-3 bg-gray-50 border border-gray-100 rounded-xl space-y-1.5">
+                    <div class="font-bold text-gray-800">📞 សេវាបម្រើអតិថិជន ២៤/៧</div>
+                    <p>លេខទូរស័ព្ទ: <strong>012 345 678 / 098 765 432</strong></p>
+                    <p>Telegram: <strong>@storkc_support</strong></p>
+                </div>
+            </div>
+            <button type="button" onclick="closeTopUpModal()" class="w-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2.5 rounded-xl shadow transition">
+                យល់ព្រម
+            </button>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="toast"></div>
+
+    <!-- KHMER24 STYLE MOBILE BOTTOM NAVIGATION BAR -->
+    <nav class="k24-bottom-nav" aria-label="Mobile Navigation">
+        <a href="/" class="k24-nav-tab" data-view="menu">
+            <i class="fas fa-home"></i>
+            <span>ទំព័រដើម</span>
+        </a>
+        <a href="/?category=all" class="k24-nav-tab" id="k24NavCategoryBtn" aria-label="ជំពូកទំនិញ">
+            <i class="fas fa-shapes"></i>
+            <span>ជំពូក</span>
+        </a>
+        <a href="/#post" class="k24-nav-post-btn" id="k24NavPostBtn" aria-label="ដាក់លក់ទំនិញ">
+            <div class="post-btn-circle">
+                <i class="fas fa-plus"></i>
+            </div>
+            <span>ដាក់លក់</span>
+        </a>
+        <a href="/contact.html" class="k24-nav-tab" id="k24NavChatBtn" aria-label="សារ និងជំនួយ">
+            <i class="fas fa-comment-dots"></i>
+            <span>សារ</span>
+        </a>
+        <a href="/my-account.html" class="k24-nav-tab active" id="k24NavAccountBtn" aria-label="គណនី">
+            <i class="fas fa-user"></i>
+            <span>គណនី</span>
+        </a>
+    </nav>
+
+    <!-- CUSTOMER SCRIPTS -->
+    <script src="/static/js/customer/app.js?v=auth-session-fix-2"></script>
+    <script>
+        const AVATAR_MAX_SIZE = 5 * 1024 * 1024;
+        const ORDER_HISTORY_PAGE_SIZE = 5;
+        let selectedAvatarFile = null;
+        let avatarObjectUrl = "";
+        let orderHistoryPage = 1;
+
+        function toast(message) {
+            const toastEl = document.getElementById('toast');
+            if (!toastEl) return;
+            toastEl.textContent = message;
+            toastEl.classList.add('show');
+            setTimeout(() => {
+                toastEl.classList.remove('show');
+            }, 2600);
+        }
+
+        function toggleSection(sectionId) {
+            const el = document.getElementById(sectionId);
+            if (!el) return;
+            const isHidden = el.classList.contains('hidden');
+            // Toggle
+            if (isHidden) {
+                el.classList.remove('hidden');
+                el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            } else {
+                el.classList.add('hidden');
+            }
+            // Rotate chevron if present
+            const chevron = document.getElementById('chevron-' + sectionId);
+            if (chevron) {
+                chevron.classList.toggle('rotate-90', isHidden);
+            }
+        }
+
+        function openTopUpModal() {
+            document.getElementById('topUpModal')?.classList.add('active');
+        }
+
+        function closeTopUpModal() {
+            document.getElementById('topUpModal')?.classList.remove('active');
+        }
+
+        function withCache(url) {
+            if (!url) return "";
+            return `${url}${url.includes("?") ? "&" : "?"}v=${Date.now()}`;
+        }
+
+        function setAvatarPreview(url) {
+            const avatarPreview = document.getElementById('avatarPreview');
+            const initialSpan = document.getElementById('profileAvatarInitial');
+            const initial = String(state.user?.name || "F").trim().charAt(0).toUpperCase() || "F";
+
+            if (url) {
+                avatarPreview.onerror = () => {
+                    avatarPreview.onerror = null;
+                    avatarPreview.classList.add('hidden');
+                    if (initialSpan) {
+                        initialSpan.textContent = initial;
+                        initialSpan.classList.remove('hidden');
+                    }
+                };
+                avatarPreview.src = url;
+                avatarPreview.classList.remove('hidden');
+                if (initialSpan) initialSpan.classList.add('hidden');
+            } else {
+                avatarPreview.classList.add('hidden');
+                if (initialSpan) {
+                    initialSpan.textContent = initial;
+                    initialSpan.classList.remove('hidden');
+                }
+            }
+        }
+
+        function orderHistoryTotalPages() {
+            return Math.max(1, Math.ceil((state.orders || []).length / ORDER_HISTORY_PAGE_SIZE));
+        }
+
+        function clampOrderHistoryPage(page) {
+            return Math.min(Math.max(Number(page) || 1, 1), orderHistoryTotalPages());
+        }
+
+        function orderHistoryPageNumbers(totalPages, currentPage) {
+            if (totalPages <= 7) return Array.from({ length: totalPages }, (_, index) => index + 1);
+            const pages = new Set([1, totalPages, currentPage - 1, currentPage, currentPage + 1]);
+            if (currentPage <= 3) [2, 3, 4].forEach((page) => pages.add(page));
+            if (currentPage >= totalPages - 2) [totalPages - 3, totalPages - 2, totalPages - 1].forEach((page) => pages.add(page));
+            return Array.from(pages).filter((page) => page >= 1 && page <= totalPages).sort((a, b) => a - b);
+        }
+
+        function renderOrderPagination(totalPages, currentPage, totalOrders) {
+            if (totalPages <= 1) return "";
+            const pages = orderHistoryPageNumbers(totalPages, currentPage);
+            let lastPage = 0;
+            const pageButtons = pages.map((page) => {
+                const gap = page - lastPage > 1 ? `<span class="order-page-btn" aria-hidden="true">...</span>` : "";
+                lastPage = page;
+                return `${gap}<button class="order-page-btn ${page === currentPage ? "active" : ""}" type="button" data-order-page="${page}" ${page === currentPage ? 'aria-current="page"' : ""}>${page}</button>`;
+            }).join("");
+            const start = (currentPage - 1) * ORDER_HISTORY_PAGE_SIZE + 1;
+            const end = Math.min(currentPage * ORDER_HISTORY_PAGE_SIZE, totalOrders);
+            return `
+                <nav class="order-pagination" aria-label="Order history pages">
+                    <button class="order-page-btn" type="button" data-order-page="${currentPage - 1}" ${currentPage <= 1 ? "disabled" : ""}>«</button>
+                    ${pageButtons}
+                    <button class="order-page-btn" type="button" data-order-page="${currentPage + 1}" ${currentPage >= totalPages ? "disabled" : ""}>»</button>
+                </nav>
+                <div class="text-[11px] text-gray-400 text-center mt-2">បង្ហាញ ${start}-${end} ក្នុងចំណោម ${totalOrders} ការបញ្ជាទិញ</div>
+            `;
+        }
+
+        function statusClass(status) {
+            const s = String(status || "").toLowerCase();
+            if (s.includes("complete") || s.includes("deliver") || s.includes("paid")) return "bg-green-100 text-green-700";
+            if (s.includes("cancel") || s.includes("fail") || s.includes("reject")) return "bg-red-100 text-red-700";
+            if (s.includes("prep") || s.includes("cook") || s.includes("process")) return "bg-blue-100 text-blue-700";
+            return "bg-amber-100 text-amber-700";
+        }
+
+        function renderUserOrders() {
+            const node = document.querySelector("#orderList");
+            if (!node) return;
+            if (!state.orders || !state.orders.length) {
+                node.innerHTML = `<div class="p-6 text-center text-xs text-gray-400">មិនទាន់មានប្រវត្តិការបញ្ជាទិញនៅឡើយទេ។</div>`;
+                return;
+            }
+            const totalPages = orderHistoryTotalPages();
+            orderHistoryPage = clampOrderHistoryPage(orderHistoryPage);
+            const startIndex = (orderHistoryPage - 1) * ORDER_HISTORY_PAGE_SIZE;
+            const visibleOrders = state.orders.slice(startIndex, startIndex + ORDER_HISTORY_PAGE_SIZE);
+            node.innerHTML = `
+                <div class="space-y-3">
+                    ${visibleOrders.map((order) => `
+                    <article class="bg-gray-50/80 border border-gray-100 rounded-xl p-3.5 hover:bg-gray-50 transition">
+                        <div class="flex items-center justify-between gap-2 pb-2 border-b border-gray-100">
+                            <div>
+                                <div class="text-xs font-bold text-gray-900">${order.order_code || "ORDER"}</div>
+                                <div class="text-[11px] text-gray-400">${new Date(order.created_at).toLocaleDateString("km-KH")}</div>
+                            </div>
+                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${statusClass(order.status)}">${order.status}</span>
+                        </div>
+                        <div class="text-xs text-gray-600 mt-2 truncate">${order.order_type || "Delivery"}${order.address ? ` • ${order.address}` : ""}</div>
+                        <div class="flex items-center justify-between mt-2 pt-2 border-t border-gray-100 text-xs">
+                            <span class="text-gray-500">${order.payment_method || "Cash"} (${order.payment_status || "Pending"})</span>
+                            <span class="font-bold text-blue-600 text-sm">${money(order.total)}</span>
+                        </div>
+                    </article>
+                    `).join("")}
+                </div>
+                ${renderOrderPagination(totalPages, orderHistoryPage, state.orders.length)}
+            `;
+        }
+
+        function renderWalletPanel(data = {}) {
+            renderWalletSummary();
+            const wallet = data.wallet || state.wallet || {};
+            const failedCount = document.getElementById('failedDeliveryCount');
+            if (failedCount) failedCount.textContent = Number(wallet.failed_delivery_count || 0);
+            const policyAlert = document.getElementById('walletPolicyAlert');
+            if (policyAlert) {
+                const warning = wallet.delivery_warning || "";
+                policyAlert.hidden = !warning;
+                policyAlert.textContent = warning
+                    ? `${warning} Failed deliveries: ${Number(wallet.failed_delivery_count || 0)}.`
+                    : "";
+            }
+        }
+
+        async function loadWalletPanel() {
+            if (!state.user) return;
+            try {
+                const data = await api(`/users/${state.user.id}/wallet`);
+                state.wallet = data.wallet;
+                renderWalletPanel(data);
+            } catch (error) {
+                // Keep default state
+            }
+        }
+
+        async function loadUserAccount() {
+            if (!state.user) {
+                window.location.href = "/login";
+                return;
+            }
+
+            try {
+                const freshUser = await api(`/users/${state.user.id}`);
+                state.user = freshUser.user;
+                localStorage.setItem("of_user", JSON.stringify(state.user));
+            } catch (error) {
+                // Ignore API load error and use cached user
+            }
+
+            const userName = state.user.name || "កសិដ្ឋាន Stor K&C";
+            const userEmail = state.user.email || "restaurant@example.com";
+            const userRole = state.user.role_name || "Farm Manager";
+
+            document.getElementById('accountName').textContent = userName;
+            document.getElementById('accountEmail').textContent = userEmail;
+
+            // Format Role Badge
+            const roleBadge = document.getElementById('accountRoleBadge');
+            if (roleBadge) {
+                const isFarm = userRole.toLowerCase().includes("farm") || userRole.toLowerCase().includes("restaurant") || userRole.toLowerCase().includes("admin") || userRole.toLowerCase().includes("owner");
+                roleBadge.textContent = isFarm ? "Farm Manager / Owner" : userRole;
+            }
+
+            // Sync Store Dashboard link
+            const storeDashboardRow = document.getElementById('storeDashboardRow');
+            if (storeDashboardRow) {
+                const dashHref = dashboardRouteForRole(state.user.role_name);
+                if (dashHref) {
+                    storeDashboardRow.href = dashHref;
+                    storeDashboardRow.classList.remove('hidden');
+                } else {
+                    storeDashboardRow.classList.add('hidden');
+                }
+            }
+
+            // Populate profile form
+            const pName = document.getElementById('profileName');
+            if (pName) pName.value = state.user.name || '';
+            const pPhone = document.getElementById('profilePhone');
+            if (pPhone) pPhone.value = state.user.phone || '';
+
+            const avatarUrl = state.user.avatar_url || state.user.avatar || "";
+            setAvatarPreview(avatarUrl ? withCache(avatarUrl) : "");
+            
+            // Populate referral code
+            const referralLinkInput = document.getElementById('referralLink');
+            if (referralLinkInput && state.user.referral_code) {
+                referralLinkInput.value = `${window.location.origin}/login?ref=${state.user.referral_code}`;
+            }
+
+            await loadWalletPanel();
+
+            try {
+                const data = await api(`/orders/user/${state.user.id}`);
+                state.orders = data.orders || [];
+                const orderBadge = document.getElementById('orderCountBadge');
+                if (orderBadge) orderBadge.textContent = `${state.orders.length} ការបញ្ជាទិញ`;
+                orderHistoryPage = 1;
+                renderUserOrders();
+            } catch (error) {
+                document.querySelector("#orderList").innerHTML = `<div class="p-6 text-center text-xs text-gray-400">មិនអាចទាញយកប្រវត្តិការបញ្ជាទិញបានទេ។</div>`;
+            }
+        }
+
+        // Referral Link Copy
+        window.copyReferralLink = function() {
+            const input = document.getElementById('referralLink');
+            if (input && input.value) {
+                navigator.clipboard.writeText(input.value)
+                    .then(() => toast("បានចម្លងតំណណែនាំមិត្តភក្ដិរួចហើយ!"))
+                    .catch(() => {
+                        input.select();
+                        document.execCommand('copy');
+                        toast("បានចម្លងតំណណែនាំមិត្តភក្ដិរួចហើយ!");
+                    });
+            } else {
+                toast("មិនទាន់មានតំណណែនាំមិត្តភក្ដិទេ។");
+            }
+        };
+
+        async function updateUserProfile(event) {
+            event.preventDefault();
+            if (!state.user) return;
+
+            const formNode = event.currentTarget;
+            const button = formNode.querySelector('button[type="submit"]');
+            const originalText = button.textContent;
+            button.disabled = true;
+            button.textContent = 'កំពុងរក្សាទុក...';
+
+            const form = new FormData(formNode);
+            const name = form.get("name");
+            const phone = form.get("phone");
+
+            try {
+                const data = await api(`/users/${state.user.id}`, {
+                    method: 'PUT',
+                    body: JSON.stringify({ name, phone }),
+                });
+
+                state.user = data.user;
+                localStorage.setItem("of_user", JSON.stringify(state.user));
+
+                if (selectedAvatarFile) {
+                    button.textContent = 'កំពុងរក្សាទុករូបភាព...';
+                    const avatarData = await uploadUserAvatar(selectedAvatarFile);
+                    state.user = avatarData.user;
+                    localStorage.setItem("of_user", JSON.stringify(state.user));
+                    selectedAvatarFile = null;
+                    document.getElementById('avatarInput').value = '';
+                }
+
+                loadUserAccount();
+                toast("ព័ត៌មានផ្ទាល់ខ្លួនត្រូវបានកែប្រែដោយជោគជ័យ!");
+            } catch (error) {
+                toast(error.message);
+            } finally {
+                button.disabled = false;
+                button.textContent = originalText;
+            }
+        }
+
+        async function updateUserPassword(event) {
+            event.preventDefault();
+            if (!state.user) return;
+
+            const formNode = event.currentTarget;
+            const button = formNode.querySelector('button[type="submit"]');
+            const originalText = button.textContent;
+            button.disabled = true;
+            button.textContent = 'កំពុងប្ដូរ...';
+
+            const form = new FormData(formNode);
+            const newPassword = form.get("new_password");
+            const confirmPassword = form.get("confirm_password");
+
+            if (newPassword !== confirmPassword) {
+                toast("ពាក្យសម្ងាត់ថ្មីមិនផ្ទៀងផ្ទាត់គ្នាទេ។");
+                button.disabled = false;
+                button.textContent = originalText;
+                return;
+            }
+
+            try {
+                const data = await api(`/users/${state.user.id}/password`, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        current_password: form.get("current_password"),
+                        new_password: newPassword,
+                    }),
+                });
+                toast(data.message || "ពាក្យសម្ងាត់ត្រូវបានផ្លាស់ប្ដូរដោយជោគជ័យ!");
+                formNode.reset();
+            } catch (error) {
+                toast(error.message);
+            } finally {
+                button.disabled = false;
+                button.textContent = originalText;
+            }
+        }
+
+        function validatePasswordRealtime() {
+            const newPasswordInput = document.getElementById('newPassword');
+            const confirmPasswordInput = document.getElementById('confirmPassword');
+            const newPasswordMsg = document.getElementById('newPasswordMsg');
+            const confirmPasswordMsg = document.getElementById('confirmPasswordMsg');
+            const updateBtn = document.querySelector('#passwordForm button[type="submit"]');
+            if (!newPasswordInput || !confirmPasswordInput || !updateBtn) return;
+
+            const newPassword = newPasswordInput.value;
+            const confirmPassword = confirmPasswordInput.value;
+
+            let isNewPasswordValid = true;
+            let isConfirmPasswordValid = true;
+
+            if (newPassword.length > 0 && newPassword.length < 6) {
+                newPasswordMsg.classList.remove('hidden');
+                isNewPasswordValid = false;
+            } else {
+                newPasswordMsg.classList.add('hidden');
+            }
+
+            if (confirmPassword.length > 0 && newPassword !== confirmPassword) {
+                confirmPasswordMsg.classList.remove('hidden');
+                isConfirmPasswordValid = false;
+            } else {
+                confirmPasswordMsg.classList.add('hidden');
+            }
+
+            updateBtn.disabled = !isNewPasswordValid || !isConfirmPasswordValid || newPassword.length === 0 || confirmPassword.length === 0;
+        }
+
+        async function uploadUserAvatar(file) {
+            if (!state.user || !file) return null;
+
+            const formData = new FormData();
+            formData.append('avatar', file, file.name || 'avatar.png');
+
+            const data = await api(`/users/${state.user.id}/avatar`, {
+                method: 'POST',
+                body: formData,
+            });
+            const nextUser = data.user || { ...state.user, avatar_url: data.avatar_url };
+            const avatarUrl = nextUser.avatar_url || nextUser.avatar || data.avatar_url || "";
+            nextUser.avatar_url = avatarUrl;
+            setAvatarPreview(withCache(avatarUrl));
+            state.user = nextUser;
+            localStorage.setItem("of_user", JSON.stringify(state.user));
+            return data;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            saveCart();
+            saveFavorites();
+            loadUserAccount();
+
+            // Order pagination delegation
+            document.getElementById('orderList')?.addEventListener('click', (event) => {
+                const button = event.target.closest('[data-order-page]');
+                if (!button || button.disabled) return;
+                orderHistoryPage = clampOrderHistoryPage(button.dataset.orderPage);
+                renderUserOrders();
+                document.getElementById('ordersSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+
+            // Forms wiring
+            document.getElementById('profileForm')?.addEventListener('submit', updateUserProfile);
+            document.getElementById('passwordForm')?.addEventListener('submit', updateUserPassword);
+
+            // Realtime password validation
+            const passwordForm = document.getElementById('passwordForm');
+            if (passwordForm) {
+                passwordForm.addEventListener('input', validatePasswordRealtime);
+                validatePasswordRealtime();
+            }
+
+            // Avatar Upload
+            const avatarInput = document.getElementById('avatarInput');
+            if (avatarInput) {
+                avatarInput.addEventListener('change', async () => {
+                    const file = avatarInput.files[0];
+                    if (file) {
+                        if (!file.type.startsWith('image/')) {
+                            toast("សូមជ្រើសរើសឯកសារជារូបភាព");
+                            avatarInput.value = '';
+                            return;
+                        }
+                        if (file.size > AVATAR_MAX_SIZE) {
+                            toast("រូបភាពត្រូវមានទំហំតូចជាង 5MB");
+                            avatarInput.value = '';
+                            return;
+                        }
+
+                        selectedAvatarFile = file;
+                        if (avatarObjectUrl) URL.revokeObjectURL(avatarObjectUrl);
+                        avatarObjectUrl = URL.createObjectURL(file);
+                        const preview = document.getElementById('avatarPreview');
+                        if (preview) {
+                            preview.src = avatarObjectUrl;
+                            preview.classList.remove('hidden');
+                        }
+                        document.getElementById('profileAvatarInitial')?.classList.add('hidden');
+
+                        toast("កំពុងផ្ទុករូបភាពឡើង...");
+                        try {
+                            await uploadUserAvatar(file);
+                            selectedAvatarFile = null;
+                            avatarInput.value = '';
+                            toast("រូបភាពត្រូវបានផ្លាស់ប្ដូរដោយជោគជ័យ!");
+                        } catch (error) {
+                            toast(error.message);
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

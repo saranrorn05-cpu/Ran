@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>កន្ត្រកទំនិញ - Stor K&C</title>
+    <link rel="icon" type="image/png" href="/static/images/logo.png">
+    <link rel="apple-touch-icon" href="/static/images/logo.png">
+    <link rel="stylesheet" href="/static/css/customer/styles.css?v=khmer-font-1">
+    <link rel="stylesheet" href="/static/css/customer/group3-style.css?v=checkout-no-tip-1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* Mobile Header 2-Row Architecture */
+        .store-header.checkout-header {
+            display: flex !important;
+            flex-direction: column !important;
+            width: 100% !important;
+            padding: 0 !important;
+            background: #ffffff !important;
+            border-bottom: 1px solid #e2e8f0 !important;
+            position: sticky !important;
+            top: 0 !important;
+            z-index: 100 !important;
+            overflow: visible !important;
+            gap: 0 !important;
+        }
+
+        .checkout-header-top {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+            padding: 8px 16px !important; /* px-4 py-2 */
+        }
+
+        .header-left .store-logo {
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 8px !important;
+            text-decoration: none !important;
+        }
+
+        .header-left .store-logo img {
+            height: 40px !important;
+            max-height: 48px !important;
+            width: auto !important;
+            object-fit: contain !important;
+            display: block !important;
+        }
+
+        @media (min-width: 768px) {
+            .header-left .store-logo img {
+                height: 48px !important;
+            }
+        }
+
+        .logo-dual-icon {
+            width: 32px !important;
+            height: 32px !important;
+            border-radius: 8px !important;
+            background: #2563eb !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            color: #ffffff !important;
+            font-size: 0.8rem !important;
+            flex-shrink: 0 !important;
+        }
+
+        .header-right {
+            display: flex !important;
+            align-items: center !important;
+            gap: 12px !important;
+            position: relative !important;
+        }
+
+        .cart-btn.k24-icon-btn,
+        .customer-notification-bell {
+            width: 34px !important;
+            height: 34px !important;
+            border-radius: 9999px !important;
+            background: #f3f4f6 !important;
+            border: 1px solid #e5e7eb !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            color: #374151 !important;
+            font-size: 0.9rem !important;
+            cursor: pointer !important;
+            position: relative !important;
+            text-decoration: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            flex-shrink: 0 !important;
+        }
+
+        .cart-count.k24-cart-badge,
+        .customer-notification-count {
+            position: absolute !important;
+            top: -4px !important;
+            right: -4px !important;
+            background: #dc2626 !important;
+            color: #ffffff !important;
+            font-size: 0.65rem !important;
+            font-weight: 700 !important;
+            min-width: 16px !important;
+            height: 16px !important;
+            border-radius: 9999px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            padding: 0 3px !important;
+            border: 1.5px solid #ffffff !important;
+            line-height: 1 !important;
+        }
+
+        /* Profile Avatar */
+        .user-menu.header-user-slot,
+        .account-menu {
+            position: relative !important;
+            display: inline-flex !important;
+            align-items: center !important;
+        }
+
+        .account-trigger .avatar,
+        .header-user-slot .avatar,
+        .user-avatar-circle {
+            width: 34px !important;
+            height: 34px !important;
+            border-radius: 9999px !important;
+            background: #dc2626 !important;
+            color: #ffffff !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            font-weight: 700 !important;
+            font-size: 0.875rem !important;
+            text-transform: uppercase !important;
+            border: 1.5px solid #ffffff !important;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1) !important;
+            cursor: pointer !important;
+        }
+
+        .account-user-name,
+        .account-chevron {
+            display: none !important;
+        }
+
+        @media (min-width: 768px) {
+            .account-user-name { display: inline !important; font-size: 0.85rem !important; font-weight: 700 !important; color: #1e293b !important; margin-left: 6px !important; }
+            .account-chevron { display: inline-block !important; color: #64748b !important; }
+        }
+
+        /* Floating Notification Panel: Default CLOSED */
+        #customerNotificationPanel,
+        .customer-notification-panel {
+            display: none !important;
+            position: absolute !important;
+            right: 0 !important;
+            top: 3rem !important; /* top-12 */
+            z-index: 50 !important;
+            width: 18rem !important; /* w-72 */
+            max-width: 90vw !important;
+            background-color: #ffffff !important;
+            border-radius: 0.75rem !important; /* rounded-xl */
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important; /* shadow-2xl */
+            border: 1px solid #f3f4f6 !important; /* border-gray-100 */
+            padding: 0.75rem !important; /* p-3 */
+            max-height: 20rem !important; /* max-h-80 */
+            overflow-y: auto !important;
+            box-sizing: border-box !important;
+        }
+
+        #customerNotificationPanel.is-open {
+            display: block !important;
+        }
+
+        /* ROW 2: Separate Search Input Box Container */
+        .checkout-search-wrapper {
+            width: 100% !important;
+            box-sizing: border-box !important;
+            padding: 2px 16px 8px !important;
+        }
+
+        .checkout-search-box {
+            display: flex !important;
+            align-items: center !important;
+            background: #f3f4f6 !important;
+            border: 1px solid #e5e7eb !important;
+            border-radius: 9999px !important;
+            padding: 4px 12px !important;
+            height: 38px !important;
+            box-sizing: border-box !important;
+        }
+
+        .checkout-search-box input {
+            width: 100% !important;
+            border: none !important;
+            background: transparent !important;
+            outline: none !important;
+            font-size: 0.84rem !important;
+            color: #1f2937 !important;
+            margin-left: 6px !important;
+        }
+
+        /* Clean Modern Cart Items Card Layout */
+        .cart-list {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 10px !important;
+        }
+
+        .cart-item,
+        article.cart-item {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            background-color: #ffffff !important;
+            padding: 0.875rem !important; /* p-3.5 */
+            border-radius: 0.75rem !important; /* rounded-xl */
+            border: 1px solid #f3f4f6 !important; /* border border-gray-100 */
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important; /* shadow-sm */
+            margin-bottom: 0.625rem !important; /* mb-2.5 */
+            grid-template-columns: none !important;
+            gap: 12px !important;
+        }
+
+        .cart-item-title {
+            margin: 0 !important;
+            font-size: 0.875rem !important;
+            font-weight: 600 !important;
+            color: #1f2937 !important;
+        }
+
+        .cart-item-breakdown {
+            font-size: 0.75rem !important;
+            color: #6b7280 !important;
+            margin-top: 2px !important;
+        }
+
+        .cart-item-total {
+            font-size: 1rem !important;
+            font-weight: 700 !important;
+            color: #111827 !important; /* font-bold text-gray-900 */
+        }
+    </style>
+</head>
+<body class="customer-body checkout-page-body">
+    <div class="promo-bar truncate overflow-hidden whitespace-nowrap bg-blue-600 text-white" style="background: #2563eb !important; color: #ffffff !important;">
+        <span><i class="fas fa-truck"></i> ដឹកជញ្ជូនឥតគិតថ្លៃ ចាប់ពី 3 មុខឡើងទៅ | Stor K&C</span>
+    </div>
+
+    <header class="store-header checkout-header">
+        <!-- ROW 1: Top Navigation Bar (flex items-center justify-between px-4 py-2) -->
+        <div class="checkout-header-top flex items-center justify-between px-4 py-2 w-full">
+            <!-- Left: Brand Logo ("Stor K&C") -->
+            <div class="header-left flex items-center min-w-0">
+                <a class="store-logo flex items-center gap-2" href="/" aria-label="Stor K&C Home">
+                    <img src="/static/images/logo.png" alt="Stor K&C" class="h-10 md:h-12 w-auto object-contain cursor-pointer" />
+                </a>
+            </div>
+
+            <!-- Right: Bell Notification button (with badge) + Cart button + Profile/Account button -->
+            <div class="header-right flex items-center gap-3">
+                <a href="/checkout.html" class="cart-btn k24-icon-btn relative" title="កន្ត្រកទំនិញ" aria-label="កន្ត្រក">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count k24-cart-badge" id="cartCount">0</span>
+                </a>
+                <div class="user-menu header-user-slot relative" id="userActions" title="គណនី">
+                    <span class="avatar user-avatar-circle">D</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ROW 2: Separate Search Input Box Container (No Collision) -->
+        <div class="checkout-search-wrapper w-full px-4 py-1.5">
+            <div class="checkout-search-box w-full flex items-center bg-gray-100 rounded-full px-3 py-1.5 border border-gray-200">
+                <i class="fas fa-search text-gray-400 mr-2 text-sm" aria-hidden="true"></i>
+                <input id="searchInput" type="search" class="w-full bg-transparent border-none outline-none text-sm text-gray-800" placeholder="ស្វែងរក ជី, ថ្នាំ, ពូជ, ម្ហូប..." autocomplete="off">
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav-bar">
+        <a href="/" class="nav-menu-btn"><i class="fas fa-bars"></i> ប្រភេទផលិតផល</a>
+        <a href="/" class="nav-item"><i class="fas fa-home"></i> ដើម</a>
+        <a href="/free-delivery.html" class="nav-item"><i class="fas fa-truck-fast"></i> Free Delivery</a>
+        <a href="/contact.html" class="nav-item"><i class="fas fa-phone"></i> ទាក់ទងយើងខ្ញុំ</a>
+        <span class="nav-spacer"></span>
+        <span class="hot-deal"><i class="fas fa-fire"></i> បង់ប្រាក់</span>
+    </nav>
+
+    <div class="customer-shell group3-customer-shell">
+
+        <main class="main store-main checkout-page-main">
+            <section id="cartView" class="checkout-page-shell">
+                <div class="checkout-steps" aria-label="Checkout steps">
+                    <button class="checkout-step active" type="button" data-step-jump="cart">
+                        <span>1</span>
+                        កន្ត្រក
+                    </button>
+                    <button class="checkout-step" type="button" data-step-jump="info">
+                        <span>2</span>
+                        ព័ត៌មាន
+                    </button>
+                    <div class="checkout-step checkout-step-success">
+                        <span>3</span>
+                        ជោគជ័យ
+                    </div>
+                </div>
+
+                <div class="checkout-flow-grid">
+                    <section id="cartStepPanel" class="checkout-step-panel" data-checkout-step="cart">
+                        <div class="section-head">
+                            <div>
+                                <h2>កន្ត្រក</h2>
+                                <p class="section-note">ពិនិត្យផលិតផល និងចំនួន មុនពេលបញ្ជាទិញ។</p>
+                            </div>
+                            <button id="clearCartBtn" class="ghost-btn" type="button">សម្អាត</button>
+                        </div>
+                        <div id="cartItems" class="cart-list"></div>
+                    </section>
+
+                    <section class="checkout-panel">
+                        <div class="summary-head">
+                            <h2>សរុបការបញ្ជាទិញ</h2>
+                            <span id="summaryItemBadge" class="summary-item-badge">0 មុខ</span>
+                        </div>
+                        <div class="delivery-promo">
+                            <strong id="deliveryPromoTitle">ទិញ 3 មុខឡើងទៅ ដឹកជញ្ជូនឥតគិតថ្លៃ</strong>
+                            <span id="deliveryPromoText">បន្ថែម 3 មុខទៀត ដើម្បីទទួលបាន Free Delivery។</span>
+                            <div class="delivery-progress" aria-hidden="true">
+                                <span id="deliveryProgressFill"></span>
+                            </div>
+                            <button id="addMoreForDeliveryBtn" class="delivery-add-btn" type="button">បន្ថែមផលិតផល</button>
+                        </div>
+                        <div class="summary-lines">
+                            <div>
+                                <span>តម្លៃម្ហូប</span>
+                                <strong id="summaryItemCount">0</strong>
+                            </div>
+                            <div>
+                                <span>បញ្ចុះតម្លៃ</span>
+                                <strong id="summarySubtotal">$0.00</strong>
+                            </div>
+                            <div>
+                                <span>ថ្លៃដឹកជញ្ជូន</span>
+                                <strong id="summaryDelivery">$0.00</strong>
+                            </div>
+                            <div id="summaryDiscountLine" hidden>
+                                <span>Coupon Discount</span>
+                                <strong id="summaryDiscount">$0.00</strong>
+                            </div>
+                            <div id="summaryWalletLine" hidden>
+                                <span>Wallet / Points</span>
+                                <strong id="summaryWallet">$0.00</strong>
+                            </div>
+                            <div class="summary-total-line">
+                                <span>សរុប</span>
+                                <strong id="checkoutTotal">$0.00</strong>
+                            </div>
+                        </div>
+                        <button id="goCheckoutInfoBtn" class="buy-now-btn summary-next-btn" type="button">បន្ទាប់</button>
+                    </section>
+
+                    <section id="infoStepPanel" class="checkout-step-panel checkout-info-panel" data-checkout-step="info" hidden>
+                        <fieldset class="checkout-mode-switch checkout-mode-switch-top" aria-label="ជម្រើសទទួលម្ហូប">
+                            <legend>ជ្រើសរើសរបៀបទទួលម្ហូប</legend>
+                            <div class="checkout-mode-options" role="group" aria-label="ជ្រើសរើសរបៀបទទួលម្ហូប">
+                                <button class="checkout-mode-option active" type="button" data-order-type="Delivery" aria-pressed="true">
+                                    <i class="fas fa-motorcycle" aria-hidden="true"></i>
+                                    <span>
+                                        <strong>ដឹកតាម Delivery</strong>
+                                        <small>បង្ហាញអាសយដ្ឋាន និងទីតាំង Map</small>
+                                    </span>
+                                </button>
+                                <button class="checkout-mode-option" type="button" data-order-type="Dine In" aria-pressed="false">
+                                    <i class="fas fa-utensils" aria-hidden="true"></i>
+                                    <span>
+                                        <strong>ហូបផ្ទាល់</strong>
+                                        <small>បង្ហាញលេខតុសម្រាប់ហាង</small>
+                                    </span>
+                                </button>
+                                <button class="checkout-mode-option" type="button" data-order-type="Pickup" aria-pressed="false">
+                                    <i class="fas fa-bag-shopping" aria-hidden="true"></i>
+                                    <span>
+                                        <strong>មកយកផ្ទាល់</strong>
+                                        <small>បង្ហាញម៉ោងមកយកម្ហូប</small>
+                                    </span>
+                                </button>
+                            </div>
+                        </fieldset>
+                        <div class="section-head">
+                            <div>
+                                <h2>ព័ត៌មាន និងការទូទាត់</h2>
+                                <p class="section-note">បញ្ចូលព័ត៌មានទំនាក់ទំនង និងវិធីទទួលម្ហូប។</p>
+                            </div>
+                        </div>
+                        <form id="checkoutForm" class="checkout-form">
+                            <label class="checkout-contact-field">
+                                ឈ្មោះអតិថិជន
+                                <input name="customer_name" required placeholder="ឈ្មោះអតិថិជន">
+                            </label>
+                            <label class="checkout-contact-field">
+                                Gmail / Email
+                                <input name="email" type="email" placeholder="example@gmail.com">
+                            </label>
+                            <label class="checkout-contact-field">
+                                លេខទូរស័ព្ទ
+                                <input name="phone" required placeholder="លេខទូរស័ព្ទ">
+                            </label>
+                            <label class="checkout-contact-field checkout-delivery-address-field">
+                                អាសយដ្ឋាន
+                                <textarea name="address" rows="3" placeholder="អាសយដ្ឋានដឹកជញ្ជូន"></textarea>
+                            </label>
+                            <div class="checkout-location-picker">
+                                <div class="location-picker-head">
+                                    <div>
+                                        <strong><i class="fas fa-map-location-dot"></i> ទីតាំងដឹកជញ្ជូន</strong>
+                                        <span id="checkoutLocationStatus">មិនទាន់កំណត់ទីតាំង</span>
+                                    </div>
+                                    <button id="useCurrentLocationBtn" class="map-icon-btn" type="button" aria-label="កំណត់ទីតាំងបច្ចុប្បន្ន">
+                                        <i class="fas fa-location-crosshairs" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                                <div id="checkoutLocationPreview" class="checkout-location-preview">
+                                    ចុច icon map ដើម្បីកំណត់ទីតាំង user សម្រាប់អ្នកដឹក។
+                                </div>
+                                <a id="checkoutLocationMapLink" class="checkout-location-link" href="#" target="_blank" rel="noopener" hidden>
+                                    <i class="fas fa-map"></i> មើលលើ Map
+                                </a>
+                                <input type="hidden" name="delivery_latitude" id="deliveryLatitude">
+                                <input type="hidden" name="delivery_longitude" id="deliveryLongitude">
+                                <input type="hidden" name="delivery_map_url" id="deliveryMapUrl">
+                            </div>
+                            <fieldset class="checkout-mode-switch" aria-label="ជម្រើសទទួលម្ហូប">
+                                <legend>ជម្រើសទទួលម្ហូប</legend>
+                                <select class="checkout-mode-select" name="order_type" aria-hidden="true" tabindex="-1">
+                                    <option value="Delivery">ដឹកជញ្ជូន</option>
+                                    <option value="Pickup">មកយកផ្ទាល់</option>
+                                    <option value="Dine In">ហូបផ្ទាល់</option>
+                                </select>
+                                <div class="checkout-mode-options" role="group" aria-label="ជ្រើសរើសរបៀបទទួលម្ហូប">
+                                    <button class="checkout-mode-option active" type="button" data-order-type="Delivery" aria-pressed="true">
+                                        <i class="fas fa-motorcycle" aria-hidden="true"></i>
+                                        <span>
+                                            <strong>ដឹកតាម Delivery</strong>
+                                            <small>បញ្ជូនទៅទីតាំងរបស់អ្នក</small>
+                                        </span>
+                                    </button>
+                                    <button class="checkout-mode-option" type="button" data-order-type="Dine In" aria-pressed="false">
+                                        <i class="fas fa-utensils" aria-hidden="true"></i>
+                                        <span>
+                                            <strong>ហូបផ្ទាល់</strong>
+                                            <small>បញ្ចូលលេខតុសម្រាប់ហាង</small>
+                                        </span>
+                                    </button>
+                                    <button class="checkout-mode-option" type="button" data-order-type="Pickup" aria-pressed="false">
+                                        <i class="fas fa-bag-shopping" aria-hidden="true"></i>
+                                        <span>
+                                            <strong>មកយកផ្ទាល់</strong>
+                                            <small>កំណត់ម៉ោងមកយកម្ហូប</small>
+                                        </span>
+                                    </button>
+                                </div>
+                            </fieldset>
+                            <label id="pickupTimeField" class="checkout-mode-field" hidden>
+                                ម៉ោងមកយក
+                                <input name="pickup_time" type="time">
+                            </label>
+                            <label id="tableNumberField" class="checkout-mode-field" hidden>
+                                លេខតុ
+                                <input name="table_number" placeholder="ឧ. A4">
+                            </label>
+                            <fieldset class="payment-choice" aria-label="Payment option">
+                                <legend>ជម្រើសទូទាត់</legend>
+                                <label class="payment-option">
+                                    <input type="radio" name="payment_timing" value="delivery" checked>
+                                    <span>
+                                        <strong id="payOnReceiveTitle">បង់ពេលម្ហូបដល់</strong>
+                                        <small id="payOnReceiveText">អ្នកដឹកបង្ហាញ QR ពេលម្ហូបដល់</small>
+                                    </span>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="payment_timing" value="now">
+                                    <span>
+                                        <strong>QR Payment</strong>
+                                        <small>Bakong KHQR</small>
+                                    </span>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="payment_timing" value="wallet">
+                                    <span>
+                                        <strong>Wallet</strong>
+                                        <small id="walletChoiceText">Balance $0.00 / 0 points</small>
+                                        <small>ទិញម្តងបាន +5 points, 100 points = $1</small>
+                                    </span>
+                                </label>
+                            </fieldset>
+                            <small id="deliveryFailurePolicyStatus" class="coupon-status" hidden></small>
+                            <input type="hidden" name="payment_method" id="checkoutPaymentMethod" value="Pay on Delivery QR">
+                            <input type="hidden" name="coupon_code" id="checkoutCouponCode">
+                            <div class="checkout-coupon checkout-coupon-confirm">
+                                <label for="checkoutCouponInput">Promo Code / Coupon</label>
+                                <div class="checkout-coupon-row">
+                                    <input id="checkoutCouponInput" type="text" placeholder="?. DISCOUNT50">
+                                    <button id="applyCheckoutCouponBtn" class="delivery-add-btn" type="button">ប្រើ</button>
+                                    <button id="clearCheckoutCouponBtn" class="ghost-btn" type="button" hidden>សម្អាត</button>
+                                </div>
+                                <small id="couponStatus" class="coupon-status">បញ្ចូល Promo Code ដើម្បីពិនិត្យការបញ្ចុះតម្លៃ។</small>
+                            </div>
+                            <div class="checkout-actions-row">
+                                <button id="backToCartStepBtn" class="ghost-btn" type="button">ត្រឡប់</button>
+                                <button id="buyCartNowBtn" class="buy-now-btn" type="submit">បញ្ជាទិញ</button>
+                            </div>
+                            <div id="bakongPaymentBox" class="bakong-payment" hidden>
+                                <div class="bakong-payment-head">
+                                    <div>
+                                        <strong>Bakong payment</strong>
+                                        <span id="bakongPaymentAmount">$0.00</span>
+                                    </div>
+                                    <span id="bakongPaymentStatus" class="payment-status">Waiting</span>
+                                </div>
+                                <div class="bakong-qr-wrap">
+                                    <img id="bakongQrImage" class="bakong-qr" alt="Bakong KHQR">
+                                    <div class="bakong-code-wrap">
+                                        <div class="bakong-loading" id="bakongQrLoading" role="status" aria-live="polite">
+                                            <span class="bakong-loading-spinner" aria-hidden="true"></span>
+                                            <strong>កំពុងរង់ចាំការទូទាត់...</strong>
+                                            <small>សូមស្កេន QR និងបង់ប្រាក់។ ប្រព័ន្ធនឹងពិនិត្យម្តងក្រោយ 30 វិនាទី។</small>
+                                        </div>
+                                        <button id="confirmBakongPaidBtn" type="button" class="primary-action">Check payment</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </section>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer class="store-footer">
+        <div class="footer-guarantees">
+            <div class="guarantee-item">
+                <i class="fas fa-shield-alt"></i>
+                <div>
+                    <strong>ការធានាអតិថិជន ១០០%</strong>
+                    <small>ផលិតផលដើម ១០០%</small>
+                </div>
+            </div>
+            <div class="guarantee-item">
+                <i class="fas fa-dollar-sign"></i>
+                <strong>សងប្រាក់វិញ</strong>
+            </div>
+            <div class="guarantee-item">
+                <i class="fas fa-headphones"></i>
+                <strong>ជំនួយ 24/7</strong>
+            </div>
+            <div class="guarantee-item">
+                <i class="fas fa-truck-fast"></i>
+                <strong>ដឹកជញ្ជូនឥតគិតថ្លៃ 3 មុខឡើងទៅ</strong>
+            </div>
+            <div class="guarantee-item">
+                <i class="fas fa-lock"></i>
+                <strong>SSL 256-bit</strong>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/static/js/customer/app.js?v=auth-session-fix-1"></script>
+    <script src="/static/js/customer/delivery-arrival-alert.js?v=arrival-tip-1"></script>
+</body>
+</html>
