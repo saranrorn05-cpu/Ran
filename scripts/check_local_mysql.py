@@ -1,17 +1,20 @@
 """Read-only MySQL diagnostic for local developers; no data is changed."""
 from pathlib import Path
 import sys
-from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-load_dotenv(ROOT.parent / ".env")
-load_dotenv(ROOT / ".env", override=True)
-
-from database.mysql_store import SchemaMismatchError, connect, validate_schema
 
 
 def main():
+    try:
+        # Use the same project .env and process-environment precedence as FastAPI.
+        import config  # noqa: F401
+        from database.mysql_store import SchemaMismatchError, connect, validate_schema
+    except ModuleNotFoundError:
+        print("Missing Python dependency. Run: python -m pip install -r requirements.txt")
+        return 1
+
     try:
         conn = connect()
         try:
