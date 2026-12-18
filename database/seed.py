@@ -73,104 +73,15 @@ def sync_demo_passwords(db) -> None:
         print(f"Synchronized {updated} demo account password(s).")
 
 
-def seed(reset: bool = False, *, credentials=None):
-    ensure_indexes()
-    return run_in_transaction(lambda: _seed(reset, credentials=credentials))
-
-def _seed(reset: bool, *, credentials=None):
-    db = get_db()
-
-    if not reset:
-        existing_counts = {collection: db[collection].count_documents({}) for collection in SEED_COLLECTIONS}
-        if any(existing_counts.values()):
-            print("Database already has data. Skipping seed to protect existing storage.")
-            print("Use `python database/seed.py --reset` only when you really want to wipe demo data.")
-            print_counts(db)
-            return
-
-    if reset:
-        for col in reversed(SEED_COLLECTIONS):
-            db[col].delete_many({})
-
-    db.users.create_index("email", unique=True)
-    db.coupons.create_index("code", unique=True)
-
-    admin_id = "admin001"
-    staff_user_id = "staffuser001"
-    restaurant_user_id = "restuser001"
-    customer_id = "cust001"
-    delivery_user_id = "driveruser001"
-    def account(role):
-        if credentials is None:
-            email = f"{role}@example.com"
-            return email, DEMO_PASSWORDS[email]
-        return credentials[role]
-
-    db.users.insert_many([
-        {
-            "_id": admin_id,
-            "name": "Admin User",
-            "email": account("admin")[0],
-            "password": hash_password(account("admin")[1]),
-            "phone": "012345678",
-            "role_name": "Admin",
-            "status": "Active",
-            "created_at": now(),
-        },
-        {
-            "_id": staff_user_id,
-            "name": "General Farm Staff",
-            "email": account("staff")[0],
-            "password": hash_password(account("staff")[1]),
-            "phone": "010203040",
-            "role_name": "Staff",
-            "role_type": "Greenhouse Specialist",
-            "assigned_farm_id": "farm001",
-            "status": "Active",
-            "created_at": now(),
-        },
-        {
-            "_id": restaurant_user_id,
-            "name": "Farm Manager / Owner",
-            "email": account("restaurant")[0],
-            "password": hash_password(account("restaurant")[1]),
-            "phone": "011222333",
-            "role_name": "Farm Manager",
-            "status": "Active",
-            "created_at": now(),
-        },
-        {
-            "_id": customer_id,
-            "name": "Demo Customer",
-            "email": account("customer")[0],
-            "password": hash_password(account("customer")[1]),
-            "phone": "098765432",
-            "role_name": "Customer",
-            "status": "Active",
-            "created_at": now(),
-        },
-        {
-            "_id": delivery_user_id,
-            "name": "Farm Staff (បុគ្គលិក)",
-            "email": account("delivery")[0],
-            "password": hash_password(account("delivery")[1]),
-            "phone": "099888777",
-            "role_name": "Staff",
-            "role_type": "Field Operations",
-            "assigned_farm_id": "farm001",
-            "status": "Active",
-            "created_at": now(),
-        },
-    ])
-
-    db.categories.insert_many([
+def original_food_catalog():
+    """Original food-only fixture, shared by seed and non-destructive restore."""
+    categories = [
         {"_id": "cat1", "name": "Pizza", "description": "Italian pizzas", "status": "Active", "created_at": now()},
         {"_id": "cat2", "name": "Burgers", "description": "Beef and chicken burgers", "status": "Active", "created_at": now()},
         {"_id": "cat3", "name": "Asian Bowls", "description": "Noodles and rice bowls", "status": "Active", "created_at": now()},
         {"_id": "cat4", "name": "Drinks", "description": "Soft drinks and juices", "status": "Active", "created_at": now()},
-    ])
-
-    db.foods.insert_many([
+    ]
+    foods = [
     {"_id": "food1", "category_id": "cat1", "name": "Margherita Pizza", "description": "Classic cheese pizza",
      "price": 0.01, "original_price": 10.0, "discount_percent": 15, "stock": 100,
      "image": "https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?auto=format&fit=crop&w=900&q=80",
@@ -350,7 +261,130 @@ def _seed(reset: bool, *, credentials=None):
      "image": "https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?auto=format&fit=crop&w=900&q=80",
      "detail": "Fresh avocado, milk, ice and sugar", "status": "Active", "rating": 4.8, "review_count": 880,
      "delivery_time": "5-10 min", "created_at": now()},
+    ]
+    return categories, foods
+
+
+def restore_food_menu(apply=False):
+    """Preview or restore only the original catalog, never accounts or orders."""
+    def restore():
+        db = get_db()
+        categories, foods = original_food_catalog()
+        actions = {"missing": 0, "hidden": 0}
+        for collection, records in ((db.categories, categories), (db.foods, foods)):
+            for record in records:
+                key = {"_id": record["_id"]}
+                saved = collection.find_one(key)
+                if saved is None:
+                    actions["missing"] += 1
+                    if apply:
+                        collection.update_one(key, {"$setOnInsert": record}, upsert=True)
+                elif saved.get("status") == "Inactive" and saved.get("name") == record["name"]:
+                    actions["hidden"] += 1
+                    if apply:
+                        collection.update_one({**key, "status": "Inactive", "name": record["name"]},
+                                              {"$set": {"status": "Active"}})
+        return actions
+
+    counts = run_in_transaction(restore) if apply else restore()
+    print(f"Food menu {'restored' if apply else 'preview only'}: "
+          f"{counts['missing']} missing and {counts['hidden']} hidden original records.")
+    return counts
+
+
+def seed(reset: bool = False, *, credentials=None):
+    ensure_indexes()
+    return run_in_transaction(lambda: _seed(reset, credentials=credentials))
+
+def _seed(reset: bool, *, credentials=None):
+    db = get_db()
+
+    if not reset:
+        existing_counts = {collection: db[collection].count_documents({}) for collection in SEED_COLLECTIONS}
+        if any(existing_counts.values()):
+            print("Database already has data. Skipping seed to protect existing storage.")
+            print("Use `python database/seed.py --reset` only when you really want to wipe demo data.")
+            print_counts(db)
+            return
+
+    if reset:
+        for col in reversed(SEED_COLLECTIONS):
+            db[col].delete_many({})
+
+    db.users.create_index("email", unique=True)
+    db.coupons.create_index("code", unique=True)
+
+    admin_id = "admin001"
+    staff_user_id = "staffuser001"
+    restaurant_user_id = "restuser001"
+    customer_id = "cust001"
+    delivery_user_id = "driveruser001"
+    def account(role):
+        if credentials is None:
+            email = f"{role}@example.com"
+            return email, DEMO_PASSWORDS[email]
+        return credentials[role]
+
+    db.users.insert_many([
+        {
+            "_id": admin_id,
+            "name": "Admin User",
+            "email": account("admin")[0],
+            "password": hash_password(account("admin")[1]),
+            "phone": "012345678",
+            "role_name": "Admin",
+            "status": "Active",
+            "created_at": now(),
+        },
+        {
+            "_id": staff_user_id,
+            "name": "General Farm Staff",
+            "email": account("staff")[0],
+            "password": hash_password(account("staff")[1]),
+            "phone": "010203040",
+            "role_name": "Staff",
+            "role_type": "Greenhouse Specialist",
+            "assigned_farm_id": "farm001",
+            "status": "Active",
+            "created_at": now(),
+        },
+        {
+            "_id": restaurant_user_id,
+            "name": "Farm Manager / Owner",
+            "email": account("restaurant")[0],
+            "password": hash_password(account("restaurant")[1]),
+            "phone": "011222333",
+            "role_name": "Farm Manager",
+            "status": "Active",
+            "created_at": now(),
+        },
+        {
+            "_id": customer_id,
+            "name": "Demo Customer",
+            "email": account("customer")[0],
+            "password": hash_password(account("customer")[1]),
+            "phone": "098765432",
+            "role_name": "Customer",
+            "status": "Active",
+            "created_at": now(),
+        },
+        {
+            "_id": delivery_user_id,
+            "name": "Farm Staff (បុគ្គលិក)",
+            "email": account("delivery")[0],
+            "password": hash_password(account("delivery")[1]),
+            "phone": "099888777",
+            "role_name": "Staff",
+            "role_type": "Field Operations",
+            "assigned_farm_id": "farm001",
+            "status": "Active",
+            "created_at": now(),
+        },
     ])
+
+    categories, foods = original_food_catalog()
+    db.categories.insert_many(categories)
+    db.foods.insert_many(foods)
 
     db.restaurants.insert_one({
         "_id": "rest1",
@@ -586,4 +620,9 @@ def _seed(reset: bool, *, credentials=None):
 
 
 if __name__ == "__main__":
-    seed(reset=wants_reset())
+    if "--restore-food-menu" in sys.argv:
+        if "--reset" in sys.argv:
+            raise SystemExit("Do not combine menu restoration with --reset.")
+        restore_food_menu(apply="--apply" in sys.argv)
+    else:
+        seed(reset=wants_reset())

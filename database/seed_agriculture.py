@@ -48,18 +48,7 @@ def seed_agriculture():
 
     for cat in categories:
         db.categories.update_one({"_id": cat["_id"]}, {"$set": cat}, upsert=True)
-    # Deactivate old fast-food categories
-    db.categories.update_many(
-        {"_id": {"$nin": [c["_id"] for c in categories]}},
-        {"$set": {"status": "Inactive"}}
-    )
-    print(f"Seeded {len(categories)} agricultural categories and deactivated non-agricultural categories.")
-
-    # Deactivate old food products
-    db.foods.update_many(
-        {"category_id": {"$nin": [c["_id"] for c in categories]}},
-        {"$set": {"status": "Inactive"}}
-    )
+    print(f"Seeded {len(categories)} agricultural categories without hiding other categories.")
 
     # 2. Agricultural Products
     products = [
