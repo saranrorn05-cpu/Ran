@@ -631,6 +631,12 @@
                                 <button id="backToCartStepBtn" class="ghost-btn" type="button">ត្រឡប់</button>
                                 <button id="buyCartNowBtn" class="buy-now-btn" type="submit">បញ្ជាទិញ</button>
                             </div>
+                            <section id="paywaySandboxPanel" hidden style="margin-top:16px">
+                                <strong>ABA PayWay · Sandbox</strong>
+                                <p role="status" aria-live="polite" data-payway-status></p>
+                                <img alt="QR សាកល្បងពី ABA PayWay" hidden style="max-width:100%;height:auto;display:block">
+                                <button type="button" class="ghost-btn">ពិនិត្យការទូទាត់ជាមួយ PayWay</button>
+                            </section>
                             <div id="bakongPaymentBox" class="bakong-payment" hidden>
                                 <div class="bakong-payment-head">
                                     <div>
@@ -688,7 +694,7 @@
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <script src="/static/js/customer/catalog-images.js?v=photo-review-2"></script>
-    <script src="/static/js/customer/app.js?v=photo-review-2"></script>
+    <script src="/static/js/customer/app.js?v=payway-sandbox-1"></script>
     <script src="/static/js/customer/delivery-arrival-alert.js?v=arrival-tip-1"></script>
 </body>
 </html>

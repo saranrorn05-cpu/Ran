@@ -45,6 +45,7 @@ from api.settings_api import (
     app_setting_float,
     app_setting_int,
 )
+from utils.payway import PayWay, PayWayError, usd
 from utils.email_service import send_order_status_email
 from utils.telegram_service import notify_payment_paid, notify_new_order
 from api.websocket_api import manager
@@ -310,7 +311,7 @@ def is_online_bakong_payment(order: dict[str, Any]) -> bool:
     method = str(order.get("payment_method") or "").strip().lower()
     provider = str(payment.get("provider") or "").strip().lower()
     collection_mode = str(payment.get("collection_mode") or "").strip().lower()
-    return method == "bakong" or (provider == "bakong" and collection_mode != "delivery")
+    return method in {"bakong", "payway"} or provider == "payway" or (provider == "bakong" and collection_mode != "delivery")
 
 
 def should_wait_for_online_payment(order: dict[str, Any]) -> bool:
@@ -1372,6 +1373,16 @@ def create_order_transaction_body(
 
     normalized_payment_method = str(payload.payment_method or "").strip()
     payment_status = payload.payment_status
+    if normalized_payment_method.casefold() == "payway":
+        normalized_payment_method = "PayWay"
+        if PayWay.from_env() is None:
+            raise HTTPException(503, "PayWay sandbox is not configured")
+        if not payload.user_id:
+            raise HTTPException(401, "Login is required for PayWay sandbox checkout")
+        try:
+            usd(final_total)
+        except PayWayError as exc:
+            raise HTTPException(400, "PayWay requires a positive USD order total") from exc
     pay_on_delivery_qr = is_pay_on_delivery_qr(payload.payment_method, normalized_order_type)
 
     if payload.user_id and pay_on_delivery_qr:
@@ -1402,7 +1413,7 @@ def create_order_transaction_body(
             raise HTTPException(status_code=400, detail="Wallet balance or points is required")
 
         payment_status = "Paid" if final_total <= 0 else "Pending"
-    elif normalized_payment_method == "Bakong" or pay_on_delivery_qr:
+    elif normalized_payment_method in {"Bakong", "PayWay"} or pay_on_delivery_qr:
         payment_status = "Pending"
 
     loyalty_points_pending = loyalty_points_per_order(db) if payload.user_id else 0
@@ -1442,7 +1453,13 @@ def create_order_transaction_body(
         "updated_at": now_iso(),
     }
 
-    if normalized_payment_method == "Bakong":
+    if normalized_payment_method == "PayWay":
+        order_doc["payment"] = {
+            "provider": "PayWay", "environment": "sandbox", "tran_id": uuid.uuid4().hex[:20],
+            "currency": "USD", "amount": final_total, "payment_status": "Pending",
+            "payway_qr_state": "new",
+        }
+    elif normalized_payment_method == "Bakong":
         order_doc["payment"] = build_bakong_payment(order_code, final_total)
     elif pay_on_delivery_qr:
         order_doc["payment"] = build_bakong_payment(order_code, final_total)
@@ -2376,6 +2393,8 @@ def update_payment_status(
     if not order:
         raise HTTPException(status_code=404, detail="Order not found")
 
+    if (order.get("payment") or {}).get("provider") == "PayWay":
+        raise HTTPException(409, "PayWay payment status must be verified with PayWay")
     update_data: dict[str, Any] = {
         "payment_status": payload.payment_status,
         "updated_at": now_iso(),

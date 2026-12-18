@@ -2357,6 +2357,9 @@ async function placeOrderWithQR() {
         toast("Add food to cart before checkout");
         return;
     }
+    if (state.paywayOrder) {
+        return showPayWaySandbox(state.paywayOrder);
+    }
     if (state.bakongOrderId) {
         toast("Please scan or check the current QR payment first");
         return;
@@ -2386,9 +2389,19 @@ async function placeOrderWithQR() {
         items: orderPayloadItems(state.cart),
     };
     try {
+        const capabilities = await api("/payments/payway/capabilities");
+        if (capabilities.sandbox_enabled) {
+            if (!payload.user_id) return toast("សូមចូលគណនី ដើម្បីសាក ABA PayWay");
+            payload.payment_method = "PayWay";
+        }
         const data = await api("/orders", { method: "POST", body: JSON.stringify(payload) });
         const order = data.order;
         const payment = order.payment || {};
+        if (payment.provider === "PayWay") {
+            state.paywayOrder = order;
+            await showPayWaySandbox(order);
+            return;
+        }
         
         if (payment.bakong_qr) {
             showBakongPayment(order);
@@ -2397,25 +2410,49 @@ async function placeOrderWithQR() {
             await loadOrders();
             toast(`Scan QR to pay for order ${order.order_code}`);
         } else {
-            const qrData = `ORDER:${order.order_code}|TOTAL:${order.total}|PHONE:${order.phone}`;
-            const box = document.querySelector("#bakongPaymentBox");
-            if (box) {
-                state.bakongOrderId = order.id;
-                state.bakongQr = qrData;
-                box.hidden = false;
-                document.querySelector("#bakongPaymentAmount").textContent = money(order.total);
-                document.querySelector("#bakongQrImage").src = qrImageUrl(qrData);
-                const loading = document.querySelector("#bakongQrLoading strong");
-                if (loading) loading.textContent = "កំពុងរង់ចាំការទូទាត់...";
-                setBakongStatus("Waiting", "");
-            }
-            startBakongPolling(order.id);
-            await loadWallet();
-            await loadOrders();
-            toast(`Scan QR to pay for order ${order.order_code}`);
+            toast("មិនមាន QR ពីអ្នកផ្តល់សេវាទូទាត់។ សូមកុំបង់ប្រាក់ ឬបង្កើតការបញ្ជាទិញម្ដងទៀត។");
         }
     } catch (error) {
         toast(error.message);
+    }
+}
+
+async function showPayWaySandbox(order) {
+    const box = document.querySelector("#paywaySandboxPanel");
+    if (!box) return;
+    const status = box.querySelector("[data-payway-status]");
+    const image = box.querySelector("img");
+    const check = box.querySelector("button");
+    box.hidden = false;
+    status.textContent = "កំពុងស្នើ QR សាកល្បងពី ABA PayWay…";
+    check.onclick = async () => {
+        check.disabled = true;
+        try {
+            const reply = await api("/payments/payway/check", { method: "POST", body: JSON.stringify({ order_id: order.id }) });
+            if (reply.paid) {
+                state.paywayOrder = null;
+                clearCheckoutCart();
+                box.hidden = true;
+                image.removeAttribute("src");
+                image.hidden = true;
+                openPaymentSuccess(reply.order);
+                return;
+            }
+            status.textContent = "PayWay មិនទាន់បញ្ជាក់ការទូទាត់គំរូ។ សូមរង់ចាំ ១៥ វិនាទី មុនពិនិត្យម្ដងទៀត។";
+        } catch (error) {
+            status.textContent = error.message;
+        } finally {
+            check.disabled = false;
+        }
+    };
+    try {
+        const reply = await api("/payments/payway/qr", { method: "POST", body: JSON.stringify({ order_id: order.id }) });
+        if (!/^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/.test(reply.qr_image || "")) throw new Error("មិនទទួលបានរូប QR ពី PayWay");
+        image.src = reply.qr_image;
+        image.hidden = false;
+        status.textContent = "PayWay Sandbox · " + money(reply.amount) + " USD · មិនមែនការទូទាត់ពិត";
+    } catch (error) {
+        status.textContent = error.message;
     }
 }
 
