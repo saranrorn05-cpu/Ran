@@ -404,14 +404,20 @@
             align-items: center;
             gap: 8px;
         }
+        .guide-count { margin: 0 0 10px; color: #475569; font-weight: 700; }
+        .guide-video { margin: 18px 0; padding: 14px; border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; }
+        .guide-video h3 { margin: 0 0 10px; }
+        .guide-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; margin: 10px 0; }
+        .guide-video a, .video-play-button { color: #1d4ed8; font-weight: 700; }
+        .video-play-button { padding: 8px 12px; border: 1px solid #bfdbfe; border-radius: 8px; background: white; cursor: pointer; }
     </style>
 </head>
 <body class="customer-body">
     <!-- Top Promo Bar -->
     <div class="promo-bar promo-bar--ticker" aria-label="ព័ត៌មានប្រូម៉ូសិន">
         <div class="promo-announcement">
-            <span>ស្វាគមន៍មកកាន់ StorFarm - ផ្គត់ផ្គង់ជី ពូជដំណាំ ថ្នាំកសិកម្ម និងពូជសត្វគុណភាពខ្ពស់ | មេរៀនកសិកម្មឥតគិតថ្លៃ | ដឹកជញ្ជូនរហ័សដល់កសិដ្ឋាន</span>
-            <span aria-hidden="true">ស្វាគមន៍មកកាន់ StorFarm - ផ្គត់ផ្គង់ជី ពូជដំណាំ ថ្នាំកសិកម្ម និងពូជសត្វគុណភាពខ្ពស់ | មេរៀនកសិកម្មឥតគិតថ្លៃ | ដឹកជញ្ជូនរហ័សដល់កសិដ្ឋាន</span>
+            <span>សូមស្វាគមន៍មកកាន់ K &amp; C Store - ផ្គត់ផ្គង់ជី ពូជដំណាំ ថ្នាំកសិកម្ម និងពូជសត្វគុណភាពខ្ពស់ | មេរៀនកសិកម្មឥតគិតថ្លៃ | ដឹកជញ្ជូនរហ័សដល់កសិដ្ឋាន</span>
+            <span aria-hidden="true">សូមស្វាគមន៍មកកាន់ K &amp; C Store - ផ្គត់ផ្គង់ជី ពូជដំណាំ ថ្នាំកសិកម្ម និងពូជសត្វគុណភាពខ្ពស់ | មេរៀនកសិកម្មឥតគិតថ្លៃ | ដឹកជញ្ជូនរហ័សដល់កសិដ្ឋាន</span>
         </div>
     </div>
 
@@ -481,7 +487,8 @@
     </div>
 
     <!-- Guides Grid -->
-    <div id="guidesGrid" class="guides-grid">
+    <p class="guide-count" id="guideCatalogCount" aria-live="polite"></p>
+        <div id="guidesGrid" class="guides-grid">
         <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: #64748b;">
             <i class="fas fa-spinner fa-spin fa-2x"></i>
             <p style="margin-top: 10px;">កំពុងផ្ទុកមេរៀនកសិកម្ម...</p>
@@ -507,6 +514,14 @@
                     <ul id="modalGuidelinesList" class="guidelines-list"></ul>
                 </div>
 
+                <section id="modalGuideVideo" class="guide-video" aria-labelledby="guideVideoHeading" hidden>
+                    <h3 id="guideVideoHeading">វីដេអូសម្រាប់មេរៀននេះ</h3>
+                    <p id="guideVideoTitle"></p>
+                    <a id="guideVideoLogin" href="/login" hidden>ចូលគណនីដើម្បីមើលវីដេអូ</a>
+                    <button id="guideVideoPlay" type="button" class="video-play-button">ចាក់វីដេអូនៅទីនេះ</button>
+                    <div id="guideVideoFrame"></div>
+                    <a id="guideVideoLink" target="_blank" rel="noopener noreferrer">បើកលើ YouTube</a>
+                </section>
                 <div id="modalGuideContent" class="modal-article-body"></div>
 
                 <div class="modal-actions-footer">
@@ -593,12 +608,14 @@
         </div>
     </footer>
 
+    <script src="/static/js/customer/guide-lessons.js?v=video-access-1"></script>
     <script>
         let allGuides = [];
         let currentCategory = 'all';
         let searchQuery = '';
 
         document.addEventListener('DOMContentLoaded', () => {
+            presentGuides();
             fetchGuides();
             checkUserRole();
         });
@@ -619,19 +636,36 @@
             }
         }
 
+        let openedRequestedGuide = false;
+        function presentGuides(remote = [], openRequested = false) {
+            const byId = new Map(window.storeGuideLessons.map(lesson => [lesson.id, lesson]));
+            for (const guide of remote) {
+                const id = String(guide.id || guide._id || "");
+                if (id) byId.set(id, { ...byId.get(id), ...guide });
+            }
+            allGuides = Array.from(byId.values()).sort((a, b) =>
+                Number(!String(a.id || a._id).startsWith('guide_')) - Number(!String(b.id || b._id).startsWith('guide_')));
+            document.getElementById('guideCatalogCount').textContent = allGuides.length + ' មេរៀន';
+            renderGuides();
+            const requested = new URLSearchParams(window.location.search).get('lesson');
+            if (openRequested && !openedRequestedGuide && requested && byId.has(requested)) {
+                openedRequestedGuide = true;
+                openGuideModal(requested);
+            }
+        }
+
         async function fetchGuides() {
             try {
                 const res = await fetch('/api/guides');
                 const data = await res.json();
                 if (data.success && Array.isArray(data.guides)) {
-                    allGuides = data.guides;
-                    renderGuides();
+                    presentGuides(data.guides, true);
                 } else {
-                    document.getElementById('guidesGrid').innerHTML = '<div style="grid-column: 1/-1; text-align: center; color: #dc2626;">មិនអាចទាញយកទិន្នន័យមេរៀនបានទេ។</div>';
+                    presentGuides([], true);
                 }
             } catch (err) {
-                console.error(err);
-                document.getElementById('guidesGrid').innerHTML = '<div style="grid-column: 1/-1; text-align: center; color: #dc2626;">មានបញ្ហាក្នុងការតភ្ជាប់បណ្តាញ។</div>';
+                console.warn('Live guides are unavailable; showing the bundled collection.', err);
+                presentGuides([], true);
             }
         }
 
@@ -673,11 +707,11 @@
 
                 return `
                     <div class="guide-card" onclick="openGuideModal('${escapeHtml(g.id || g._id)}')">
-                        <img class="guide-card-img" src="${escapeHtml(g.image || 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=600')}" alt="${escapeHtml(g.title)}" onerror="this.src='https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=600'">
+                        <img class="guide-card-img" src="${escapeHtml(window.storeGuideCover(g))}" alt="${escapeHtml(g.title)}" loading="lazy" onerror="this.onerror=null;this.src='/static/images/catalog/placeholder.svg'">
                         <div class="guide-card-body">
                             <span class="guide-badge ${badgeClass}"><i class="fas ${badgeIcon}"></i> ${escapeHtml(g.category_type || 'ទូទៅ')}</span>
                             <h3 class="guide-title">${escapeHtml(g.title)}</h3>
-                            <p class="guide-summary">${escapeHtml(g.summary || g.content.slice(0, 120) + '...')}</p>
+                            <p class="guide-summary">${escapeHtml(g.summary || String(g.content || '').slice(0, 120) + '...')}</p>
                             <div class="guide-tags">${tagsHtml}</div>
                             <div class="guide-card-footer">
                                 <span><i class="fas fa-user-pen"></i> ${escapeHtml(g.author_name || 'អ្នកជំនាញ')}</span>
@@ -689,11 +723,68 @@
             }).join('');
         }
 
+        let videoRequest = 0;
+        async function setGuideVideo(guideId) {
+            const request = ++videoRequest;
+            const section = document.getElementById('modalGuideVideo');
+            const player = document.getElementById('guideVideoFrame');
+            const button = document.getElementById('guideVideoPlay');
+            const login = document.getElementById('guideVideoLogin');
+            const link = document.getElementById('guideVideoLink');
+            player.replaceChildren();
+            button.onclick = null;
+            button.hidden = login.hidden = link.hidden = true;
+            document.getElementById('guideVideoTitle').textContent = '';
+            section.hidden = !guideId;
+            if (!guideId) return;
+            const offerLogin = () => {
+                login.href = '/login?next=' + encodeURIComponent('/guides.html?lesson=' + encodeURIComponent(guideId));
+                login.hidden = false;
+            };
+            const token = localStorage.getItem('of_access_token');
+            if (!token) return offerLogin();
+            let video;
+            try {
+                const response = await fetch('/api/guides/' + encodeURIComponent(guideId) + '/video', {
+                    headers: { Authorization: 'Bearer ' + token }, cache: 'no-store'
+                });
+                if (request !== videoRequest) return;
+                if (response.status === 401) return offerLogin();
+                if (!response.ok) throw new Error();
+                video = (await response.json()).video;
+            } catch (_) {
+                if (request === videoRequest) document.getElementById('guideVideoTitle').textContent = 'មិនអាចបើកវីដេអូបាន។ សូមសាកម្តងទៀត។';
+                return;
+            }
+            if (request !== videoRequest) return;
+            if (!/^[A-Za-z0-9_-]{11}$/.test(video?.id || '')) {
+                section.hidden = true;
+                return;
+            }
+            link.hidden = false;
+            document.getElementById('guideVideoTitle').textContent = video.title;
+            link.href = 'https://www.youtube.com/watch?v=' + video.id;
+            button.hidden = false;
+            button.onclick = () => {
+                const frame = document.createElement('iframe');
+                frame.src = 'https://www.youtube-nocookie.com/embed/' + video.id + '?autoplay=1';
+                frame.title = video.title;
+                frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+                frame.allowFullscreen = true;
+                frame.referrerPolicy = 'strict-origin-when-cross-origin';
+                player.replaceChildren(frame);
+                button.hidden = true;
+            };
+        }
+
         function openGuideModal(guideId) {
             const guide = allGuides.find(g => String(g.id || g._id) === String(guideId));
             if (!guide) return;
 
-            document.getElementById('modalGuideImage').src = guide.image || 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=800';
+            const guideHero = document.getElementById('modalGuideImage');
+            guideHero.onerror = () => { guideHero.onerror = null; guideHero.src = '/static/images/catalog/placeholder.svg'; };
+            guideHero.src = window.storeGuideCover(guide);
+            guideHero.alt = guide.title;
             document.getElementById('modalGuideTitle').textContent = guide.title;
             document.getElementById('modalGuideAuthor').textContent = guide.author_name || 'អ្នកជំនាញកសិកម្ម';
             document.getElementById('modalGuideDate').textContent = (guide.created_at || '').slice(0, 10);
@@ -701,7 +792,7 @@
             const catBadge = document.getElementById('modalGuideCategory');
             const isCrop = guide.category_type === 'ដំណាំ';
             catBadge.className = `guide-badge ${isCrop ? 'crops' : 'animals'}`;
-            catBadge.innerHTML = `<i class="fas ${isCrop ? 'fa-wheat-awn' : 'fa-paw'}"></i> ${guide.category_type || 'ទូទៅ'}`;
+            catBadge.innerHTML = `<i class="fas ${isCrop ? 'fa-wheat-awn' : 'fa-paw'}"></i> ${escapeHtml(guide.category_type || 'ទូទៅ')}`;
 
             // Guidelines
             const guidelinesBox = document.getElementById('modalGuidelinesContainer');
@@ -713,6 +804,7 @@
                 guidelinesBox.style.display = 'none';
             }
 
+            setGuideVideo(String(guideId));
             document.getElementById('modalGuideContent').textContent = guide.content;
             document.getElementById('modalGuideTags').innerHTML = (guide.tags || []).map(t => `<span class="guide-tag">#${escapeHtml(t)}</span>`).join('');
 
@@ -721,6 +813,7 @@
         }
 
         function closeGuideModal() {
+            setGuideVideo('');
             document.getElementById('guideModal').classList.remove('active');
             document.body.style.overflow = '';
         }

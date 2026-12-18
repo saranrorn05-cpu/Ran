@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import logging
 from html import escape
+import os
 from typing import Any
 
 from fastapi_mail import ConnectionConfig, FastMail, MessageSchema
@@ -34,9 +35,17 @@ STATUS_LABELS = {
 DELIVERY_EMAIL_STATUSES = {"Delivered", "Completed"}
 
 
+LOCAL_CAPTURE = (
+    os.getenv("KC_LOCAL_REVIEW") == "1"
+    and os.getenv("MYSQL_DATABASE") == "kc_store_local_review"
+    and MAIL_HOST == "mailpit" and MAIL_PORT == 1025
+    and not MAIL_USE_TLS and not MAIL_USE_SSL
+)
+
+
 def mail_configured() -> bool:
     """Check if essential mail server settings are configured."""
-    return all([MAIL_HOST, MAIL_PORT, MAIL_USERNAME, MAIL_PASSWORD, MAIL_FROM_ADDRESS])
+    return bool(MAIL_FROM_ADDRESS) and (LOCAL_CAPTURE or all([MAIL_HOST, MAIL_PORT, MAIL_USERNAME, MAIL_PASSWORD]))
 
 
 # Ensure the email template directory exists before configuring fastapi-mail
@@ -52,7 +61,7 @@ conf = ConnectionConfig(
     MAIL_PASSWORD=MAIL_PASSWORD or "not-configured",
     MAIL_FROM=MAIL_FROM_ADDRESS or "not-configured@example.com",
     MAIL_FROM_NAME=MAIL_FROM_NAME,
-    USE_CREDENTIALS=True,
+    USE_CREDENTIALS=not LOCAL_CAPTURE,
     VALIDATE_CERTS=True,
     MAIL_STARTTLS=MAIL_USE_TLS,
     MAIL_SSL_TLS=MAIL_USE_SSL,

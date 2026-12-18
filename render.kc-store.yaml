@@ -1,0 +1,29 @@
+# Opt-in deployment of the original FastAPI app; existing Render services are unchanged.
+services:
+  - type: web
+    name: kc-store-online
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: kc-stor-original-api-fix
+    autoDeployTrigger: "off"
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_NAME
+        value: kc-store
+      - key: MYSQL_HOST
+        sync: false
+      - key: MYSQL_PORT
+        value: "3306"
+      - key: MYSQL_DATABASE
+        sync: false
+      - key: MYSQL_USER
+        sync: false
+      - key: MYSQL_PASSWORD
+        sync: false
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: BAKONG_WEBHOOK_SECRET
+        generateValue: true
+      - key: TELEGRAM_ENABLED
+        value: "false"

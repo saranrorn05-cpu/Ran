@@ -1,15 +1,12 @@
 from __future__ import annotations
 
 import os
-from pathlib import Path
-
-from dotenv import load_dotenv
-
-
-BASE_DIR = Path(__file__).resolve().parent
-load_dotenv(BASE_DIR.parent / ".env")
-load_dotenv(BASE_DIR / ".env", override=True)
-from fastapi import FastAPI
+import logging
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
+from pymysql.err import MySQLError
+from database.mysql_store import SchemaMismatchError
+from database.mysql_diagnostics import classify_mysql_error
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from database.database import ensure_indexes
@@ -93,13 +90,32 @@ app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 app.mount("/uploads", StaticFiles(directory=str(UPLOADS_DIR)), name="uploads")
 
 
+@app.exception_handler(MySQLError)
+@app.exception_handler(SchemaMismatchError)
+def report_database_error(request: Request, exc: Exception):
+    code = exc.args[0] if isinstance(exc, MySQLError) and exc.args and isinstance(exc.args[0], int) else None
+    reason = classify_mysql_error(exc)
+    setup_error = reason != "DB_CHECK_FAILED"
+    logging.getLogger("uvicorn.error").warning(
+        "Database error: %s %s (%s, code=%s)", request.method, request.url.path,
+        type(exc).__name__, code, exc_info=not setup_error,
+    )
+    if setup_error:
+        return JSONResponse(
+            status_code=503,
+            content={"detail": "មិនអាចភ្ជាប់ ឬប្រើ MySQL បាន។ សូមពិនិត្យ /api/health និង Terminal។",
+                     "code": "DATABASE_UNAVAILABLE", "reason": reason},
+        )
+    return JSONResponse(status_code=500, content={"detail": "Database operation failed.", "code": "DATABASE_ERROR"})
+
+
 @app.on_event("startup")
 def initialize_database_indexes() -> None:
     try:
         ensure_indexes()
     except Exception as exc:
         print(f"\n[WARNING] Could not initialize database indexes: {exc}")
-        print("[WARNING] Please ensure MongoDB is running and MONGO_URL is correctly set in your .env file.\n")
+        print("[WARNING] Please ensure MySQL is running and MYSQL_* settings are correct in your .env file.\n")
 
 
 # API routers

@@ -13,7 +13,9 @@ APP_DIR = Path(__file__).resolve().parents[1]
 if str(APP_DIR) not in sys.path:
     sys.path.insert(0, str(APP_DIR))
 
-from config import MONGO_DB_NAME, MONGO_URL
+import os
+MONGO_DB_NAME = os.getenv("MONGO_DB_NAME", "DeliverySystem")
+MONGO_URL = os.getenv("MONGO_URL", "mongodb://localhost:27017/")
 
 EXPORT_DIR = Path(__file__).resolve().parent / "migrations" / "mongo_export"
 EXPORT_DIR.mkdir(parents=True, exist_ok=True)
@@ -42,12 +44,6 @@ def export():
     with open(all_path, "w", encoding="utf-8") as f:
         json.dump(all_data, f, indent=2, ensure_ascii=False, default=str)
     print(f"\nAll collections exported -> {all_path}")
-
-    print("\n" + "=" * 80)
-    print("FULL JSON DATA")
-    print("=" * 80)
-    print(json.dumps(all_data, indent=2, ensure_ascii=False, default=str))
-
 
 if __name__ == "__main__":
     export()

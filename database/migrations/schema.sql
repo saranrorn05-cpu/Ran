@@ -1,201 +1,306 @@
-PRAGMA foreign_keys = ON;
+-- MySQL 8.4 schema. Select the kc_store database in phpMyAdmin before running.
+CREATE TABLE IF NOT EXISTS `users` (
+  `_id` VARCHAR(96) COLLATE utf8mb4_bin NOT NULL PRIMARY KEY,
+  `email` VARCHAR(255) NULL,
+  `name` VARCHAR(255) NULL,
+  `role_name` VARCHAR(255) NULL,
+  `status` VARCHAR(255) NULL,
+  `password` VARCHAR(512) NULL,
+  `wallet_balance` DECIMAL(18,2) NULL,
+  `loyalty_points` BIGINT NULL,
+  `created_at` VARCHAR(40) NULL,
+  `extra` JSON NOT NULL,
+  `present` JSON NOT NULL,
+  UNIQUE KEY `uq_users_0` (`email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE IF NOT EXISTS roles (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    role_name TEXT NOT NULL UNIQUE
-);
+CREATE TABLE IF NOT EXISTS `categories` (
+  `_id` VARCHAR(96) COLLATE utf8mb4_bin NOT NULL PRIMARY KEY,
+  `name` VARCHAR(255) NULL,
+  `status` VARCHAR(255) NULL,
+  `created_at` VARCHAR(40) NULL,
+  `extra` JSON NOT NULL,
+  `present` JSON NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE IF NOT EXISTS users (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT NOT NULL,
-    email TEXT NOT NULL UNIQUE,
-    password TEXT NOT NULL,
-    phone TEXT,
-    avatar_url TEXT,
-    role_id INTEGER NOT NULL,
-    status TEXT NOT NULL DEFAULT 'Active' CHECK (status IN ('Active', 'Inactive')),
-    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (role_id) REFERENCES roles(id)
-);
+CREATE TABLE IF NOT EXISTS `restaurants` (
+  `_id` VARCHAR(96) COLLATE utf8mb4_bin NOT NULL PRIMARY KEY,
+  `name` VARCHAR(255) NULL,
+  `status` VARCHAR(255) NULL,
+  `created_at` VARCHAR(40) NULL,
+  `extra` JSON NOT NULL,
+  `present` JSON NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE IF NOT EXISTS restaurants (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT NOT NULL UNIQUE,
-    phone TEXT,
-    address TEXT,
-    description TEXT,
-    status TEXT NOT NULL DEFAULT 'Active' CHECK (status IN ('Active', 'Inactive')),
-    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
+CREATE TABLE IF NOT EXISTS `drivers` (
+  `_id` VARCHAR(96) COLLATE utf8mb4_bin NOT NULL PRIMARY KEY,
+  `name` VARCHAR(255) NULL,
+  `email` VARCHAR(255) NULL,
+  `status` VARCHAR(255) NULL,
+  `created_at` VARCHAR(40) NULL,
+  `extra` JSON NOT NULL,
+  `present` JSON NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE IF NOT EXISTS categories (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT NOT NULL UNIQUE,
-    description TEXT,
-    status TEXT NOT NULL DEFAULT 'Active' CHECK (status IN ('Active', 'Inactive'))
-);
+CREATE TABLE IF NOT EXISTS `foods` (
+  `_id` VARCHAR(96) COLLATE utf8mb4_bin NOT NULL PRIMARY KEY,
+  `category_id` VARCHAR(96) COLLATE utf8mb4_bin NULL,
+  `restaurant_id` VARCHAR(96) COLLATE utf8mb4_bin NULL,
+  `name` VARCHAR(255) NULL,
+  `price` DECIMAL(18,2) NULL,
+  `stock` BIGINT NULL,
+  `status` VARCHAR(255) NULL,
+  `created_at` VARCHAR(40) NULL,
+  `extra` JSON NOT NULL,
+  `present` JSON NOT NULL,
+  KEY `ix_foods_0` (`category_id`,`status`),
+  KEY `ix_foods_1` (`restaurant_id`),
+  CONSTRAINT `ck_foods_0` CHECK (`stock` >= 0),
+  CONSTRAINT `ck_foods_1` CHECK (`price` >= 0)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE IF NOT EXISTS foods (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    restaurant_id INTEGER,
-    category_id INTEGER NOT NULL,
-    name TEXT NOT NULL,
-    description TEXT,
-    price REAL NOT NULL CHECK (price >= 0),
-    original_price REAL CHECK (original_price IS NULL OR original_price >= 0),
-    discount_percent INTEGER NOT NULL DEFAULT 0 CHECK (discount_percent BETWEEN 0 AND 90),
-    detail TEXT,
-    rating REAL NOT NULL DEFAULT 5.0 CHECK (rating >= 0 AND rating <= 5),
-    review_count INTEGER NOT NULL DEFAULT 2000 CHECK (review_count >= 0),
-    delivery_time TEXT NOT NULL DEFAULT '5-20 min',
-    image TEXT,
-    stock INTEGER NOT NULL DEFAULT 0 CHECK (stock >= 0),
-    status TEXT NOT NULL DEFAULT 'Active' CHECK (status IN ('Active', 'Inactive')),
-    FOREIGN KEY (restaurant_id) REFERENCES restaurants(id),
-    FOREIGN KEY (category_id) REFERENCES categories(id)
-);
+CREATE TABLE IF NOT EXISTS `orders` (
+  `_id` VARCHAR(96) COLLATE utf8mb4_bin NOT NULL PRIMARY KEY,
+  `user_id` VARCHAR(96) COLLATE utf8mb4_bin NULL,
+  `order_code` VARCHAR(255) NULL,
+  `driver_id` VARCHAR(96) COLLATE utf8mb4_bin NULL,
+  `restaurant_id` VARCHAR(96) COLLATE utf8mb4_bin NULL,
+  `status` VARCHAR(255) NULL,
+  `payment_status` VARCHAR(255) NULL,
+  `payment_method` VARCHAR(255) NULL,
+  `order_type` VARCHAR(255) NULL,
+  `subtotal` DECIMAL(18,2) NULL,
+  `discount` DECIMAL(18,2) NULL,
+  `delivery_fee` DECIMAL(18,2) NULL,
+  `total` DECIMAL(18,2) NULL,
+  `created_at` VARCHAR(40) NULL,
+  `extra` JSON NOT NULL,
+  `present` JSON NOT NULL,
+  UNIQUE KEY `uq_orders_0` (`order_code`),
+  KEY `ix_orders_0` (`user_id`,`created_at`),
+  KEY `ix_orders_1` (`driver_id`,`created_at`),
+  KEY `ix_orders_2` (`status`,`created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE IF NOT EXISTS carts (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    user_id INTEGER NOT NULL UNIQUE,
-    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
-);
+CREATE TABLE IF NOT EXISTS `order_items` (
+  `_id` VARCHAR(96) COLLATE utf8mb4_bin NOT NULL PRIMARY KEY,
+  `order_id` VARCHAR(96) COLLATE utf8mb4_bin NOT NULL,
+  `food_id` VARCHAR(96) COLLATE utf8mb4_bin NULL,
+  `food_name` VARCHAR(255) NULL,
+  `qty` BIGINT NOT NULL,
+  `price` DECIMAL(18,2) NULL,
+  `subtotal` DECIMAL(18,2) NULL,
+  `extra` JSON NOT NULL,
+  `present` JSON NOT NULL,
+  KEY `ix_order_items_0` (`order_id`),
+  KEY `ix_order_items_1` (`food_id`),
+  CONSTRAINT `fk_order_items_order_id` FOREIGN KEY (`order_id`) REFERENCES `orders` (`_id`) ON DELETE CASCADE,
+  CONSTRAINT `ck_order_items_0` CHECK (`qty` > 0)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `carts` (
+  `_id` VARCHAR(96) COLLATE utf8mb4_bin NOT NULL PRIMARY KEY,
+  `user_id` VARCHAR(96) COLLATE utf8mb4_bin NOT NULL,
+  `created_at` VARCHAR(40) NULL,
+  `updated_at` VARCHAR(40) NULL,
+  `extra` JSON NOT NULL,
+  `present` JSON NOT NULL,
+  UNIQUE KEY `uq_carts_0` (`user_id`),
+  CONSTRAINT `fk_carts_user_id` FOREIGN KEY (`user_id`) REFERENCES `users` (`_id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `favorites` (
+  `_id` VARCHAR(96) COLLATE utf8mb4_bin NOT NULL PRIMARY KEY,
+  `user_id` VARCHAR(96) COLLATE utf8mb4_bin NOT NULL,
+  `created_at` VARCHAR(40) NULL,
+  `updated_at` VARCHAR(40) NULL,
+  `extra` JSON NOT NULL,
+  `present` JSON NOT NULL,
+  UNIQUE KEY `uq_favorites_0` (`user_id`),
+  CONSTRAINT `fk_favorites_user_id` FOREIGN KEY (`user_id`) REFERENCES `users` (`_id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `coupons` (
+  `_id` VARCHAR(96) COLLATE utf8mb4_bin NOT NULL PRIMARY KEY,
+  `code` VARCHAR(255) NULL,
+  `status` VARCHAR(255) NULL,
+  `discount_value` DECIMAL(18,2) NULL,
+  `created_at` VARCHAR(40) NULL,
+  `extra` JSON NOT NULL,
+  `present` JSON NOT NULL,
+  UNIQUE KEY `uq_coupons_0` (`code`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `payment_webhooks` (
+  `_id` VARCHAR(96) COLLATE utf8mb4_bin NOT NULL PRIMARY KEY,
+  `transaction_id` VARCHAR(255) NULL,
+  `order_id` VARCHAR(96) COLLATE utf8mb4_bin NULL,
+  `order_code` VARCHAR(255) NULL,
+  `amount` DECIMAL(18,2) NULL,
+  `status` VARCHAR(255) NULL,
+  `created_at` VARCHAR(40) NULL,
+  `extra` JSON NOT NULL,
+  `present` JSON NOT NULL,
+  UNIQUE KEY `uq_payment_webhooks_0` (`transaction_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `wallet_transactions` (
+  `_id` VARCHAR(96) COLLATE utf8mb4_bin NOT NULL PRIMARY KEY,
+  `user_id` VARCHAR(96) COLLATE utf8mb4_bin NULL,
+  `order_id` VARCHAR(96) COLLATE utf8mb4_bin NULL,
+  `type` VARCHAR(255) NULL,
+  `amount` DECIMAL(18,2) NULL,
+  `points` BIGINT NULL,
+  `created_at` VARCHAR(40) NULL,
+  `extra` JSON NOT NULL,
+  `present` JSON NOT NULL,
+  KEY `ix_wallet_transactions_0` (`user_id`,`created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `reviews` (
+  `_id` VARCHAR(96) COLLATE utf8mb4_bin NOT NULL PRIMARY KEY,
+  `user_id` VARCHAR(96) COLLATE utf8mb4_bin NULL,
+  `food_id` VARCHAR(96) COLLATE utf8mb4_bin NULL,
+  `order_id` VARCHAR(96) COLLATE utf8mb4_bin NULL,
+  `rating` DECIMAL(5,2) NULL,
+  `created_at` VARCHAR(40) NULL,
+  `extra` JSON NOT NULL,
+  `present` JSON NOT NULL,
+  KEY `ix_reviews_0` (`food_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `notifications` (
+  `_id` VARCHAR(96) COLLATE utf8mb4_bin NOT NULL PRIMARY KEY,
+  `user_id` VARCHAR(96) COLLATE utf8mb4_bin NULL,
+  `order_id` VARCHAR(96) COLLATE utf8mb4_bin NULL,
+  `is_read` BIGINT NULL,
+  `created_at` VARCHAR(40) NULL,
+  `extra` JSON NOT NULL,
+  `present` JSON NOT NULL,
+  KEY `ix_notifications_0` (`user_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `expenses` (
+  `_id` VARCHAR(96) COLLATE utf8mb4_bin NOT NULL PRIMARY KEY,
+  `restaurant_id` VARCHAR(96) COLLATE utf8mb4_bin NULL,
+  `amount` DECIMAL(18,2) NULL,
+  `expense_date` VARCHAR(40) NULL,
+  `created_at` VARCHAR(40) NULL,
+  `extra` JSON NOT NULL,
+  `present` JSON NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `auth_otps` (
+  `_id` VARCHAR(96) COLLATE utf8mb4_bin NOT NULL PRIMARY KEY,
+  `email` VARCHAR(255) NULL,
+  `user_id` VARCHAR(96) COLLATE utf8mb4_bin NULL,
+  `purpose` VARCHAR(255) NULL,
+  `created_at` VARCHAR(40) NULL,
+  `extra` JSON NOT NULL,
+  `present` JSON NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `password_resets` (
+  `_id` VARCHAR(96) COLLATE utf8mb4_bin NOT NULL PRIMARY KEY,
+  `user_id` VARCHAR(96) COLLATE utf8mb4_bin NULL,
+  `created_at` VARCHAR(40) NULL,
+  `extra` JSON NOT NULL,
+  `present` JSON NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `login_history` (
+  `_id` VARCHAR(96) COLLATE utf8mb4_bin NOT NULL PRIMARY KEY,
+  `user_id` VARCHAR(96) COLLATE utf8mb4_bin NULL,
+  `email` VARCHAR(255) NULL,
+  `created_at` VARCHAR(40) NULL,
+  `extra` JSON NOT NULL,
+  `present` JSON NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `order_audit_logs` (
+  `_id` VARCHAR(96) COLLATE utf8mb4_bin NOT NULL PRIMARY KEY,
+  `order_id` VARCHAR(96) COLLATE utf8mb4_bin NULL,
+  `actor_id` VARCHAR(96) COLLATE utf8mb4_bin NULL,
+  `created_at` VARCHAR(40) NULL,
+  `extra` JSON NOT NULL,
+  `present` JSON NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `chat_messages` (
+  `_id` VARCHAR(96) COLLATE utf8mb4_bin NOT NULL PRIMARY KEY,
+  `order_id` VARCHAR(96) COLLATE utf8mb4_bin NULL,
+  `sender_id` VARCHAR(96) COLLATE utf8mb4_bin NULL,
+  `target_user_id` VARCHAR(96) COLLATE utf8mb4_bin NULL,
+  `created_at` VARCHAR(40) NULL,
+  `extra` JSON NOT NULL,
+  `present` JSON NOT NULL,
+  KEY `ix_chat_messages_0` (`order_id`,`created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `banners` (
+  `_id` VARCHAR(96) COLLATE utf8mb4_bin NOT NULL PRIMARY KEY,
+  `status` VARCHAR(255) NULL,
+  `created_at` VARCHAR(40) NULL,
+  `extra` JSON NOT NULL,
+  `present` JSON NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `contact_messages` (
+  `_id` VARCHAR(96) COLLATE utf8mb4_bin NOT NULL PRIMARY KEY,
+  `email` VARCHAR(255) NULL,
+  `created_at` VARCHAR(40) NULL,
+  `extra` JSON NOT NULL,
+  `present` JSON NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `farm_tasks` (
+  `_id` VARCHAR(96) COLLATE utf8mb4_bin NOT NULL PRIMARY KEY,
+  `status` VARCHAR(255) NULL,
+  `created_at` VARCHAR(40) NULL,
+  `extra` JSON NOT NULL,
+  `present` JSON NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `guides` (
+  `_id` VARCHAR(96) COLLATE utf8mb4_bin NOT NULL PRIMARY KEY,
+  `title` VARCHAR(255) NULL,
+  `status` VARCHAR(255) NULL,
+  `created_at` VARCHAR(40) NULL,
+  `extra` JSON NOT NULL,
+  `present` JSON NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `payout_requests` (
+  `_id` VARCHAR(96) COLLATE utf8mb4_bin NOT NULL PRIMARY KEY,
+  `user_id` VARCHAR(96) COLLATE utf8mb4_bin NULL,
+  `status` VARCHAR(255) NULL,
+  `amount` DECIMAL(18,2) NULL,
+  `created_at` VARCHAR(40) NULL,
+  `extra` JSON NOT NULL,
+  `present` JSON NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `settings` (
+  `_id` VARCHAR(96) COLLATE utf8mb4_bin NOT NULL PRIMARY KEY,
+  `extra` JSON NOT NULL,
+  `present` JSON NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS cart_items (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    cart_id INTEGER NOT NULL,
-    food_id INTEGER NOT NULL,
-    qty INTEGER NOT NULL CHECK (qty > 0),
-    price REAL NOT NULL CHECK (price >= 0),
-    subtotal REAL NOT NULL CHECK (subtotal >= 0),
-    UNIQUE (cart_id, food_id),
-    FOREIGN KEY (cart_id) REFERENCES carts(id) ON DELETE CASCADE,
-    FOREIGN KEY (food_id) REFERENCES foods(id)
-);
+      cart_id VARCHAR(96) COLLATE utf8mb4_bin NOT NULL, `position` INT NOT NULL, food_id VARCHAR(96) COLLATE utf8mb4_bin NOT NULL,
+      qty INT NOT NULL CHECK (qty > 0), variation VARCHAR(255) NULL, metadata JSON NOT NULL,
+      PRIMARY KEY (cart_id, `position`), KEY ix_cart_food (food_id),
+      FOREIGN KEY (cart_id) REFERENCES carts (_id) ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE IF NOT EXISTS orders (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    user_id INTEGER,
-    order_code TEXT NOT NULL UNIQUE,
-    customer_name TEXT NOT NULL,
-    phone TEXT NOT NULL,
-    address TEXT,
-    subtotal REAL NOT NULL DEFAULT 0 CHECK (subtotal >= 0),
-    discount REAL NOT NULL DEFAULT 0 CHECK (discount >= 0),
-    coupon_code TEXT,
-    total REAL NOT NULL CHECK (total >= 0),
-    status TEXT NOT NULL DEFAULT 'Pending'
-        CHECK (status IN ('Pending', 'Preparing', 'Ready', 'Delivering', 'Completed', 'Cancelled')),
-    order_type TEXT NOT NULL DEFAULT 'Delivery'
-        CHECK (order_type IN ('Delivery', 'Pickup', 'Dine In')),
-    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (user_id) REFERENCES users(id)
-);
+CREATE TABLE IF NOT EXISTS favorite_items (
+      favorite_id VARCHAR(96) COLLATE utf8mb4_bin NOT NULL, `position` INT NOT NULL, food_id VARCHAR(96) COLLATE utf8mb4_bin NOT NULL,
+      PRIMARY KEY (favorite_id, `position`), UNIQUE KEY uq_favorite_food (favorite_id, food_id),
+      FOREIGN KEY (favorite_id) REFERENCES favorites (_id) ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE IF NOT EXISTS coupons (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    code TEXT NOT NULL UNIQUE,
-    description TEXT,
-    discount_type TEXT NOT NULL CHECK (discount_type IN ('Percent', 'Fixed')),
-    discount_value REAL NOT NULL CHECK (discount_value >= 0),
-    min_order REAL NOT NULL DEFAULT 0 CHECK (min_order >= 0),
-    max_discount REAL,
-    start_date TEXT,
-    end_date TEXT,
-    status TEXT NOT NULL DEFAULT 'Active' CHECK (status IN ('Active', 'Inactive')),
-    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE TABLE IF NOT EXISTS order_coupons (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    order_id INTEGER NOT NULL,
-    coupon_id INTEGER,
-    coupon_code TEXT NOT NULL,
-    discount_amount REAL NOT NULL CHECK (discount_amount >= 0),
-    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
-    FOREIGN KEY (coupon_id) REFERENCES coupons(id)
-);
-
-CREATE TABLE IF NOT EXISTS order_items (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    order_id INTEGER NOT NULL,
-    food_id INTEGER NOT NULL,
-    food_name TEXT NOT NULL,
-    qty INTEGER NOT NULL CHECK (qty > 0),
-    price REAL NOT NULL CHECK (price >= 0),
-    subtotal REAL NOT NULL CHECK (subtotal >= 0),
-    FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
-    FOREIGN KEY (food_id) REFERENCES foods(id)
-);
-
-CREATE TABLE IF NOT EXISTS payments (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    order_id INTEGER NOT NULL UNIQUE,
-    payment_method TEXT NOT NULL CHECK (payment_method IN ('Cash', 'QR', 'ABA', 'Bakong')),
-    amount REAL NOT NULL CHECK (amount >= 0),
-    payment_status TEXT NOT NULL DEFAULT 'Pending' CHECK (payment_status IN ('Pending', 'Paid', 'Failed', 'Refunded')),
-    transaction_code TEXT,
-    bakong_qr TEXT,
-    bakong_md5 TEXT,
-    payment_note TEXT,
-    paid_at TEXT,
-    FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE
-);
-
-CREATE TABLE IF NOT EXISTS deliveries (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    order_id INTEGER NOT NULL UNIQUE,
-    driver_id INTEGER,
-    delivery_status TEXT NOT NULL DEFAULT 'Waiting Pickup'
-        CHECK (delivery_status IN ('Waiting Pickup', 'Picked Up', 'Out For Delivery', 'Delivered', 'Failed')),
-    pickup_time TEXT,
-    delivered_time TEXT,
-    note TEXT,
-    FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
-    FOREIGN KEY (driver_id) REFERENCES users(id)
-);
-
-CREATE TABLE IF NOT EXISTS notifications (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    user_id INTEGER,
-    order_id INTEGER,
-    title TEXT NOT NULL,
-    message TEXT NOT NULL,
-    is_read INTEGER NOT NULL DEFAULT 0 CHECK (is_read IN (0, 1)),
-    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (user_id) REFERENCES users(id),
-    FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE
-);
-
-CREATE TABLE IF NOT EXISTS expenses (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    restaurant_id INTEGER,
-    title TEXT NOT NULL,
-    category TEXT NOT NULL DEFAULT 'General',
-    amount REAL NOT NULL CHECK (amount >= 0),
-    expense_date TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    note TEXT,
-    FOREIGN KEY (restaurant_id) REFERENCES restaurants(id)
-);
-
-CREATE TABLE IF NOT EXISTS invoices (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    order_id INTEGER NOT NULL UNIQUE,
-    invoice_no TEXT NOT NULL UNIQUE,
-    total REAL NOT NULL CHECK (total >= 0),
-    issued_date TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE
-);
-
-CREATE TABLE IF NOT EXISTS reviews (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    user_id INTEGER,
-    food_id INTEGER NOT NULL,
-    rating INTEGER NOT NULL CHECK (rating BETWEEN 1 AND 5),
-    comment TEXT,
-    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (user_id) REFERENCES users(id),
-    FOREIGN KEY (food_id) REFERENCES foods(id)
-);
+CREATE TABLE IF NOT EXISTS order_payments (
+      order_id VARCHAR(96) COLLATE utf8mb4_bin NOT NULL PRIMARY KEY, method VARCHAR(255), status VARCHAR(255),
+      amount DECIMAL(18,2), metadata JSON NOT NULL,
+      FOREIGN KEY (order_id) REFERENCES orders (_id) ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

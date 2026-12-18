@@ -1276,6 +1276,7 @@ def create_order_transaction_body(
     item_count = 0
     item_docs = []
     coupon_code = str(payload.coupon_code or "").strip().upper()
+    requested_by_food = {}
 
     for item in payload.items:
         if item.qty <= 0:
@@ -1292,7 +1293,9 @@ def create_order_transaction_body(
             )
 
         food_stock = int(food.get("stock") or 0)
-        if food_stock < item.qty:
+        food_key = str(food["_id"])
+        requested_by_food[food_key] = requested_by_food.get(food_key, 0) + item.qty
+        if food_stock < requested_by_food[food_key]:
             raise HTTPException(
                 status_code=400,
                 detail=f"Insufficient stock for {food['name']} (ស្តុកនៅសល់ {max(food_stock, 0)})",
@@ -1309,7 +1312,7 @@ def create_order_transaction_body(
 
         item_docs.append({
             "_id": generate_object_id(),
-            "_food_mongo_id": food["_id"],
+            "_food_db_id": food["_id"],
             "food_id": item.food_id,
             "food_name": food["name"],
             "qty": item.qty,
@@ -1480,11 +1483,11 @@ def create_order_transaction_body(
 
     for item_doc in item_docs:
         item_doc["order_id"] = order_id
-        food_mongo_id = item_doc.pop("_food_mongo_id")
+        food_db_id = item_doc.pop("_food_db_id")
         db.order_items.insert_one(item_doc)
 
         db.foods.update_one(
-            {"_id": food_mongo_id},
+            {"_id": food_db_id},
             {"$inc": {"stock": -item_doc["qty"]}},
         )
 
@@ -1571,10 +1574,12 @@ def create_order_transaction_body(
 def create_order(
     payload: OrderCreate,
     background_tasks: BackgroundTasks,
-    current_user: dict[str, Any] | None = Depends(get_optional_user),
+    current_user: dict[str, Any] = Depends(get_current_user),
 ) -> dict[str, Any]:
-    if payload.user_id and (not current_user or str(current_user.get("_id")) != str(payload.user_id)):
+    if payload.user_id and str(current_user.get("_id")) != str(payload.user_id):
         raise HTTPException(status_code=403, detail="The order user does not match the authenticated account")
+    if not payload.user_id and normalize_role(current_user.get("role_name")) in {"customer", "buyer", "user"}:
+        payload = payload.model_copy(update={"user_id": str(current_user["_id"])})
     return run_in_transaction(lambda: create_order_transaction_body(payload, background_tasks))
 
 

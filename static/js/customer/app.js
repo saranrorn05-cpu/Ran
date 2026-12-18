@@ -49,6 +49,7 @@ const WALLET_POINTS_PER_DOLLAR = 100;
 const state = {
     categories: [],
     foods: [],
+    catalogError: false,
     orders: [],
     cart: JSON.parse(localStorage.getItem("of_cart") || "[]"),
     favorites: JSON.parse(localStorage.getItem("of_favorites") || "[]").map(String).filter(Boolean),
@@ -766,11 +767,13 @@ function syncCheckoutModeFields() {
     const pickupField = document.querySelector("#pickupTimeField");
     const tableField = document.querySelector("#tableNumberField");
     const locationPicker = document.querySelector(".checkout-location-picker");
+    const provinceField = document.querySelector(".checkout-province-field");
     const addressField = document.querySelector("#checkoutForm textarea[name='address']")?.closest("label");
     const contactFields = document.querySelectorAll("#checkoutForm .checkout-contact-field");
 
     if (pickupField) pickupField.hidden = type !== "pickup";
     if (tableField) tableField.hidden = type !== "dine in";
+    if (provinceField) provinceField.style.display = isDeliveryCheckout() ? "" : "none";
     if (locationPicker) locationPicker.hidden = !isDelivery;
     if (addressField) addressField.hidden = !isDelivery;
     contactFields.forEach((field) => {
@@ -995,7 +998,7 @@ function mapUrlForCoords(latitude, longitude) {
 function setCheckoutLocation(latitude, longitude) {
     const lat = Number(latitude);
     const lng = Number(longitude);
-    if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
+    if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) {
         toast("ទីតាំងមិនត្រឹមត្រូវ");
         return;
     }
@@ -1014,7 +1017,7 @@ function setCheckoutLocation(latitude, longitude) {
     if (latitudeInput) latitudeInput.value = latText;
     if (longitudeInput) longitudeInput.value = lngText;
     if (mapInput) mapInput.value = mapUrl;
-    if (status) status.textContent = "បានកំណត់ទីតាំង user";
+    if (status) status.textContent = "បានកំណត់ទីតាំងដឹកជញ្ជូន";
     if (preview) preview.textContent = `GPS: ${latText}, ${lngText}`;
     if (mapLink) {
         mapLink.href = mapUrl;
@@ -1023,6 +1026,19 @@ function setCheckoutLocation(latitude, longitude) {
     if (addressInput && !addressInput.value.trim()) {
         addressInput.value = `ទីតាំង GPS: ${latText}, ${lngText}`;
     }
+}
+
+function checkoutAddress(form) {
+    const address = String(form.get("address") || state.user?.address || "").trim();
+    const province = String(form.get("delivery_province") || "").trim();
+    return [address, province].filter(Boolean).join(", ");
+}
+
+function applyManualDeliveryCoords() {
+    const value = String(document.querySelector("#manualDeliveryCoords")?.value || "").trim();
+    const match = value.match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
+    if (!match) return toast("សូមបញ្ចូល Latitude, Longitude ដូចឧទាហរណ៍ខាងលើ");
+    setCheckoutLocation(match[1], match[2]);
 }
 
 function checkoutLocationPayload(form) {
@@ -1124,6 +1140,16 @@ function dashboardRouteForRole(role) {
 }
 
 function accountLabel() {
+    const desktopNav = document.querySelector("#desktopAccountNav");
+    if (desktopNav) {
+        desktopNav.hidden = !state.user;
+        const dashboard = desktopNav.querySelector("[data-account-dashboard]");
+        if (dashboard) {
+            const href = dashboardRouteForRole(state.user?.role_name);
+            dashboard.hidden = !href;
+            if (href) dashboard.href = href;
+        }
+    }
     const node = document.querySelector("#authActions") || document.querySelector("#userActions");
     if (!node) return;
 
@@ -1184,7 +1210,7 @@ function ensureCustomerNotificationBell() {
     widget.className = "customer-notification-widget relative inline-flex items-center";
     widget.innerHTML = `
         <button id="customerNotificationBell" class="customer-notification-bell" type="button" aria-expanded="false" aria-label="Notifications" title="ការជូនដំណឹង">
-            <i class="fas fa-bell" aria-hidden="true"></i>
+            <svg class="store-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/></svg>
             <span id="customerNotificationCount" class="customer-notification-count" hidden>0</span>
         </button>
         <div id="customerNotificationPanel" class="customer-notification-panel absolute right-0 top-12 z-50 w-72 max-w-[90vw] bg-white rounded-xl shadow-2xl border border-gray-100 p-3 max-h-80 overflow-y-auto" hidden style="display: none;">
@@ -1277,6 +1303,7 @@ async function toggleCustomerNotificationPanel() {
     if (!panel || !button) return;
     const isClosed = panel.hidden || panel.style.display === "none" || !panel.classList.contains("is-open");
     if (isClosed) {
+        closeAccountDropdowns();
         panel.hidden = false;
         panel.style.display = "block";
         panel.classList.add("is-open");
@@ -1329,6 +1356,7 @@ function bindAccountDropdown(root = document) {
         event.stopPropagation();
         const isOpen = menu.classList.contains("open") || (dropdown && !dropdown.classList.contains("hidden"));
         const shouldOpen = !isOpen;
+        closeCustomerNotificationPanel();
         closeAccountDropdowns();
         menu.classList.toggle("open", shouldOpen);
         if (dropdown) dropdown.classList.toggle("hidden", !shouldOpen);
@@ -1349,7 +1377,11 @@ function bindAccountDropdown(root = document) {
         if (!event.target.closest(".account-menu") && !event.target.closest(".user-menu")) closeAccountDropdowns();
     });
     document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") closeAccountDropdowns();
+        if (event.key !== "Escape") return;
+        const opener = document.querySelector('.account-trigger[aria-expanded="true"], #customerNotificationBell[aria-expanded="true"]');
+        closeAccountDropdowns();
+        closeCustomerNotificationPanel();
+        opener?.focus();
     });
 }
 
@@ -1440,6 +1472,9 @@ function renderHomeBanners() {
             </div>
         ` : ""}
     `;
+    slider.querySelectorAll(".home-banner-slide img").forEach((img) => {
+        img.addEventListener("error", () => { img.src = "/static/images/home-banner-food.jpg"; }, { once: true });
+    });
     setHomeBannerSlide(0);
     startHomeBannerTimer();
 }
@@ -1456,16 +1491,23 @@ const UNIFIED_FILTER_PILLS = [
 async function loadMenu() {
     const currentUserId = state.user?.id || state.user?._id || state.user?.user_id || "";
     const foodEndpoint = currentUserId ? `/foods?user_id=${encodeURIComponent(currentUserId)}` : "/foods";
-    const [categories, foods, banners, guidesRes] = await Promise.all([
+    const [categories, foods, banners, guidesRes] = await Promise.allSettled([
         api("/categories"),
         api(foodEndpoint),
-        api("/banners/public").catch(() => ({ banners: [] })),
-        api("/guides").catch(() => ({ guides: [] })),
+        api("/banners/public"),
+        api("/guides"),
     ]);
-    state.categories = categories.categories || [];
-    state.foods = foods.foods || [];
-    state.banners = banners.banners || [];
-    state.guides = guidesRes.guides || [];
+    state.catalogError = categories.status === "rejected" || foods.status === "rejected";
+    state.categories = categories.value?.categories || [];
+    state.foods = foods.value?.foods || [];
+    state.banners = banners.value?.banners || [];
+    const lessonMap = new Map((window.storeGuideLessons || []).map(lesson => [lesson.id, lesson]));
+    for (const lesson of guidesRes.value?.guides || []) {
+        const id = String(lesson.id || lesson._id || "");
+        if (id) lessonMap.set(id, { ...lessonMap.get(id), ...lesson });
+    }
+    state.guides = Array.from(lessonMap.values());
+    if (state.catalogError) console.error("Store catalog unavailable", categories.reason || foods.reason);
 
     if (!state.banners || state.banners.length === 0) {
         state.banners = [
@@ -1552,8 +1594,9 @@ function matchesUnifiedCategory(food, categoryKey) {
             /pizza|burger|asian|drink|bowl|ភីហ្សា|ប៊ឺហ្គឺ|បាយ|មី|ភេសជ្ជៈ|ម្ហូប|កាហ្វេ|តែ/i.test(catName + " " + name);
     }
     if (categoryKey === "agri_live") {
-        return ["cat_live", "cat_seed"].includes(catId) ||
-            /live|seed|ពូជ|សត្វ|មាន់|ទា|ជ្រូក|ត្រី|គោ|ពពែ|កូនសត្វ/i.test(catName + " " + name);
+        return ["cat_live", "cat_aqua"].includes(catId) ||
+            (catId !== "cat_seed" && /live|សត្វ|មាន់|ទា|ជ្រូក|ត្រី|គោ|ក្របី|ពពែ|បង្គា|បង្កង/i.test(catName + " " + name)) ||
+            /កូនសត្វ/i.test(catName + " " + name);
     }
     if (categoryKey === "agri_fert_pest") {
         return ["cat_fert", "cat_pest"].includes(catId) ||
@@ -1561,7 +1604,7 @@ function matchesUnifiedCategory(food, categoryKey) {
     }
     if (categoryKey === "agri_seed") {
         return catId === "cat_seed" ||
-            /seed|ពូជ|គ្រាប់|គ្រាប់ពូជ/i.test(catName + " " + name);
+            /seed|គ្រាប់ពូជ|ពូជដំណាំ/i.test(catName + " " + name);
     }
     return catId === categoryKey;
 }
@@ -1599,6 +1642,13 @@ function renderFoods() {
     const needle = state.search.toLowerCase().trim();
     const grid = document.querySelector("#foodGrid");
     if (!grid) return;
+
+    if (state.catalogError && state.selectedCategory !== "guides") {
+        grid.innerHTML = `<div class="empty" style="grid-column: 1/-1; padding: 24px;"><i class="fas fa-circle-exclamation" aria-hidden="true"></i><p>មិនអាចទាញយកទិន្នន័យផលិតផលបានទេ។ សូមពិនិត្យ Server ឬ Database។</p><button type="button" class="ghost-btn" id="retryCatalogBtn">ព្យាយាមម្ដងទៀត</button></div>`;
+        grid.querySelector("#retryCatalogBtn")?.addEventListener("click", () => loadMenu().catch((error) => toast(error.message)));
+        renderPagination("#foodPagination", 1, 1);
+        return;
+    }
 
     // Handle "មេរៀន & ការថែទាំ"
     if (state.selectedCategory === "guides") {
@@ -1723,13 +1773,13 @@ function renderSpeedFilterState() {
 function guideCardTemplate(guide) {
     const isCrop = guide.category_type === "ដំណាំ";
     const tag = guide.category_type || "ទូទៅ";
-    const image = guide.image || "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=600";
+    const image = window.storeGuideCover?.(guide) || guide.image || "/static/images/catalog/placeholder.svg";
     return `
-        <article class="product-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 flex flex-col justify-between hover:shadow-md transition cursor-pointer relative group"
+        <article class="product-card guide-content-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 flex flex-col justify-between hover:shadow-md transition cursor-pointer relative group"
             data-guide="${escapeHtml(guide.id || guide._id)}" tabindex="0" role="link"
             aria-label="អានមេរៀន ${escapeHtml(guide.title)}">
             <div class="relative w-full aspect-square overflow-hidden bg-gray-50">
-                <img src="${escapeHtml(image)}" alt="${escapeHtml(guide.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                <img src="${escapeHtml(image)}" alt="${escapeHtml(guide.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.onerror=null;this.src='/static/images/catalog/placeholder.svg'">
                 <span class="absolute bottom-2 left-2 bg-orange-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-md shadow-sm">
                     ${isCrop ? "🌾" : "🐥"} ${escapeHtml(tag)}
                 </span>
@@ -1745,8 +1795,8 @@ function guideCardTemplate(guide) {
                 </div>
                 <div class="flex items-center justify-between mt-1 pt-1 border-t border-gray-50">
                     <span class="text-green-600 font-bold text-xs sm:text-sm">ឥតគិតថ្លៃ</span>
-                    <button class="read-guide-btn w-6 h-6 rounded-full bg-green-600 hover:bg-green-700 text-white flex items-center justify-center text-xs shadow-sm transition" type="button" data-read-guide="${escapeHtml(guide.id || guide._id)}" onclick="event.stopPropagation();" title="អានមេរៀន">
-                        <i class="fas fa-arrow-right text-[10px]"></i>
+                    <button class="read-guide-btn w-10 h-10 rounded-full bg-green-600 hover:bg-green-700 text-white flex items-center justify-center text-xs shadow-sm transition" type="button" data-read-guide="${escapeHtml(guide.id || guide._id)}" title="អានមេរៀន">
+                        <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
                     </button>
                 </div>
             </div>
@@ -1780,9 +1830,10 @@ function foodCardTemplate(food) {
     const discount = discountPercent(food);
     const hasDiscount = discount > 0 && originalPrice(food) > Number(food.price || 0);
     const rating = ratingLabel(food.rating);
-    const image = food.image || fallbackImage(food.name);
-    const fallback = fallbackImage(food.name);
+    const image = window.storeCatalogImages.source(food);
+    const fallback = window.storeCatalogImages.empty;
     const inStock = Number(food.stock || 0) > 0;
+    const sample = String(food.id || "").startsWith("demo_agri_");
     const repeatCount = Number(food.repeat_order_count || 0);
     const location = food.location || "ភ្នំពេញ";
     const isAgri = String(food.category_id || "").includes("agri") || (food.category_name && (food.category_name.includes("ជី") || food.category_name.includes("ពូជ") || food.category_name.includes("កសិ")));
@@ -1803,18 +1854,20 @@ function foodCardTemplate(food) {
             <div class="relative w-full aspect-square overflow-hidden bg-gray-50">
                 <img src="${escapeHtml(image)}" alt="${escapeHtml(food.name)}" loading="lazy"
                     class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-                    onerror="this.src='${escapeHtml(fallback)}'">
+                    onerror="this.onerror=null;this.src='${escapeHtml(fallback)}'">
                 ${promoTagHtml}
+                ${sample ? `<span class="catalog-reference-badge">រូបយោង</span>` : ""}
                 <button class="k24-card-fav-btn absolute top-2 right-2 w-7 h-7 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center text-gray-400 hover:text-red-500 shadow-sm transition ${favorite ? "text-red-500 active" : ""}"
                     type="button"
                     title="${favorite ? "លុបចេញពីចូលចិត្ត" : "បន្ថែមចូលចិត្ត"}"
-                    data-favorite="${escapeHtml(food.id)}" onclick="event.stopPropagation();">
+                    data-favorite="${escapeHtml(food.id)}">
                     <i class="fas fa-heart text-xs"></i>
                 </button>
             </div>
             <div class="p-2.5 flex flex-col gap-1 flex-1 justify-between">
                 <div>
                     <h3 class="font-bold text-gray-900 text-xs sm:text-sm line-clamp-1 m-0" title="${escapeHtml(food.name)}">${escapeHtml(food.name)}</h3>
+                    ${food.unit_type ? `<p class="stock-line text-xs text-gray-600">ស្តុក៖ ${Math.max(0, Number(food.stock) || 0)} ${escapeHtml(food.unit_type)}</p>` : ""}
                     <div class="flex items-center gap-2 text-[11px] text-gray-500 mt-0.5">
                         <span class="flex items-center gap-0.5">⭐ <span class="font-semibold text-gray-800">${rating}</span></span>
                         <span class="text-gray-300">•</span>
@@ -1827,10 +1880,10 @@ function foodCardTemplate(food) {
                         ${hasDiscount ? `<span class="text-[10px] text-gray-400 line-through">${money(originalPrice(food))}</span>` : ""}
                     </div>
                     <button class="add-to-cart-btn w-6 h-6 rounded-full bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center text-xs shadow-sm transition"
-                        type="button" data-add="${escapeHtml(food.id)}" onclick="event.stopPropagation();"
+                        type="button" data-add="${escapeHtml(food.id)}"
                         title="${inStock ? 'ដាក់កន្ត្រក' : 'អស់ស្តុក'}"
                         ${!inStock ? 'disabled style="opacity:0.4;cursor:not-allowed;"' : ''}>
-                        <i class="fas fa-plus text-[10px]"></i>
+                        <svg class="store-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg>
                     </button>
                 </div>
             </div>
@@ -1931,6 +1984,10 @@ function openGuideDetailModal(guideId) {
         window.location.href = "/guides.html";
         return;
     }
+    if (window.storeGuideLessons?.some(lesson => lesson.id === String(guideId)) || /^guide_(crop|live)_/.test(String(guideId))) {
+        window.location.href = "/guides.html?lesson=" + encodeURIComponent(guideId);
+        return;
+    }
     const modal = document.querySelector("#guideReadingModal");
     if (!modal) {
         window.location.href = `/guides.html`;
@@ -1972,6 +2029,10 @@ function openGuideDetailModal(guideId) {
 }
 
 function closeGuideDetailModal() {
+    if (window.storeGuideLessons?.some(lesson => lesson.id === String(guideId)) || /^guide_(crop|live)_/.test(String(guideId))) {
+        window.location.href = "/guides.html?lesson=" + encodeURIComponent(guideId);
+        return;
+    }
     const modal = document.querySelector("#guideReadingModal");
     if (modal) modal.classList.remove("active");
     document.body.style.overflow = "";
@@ -2314,7 +2375,7 @@ async function placeOrderWithQR() {
         email: deliveryCheckout ? form.get("email") || state.user?.email || "" : state.user?.email || "",
         customer_name: deliveryCheckout ? form.get("customer_name") || state.user?.name || "Guest" : state.user?.name || "Guest",
         phone: deliveryCheckout ? form.get("phone") || state.user?.phone || "" : "",
-        address: deliveryCheckout ? form.get("address") || state.user?.address || "" : "",
+        address: deliveryCheckout ? checkoutAddress(form) : "",
         ...deliveryLocation,
         order_type: orderType,
         payment_method: "Bakong",
@@ -2432,7 +2493,7 @@ function renderCart() {
         return `
         <article class="cart-item bg-white p-3.5 rounded-xl border border-gray-100 shadow-sm flex items-center justify-between mb-2.5">
             <div class="cart-item-info flex items-center gap-3 min-w-0">
-                ${item.image ? `<img src="${item.image}" alt="${escapeHtml(item.food_name)}" class="cart-item-img w-12 h-12 rounded-lg object-cover border border-gray-100 flex-shrink-0" onerror="this.style.display='none'">` : ""}
+                <img src="${escapeHtml(window.storeCatalogImages.source(item))}" alt="${escapeHtml(item.food_name)}" class="cart-item-img" width="48" height="48" onerror="this.onerror=null;this.src=\'/static/images/catalog/placeholder.svg\'">
                 <div class="min-w-0">
                     <h3 class="cart-item-title font-semibold text-gray-800 text-sm truncate">${escapeHtml(item.food_name)}</h3>
                     <div class="cart-item-breakdown text-xs text-gray-500 mt-0.5">${money(item.price)} x ${item.qty}</div>
@@ -2477,7 +2538,7 @@ function renderCartModal() {
             return `
             <div class="cart-modal-item bg-white p-3.5 rounded-xl border border-gray-100 shadow-sm flex items-center justify-between mb-2.5">
                 <div class="cart-item-info flex items-center gap-3 min-w-0">
-                    ${item.image ? `<img src="${item.image}" alt="${escapeHtml(item.food_name)}" class="w-12 h-12 rounded-lg object-cover border border-gray-100 flex-shrink-0" onerror="this.style.display='none'">` : ""}
+                    <img src="${escapeHtml(window.storeCatalogImages.source(item))}" alt="${escapeHtml(item.food_name)}" class="cart-item-img" width="48" height="48" onerror="this.onerror=null;this.src=\'/static/images/catalog/placeholder.svg\'">
                     <div class="min-w-0">
                         <h3 class="font-semibold text-gray-800 text-sm truncate">${escapeHtml(item.food_name)}</h3>
                         <div class="text-xs text-gray-500 mt-0.5">${money(item.price)} x ${item.qty}</div>
@@ -2645,7 +2706,7 @@ async function placeOrder() {
         email: deliveryCheckout ? form.get("email") || state.user?.email || "" : state.user?.email || "",
         customer_name: deliveryCheckout ? form.get("customer_name") || state.user?.name || "Guest" : state.user?.name || "Guest",
         phone: deliveryCheckout ? form.get("phone") || state.user?.phone || "" : "",
-        address: deliveryCheckout ? form.get("address") || state.user?.address || "" : "",
+        address: deliveryCheckout ? checkoutAddress(form) : "",
         ...deliveryLocation,
         order_type: orderType,
         payment_method: form.get("payment_method") || "Cash",
@@ -2964,6 +3025,13 @@ function wireEvents() {
     document.querySelectorAll("#foodGrid, #favoriteGrid").forEach((grid) => {
         grid.addEventListener("keydown", (event) => {
             if (event.key !== "Enter" && event.key !== " ") return;
+            if (event.target.closest("button, a, input")) return;
+            const guide = event.target.closest("[data-guide]");
+            if (guide) {
+                event.preventDefault();
+                openGuideDetailModal(guide.dataset.guide);
+                return;
+            }
             const detail = event.target.closest("[data-detail]");
             if (!detail) return;
             event.preventDefault();
@@ -3081,6 +3149,7 @@ function wireEvents() {
         });
     });
     document.querySelector("#useCurrentLocationBtn")?.addEventListener("click", useCurrentCheckoutLocation);
+    document.querySelector("#applyDeliveryCoords")?.addEventListener("click", applyManualDeliveryCoords);
     document.querySelector("#goCheckoutInfoBtn")?.addEventListener("click", () => showCheckoutStep("info"));
     document.querySelector("#backToCartStepBtn")?.addEventListener("click", () => showCheckoutStep("cart"));
     document.querySelector("#buyFreeDeliveryPassBtn")?.addEventListener("click", buyFreeDeliveryPass);

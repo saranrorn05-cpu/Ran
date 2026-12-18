@@ -12,7 +12,7 @@ from database.database import get_db, now_iso, generate_object_id
 
 def seed_agriculture():
     db = get_db()
-    print("Connecting to MongoDB database:", db.name)
+    print("Connecting to MySQL database:", db.name)
 
     # 1. Agricultural Categories
     categories = [
@@ -48,18 +48,7 @@ def seed_agriculture():
 
     for cat in categories:
         db.categories.update_one({"_id": cat["_id"]}, {"$set": cat}, upsert=True)
-    # Deactivate old fast-food categories
-    db.categories.update_many(
-        {"_id": {"$nin": [c["_id"] for c in categories]}},
-        {"$set": {"status": "Inactive"}}
-    )
-    print(f"Seeded {len(categories)} agricultural categories and deactivated non-agricultural categories.")
-
-    # Deactivate old food products
-    db.foods.update_many(
-        {"category_id": {"$nin": [c["_id"] for c in categories]}},
-        {"$set": {"status": "Inactive"}}
-    )
+    print(f"Seeded {len(categories)} agricultural categories without hiding other categories.")
 
     # 2. Agricultural Products
     products = [
@@ -75,7 +64,7 @@ def seed_agriculture():
             "delivery_time": "1-3 ថ្ងៃ",
             "stock": 150,
             "unit_type": "បាវ",
-            "image": "https://images.unsplash.com/photo-1585314062340-f1a5a7c9328d?w=600&auto=format&fit=crop&q=80",
+            "image": "/static/images/catalog/urea.webp",
             "detail": "ទម្ងន់ 50kg ក្នុងមួយបាវ។ ស័ក្តិសមសម្រាប់ដំណាំស្រូវ ពោត ដំឡូងមី និងដំណាំហូបផ្លែគ្រប់ប្រភេទ។",
             "usage_instructions": "ប្រើប្រាស់ 100-150kg ក្នុងមួយហិកតា សម្រាប់ដំណាក់កាលលូតលាស់ស្លឹក និងដើម។ ដាក់ជីពេលដីមានសំណើម។",
             "safety_warnings": "រក្សាទុកក្នុងកន្លែងស្ងួត ជៀសវាងសំណើម និងកម្តៅថ្ងៃខ្លាំង។ កុំទុកក្បែរកុមារ។",
@@ -115,7 +104,7 @@ def seed_agriculture():
             "delivery_time": "1-3 ថ្ងៃ",
             "stock": 120,
             "unit_type": "បាវ",
-            "image": "https://images.unsplash.com/photo-1592417817098-8f3d6910985c?w=600&auto=format&fit=crop&q=80",
+            "image": "/static/images/catalog/npk.webp",
             "detail": "ទម្ងន់ 50kg ក្នុងមួយបាវ។ រលាយលឿន រុក្ខជាតិស្រូបយកបានឆាប់រហ័ស។",
             "usage_instructions": "ប្រើបំប៉នផ្កានិងផ្លែ 50-80kg ក្នុងមួយហិកតា ឬ 20-30g ក្នុងមួយគុម្ពដំណាំហូបផ្លែ។",
             "safety_warnings": "ពាក់ស្រោមដៃពេលប្រើប្រាស់ និងលាងដៃជាមួយសាប៊ូបន្ទាប់ពីប្រើរួច។",
@@ -301,7 +290,7 @@ def seed_agriculture():
             "delivery_time": "1-2 ថ្ងៃ",
             "stock": 350,
             "unit_type": "ក្បាល",
-            "image": "https://images.unsplash.com/photo-1555855722-a9f8263eb8a7?w=600&auto=format&fit=crop&q=80",
+            "image": "/static/images/catalog/muscovy-duckling.webp",
             "detail": "ទម្ងន់មធ្យម 250g-300g ក្នុងមួយក្បាល។ ចាក់ថ្នាំការពារជំងឺរលាកថ្លើមរួចស្រេច។",
             "usage_instructions": "ផ្តល់ទឹកស្អាត និងចំណីបំប៉នប្រូតេអ៊ីន 18-20% រួមជាមួយត្រកួន ឬកំប្លោកចិញ្ច្រាំ។",
             "safety_warnings": "ការពារកូនទាពីសត្វល្អិត និងសត្វសាហាវ (កណ្តុរ ពស់ ឆ្មា)។",

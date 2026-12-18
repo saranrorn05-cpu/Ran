@@ -5156,3 +5156,10 @@ html body.customer-body .promo-bar--ticker {
         height: auto !important;
     }
 }
+
+/* Keep customer dropdowns above the sticky red navigation bar. */
+body.customer-body > header,
+body.customer-body .store-header {
+    z-index: 120 !important;
+    overflow: visible !important;
+}

@@ -1,0 +1,669 @@
+{
+  "categories": [
+    {
+      "id": "cat1",
+      "name": "ភីហ្សា (Pizza)"
+    },
+    {
+      "id": "cat2",
+      "name": "ប៊ឺហ្គឺ (Burgers)"
+    },
+    {
+      "id": "cat3",
+      "name": "បាយ និងមី"
+    },
+    {
+      "id": "cat4",
+      "name": "ភេសជ្ជៈ"
+    },
+    {
+      "id": "cat_fert",
+      "name": "ជីកសិកម្ម"
+    },
+    {
+      "id": "cat_pest",
+      "name": "ថ្នាំកសិកម្ម"
+    },
+    {
+      "id": "cat_seed",
+      "name": "ពូជដំណាំ"
+    },
+    {
+      "id": "cat_live",
+      "name": "ពូជសត្វចិញ្ចឹម"
+    },
+    {
+      "id": "cat_aqua",
+      "name": "ពូជវារីសត្វ"
+    }
+  ],
+  "foods": [
+    {
+      "id": "food2",
+      "category_id": "cat2",
+      "name": "Classic Beef Burger",
+      "description": "Juicy beef patty",
+      "price": 0.01,
+      "stock": 100,
+      "unit_type": "ប្រអប់",
+      "image": "/static/images/menu/food2.webp",
+      "prior_reference_image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "prod_fert_1",
+      "category_id": "cat_fert",
+      "name": "ជីអ៊ុយរ៉េ Urea 46-0-0 គុណភាពខ្ពស់",
+      "description": "ជីអាសូតកំហាប់ខ្ពស់ ជួយឱ្យដំណាំលូតលាស់លឿន ស្លឹកខៀវស្រស់ បង្កើនទិន្នផល",
+      "price": 32.0,
+      "stock": 150,
+      "unit_type": "បាវ",
+      "image": "/static/images/catalog/urea.webp",
+      "prior_reference_image": "/static/images/catalog/urea.webp"
+    },
+    {
+      "id": "food6",
+      "category_id": "cat2",
+      "name": "Chicken Burger",
+      "description": "Crispy chicken burger",
+      "price": 5.75,
+      "stock": 35,
+      "unit_type": "ប្រអប់",
+      "image": "/static/images/menu/food6.webp",
+      "prior_reference_image": "https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "prod_fert_3",
+      "category_id": "cat_fert",
+      "name": "ជី NPK 15-15-15 ផ្កាយបី",
+      "description": "ជីចម្រុះតុល្យភាព ផ្តល់អាសូត ផូស្វ័រ និងប៉ូតាស្យូមស្មើគ្នា ជួយពង្រឹងដើម ផ្កា និងផ្លែ",
+      "price": 38.0,
+      "stock": 120,
+      "unit_type": "បាវ",
+      "image": "/static/images/catalog/npk.webp",
+      "prior_reference_image": "/static/images/catalog/npk.webp"
+    },
+    {
+      "id": "food1",
+      "category_id": "cat1",
+      "name": "Margherita Pizza",
+      "description": "Classic cheese pizza",
+      "price": 0.01,
+      "stock": 100,
+      "unit_type": "ចាន",
+      "image": "/static/images/menu/food1.webp",
+      "prior_reference_image": "https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "demo_agri_watermelon",
+      "category_id": "cat_seed",
+      "name": "គ្រាប់ពូជឪឡឹក",
+      "description": "ទំនិញគំរូ · ពូជឪឡឹកសម្រាប់រងដាំដែលបង្ហូរទឹកបានល្អ។",
+      "price": 4.75,
+      "stock": 40,
+      "unit_type": "កញ្ចប់",
+      "image": "/static/images/catalog/watermelon.webp",
+      "prior_reference_image": null
+    },
+    {
+      "id": "food4",
+      "category_id": "cat4",
+      "name": "Fresh Orange Juice",
+      "description": "100% natural juice",
+      "price": 2.5,
+      "stock": 50,
+      "unit_type": "កែវ",
+      "image": "/static/images/menu/food4.webp",
+      "prior_reference_image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "prod_live_2",
+      "category_id": "cat_live",
+      "name": "កូនទាកាប៉ាពូជធំធាត់លឿន (អាយុ ១៥ ថ្ងៃ)",
+      "description": "ពូជទាកាប៉ាសាច់ច្រើន ធន់នឹងជំងឺ ស៊ីចំណីចម្រុះបានល្អ លូតលាស់លឿន",
+      "price": 3.2,
+      "stock": 350,
+      "unit_type": "ក្បាល",
+      "image": "/static/images/catalog/muscovy-duckling.webp",
+      "prior_reference_image": "/static/images/catalog/muscovy-duckling.webp"
+    },
+    {
+      "id": "demo_agri_maize",
+      "category_id": "cat_seed",
+      "name": "គ្រាប់ពូជពោតផ្អែម",
+      "description": "ទំនិញគំរូ · គ្រាប់ពូជសម្រាប់ដាំពោតផ្អែម។ សួរអ្នកលក់អំពីទម្ងន់ក្នុងកញ្ចប់។",
+      "price": 4.5,
+      "stock": 60,
+      "unit_type": "កញ្ចប់",
+      "image": "/static/images/catalog/maize.webp",
+      "prior_reference_image": null
+    },
+    {
+      "id": "demo_agri_mung",
+      "category_id": "cat_seed",
+      "name": "គ្រាប់ពូជសណ្ដែកបាយ",
+      "description": "ទំនិញគំរូ · ពូជសណ្ដែកបាយសម្រាប់ដាំជាដំណាំប្ដូរវេន។",
+      "price": 3.0,
+      "stock": 45,
+      "unit_type": "កញ្ចប់",
+      "image": "/static/images/catalog/mung.webp",
+      "prior_reference_image": null
+    },
+    {
+      "id": "demo_agri_cucumber",
+      "category_id": "cat_seed",
+      "name": "គ្រាប់ពូជត្រសក់",
+      "description": "ទំនិញគំរូ · ពូជត្រសក់សម្រាប់សួនបន្លែ។ ជ្រើសរើសរដូវដាំតាមតំបន់។",
+      "price": 2.25,
+      "stock": 85,
+      "unit_type": "កញ្ចប់",
+      "image": "/static/images/catalog/cucumber.webp",
+      "prior_reference_image": null
+    },
+    {
+      "id": "demo_agri_pumpkin",
+      "category_id": "cat_seed",
+      "name": "គ្រាប់ពូជល្ពៅ",
+      "description": "ទំនិញគំរូ · ពូជល្ពៅសម្រាប់ដាំលើដីរាប។ ទុកចន្លោះគ្រប់គ្រាន់សម្រាប់វល្លិ។",
+      "price": 2.75,
+      "stock": 52,
+      "unit_type": "កញ្ចប់",
+      "image": "/static/images/catalog/pumpkin.webp",
+      "prior_reference_image": null
+    },
+    {
+      "id": "demo_agri_tomato",
+      "category_id": "cat_seed",
+      "name": "គ្រាប់ពូជប៉េងប៉ោះ",
+      "description": "ទំនិញគំរូ · ពូជប៉េងប៉ោះសម្រាប់បណ្ដុះកូនមុនផ្ទេរទៅរងដាំ។",
+      "price": 3.5,
+      "stock": 70,
+      "unit_type": "កញ្ចប់",
+      "image": "/static/images/catalog/tomato.webp",
+      "prior_reference_image": null
+    },
+    {
+      "id": "demo_agri_chicks",
+      "category_id": "cat_live",
+      "name": "កូនមាន់ពូជសាច់",
+      "description": "ទំនិញគំរូ · សួរអ្នកលក់អំពីអាយុ ប្រភពពូជ និងកំណត់ត្រាសុខភាព។",
+      "price": 2.8,
+      "stock": 100,
+      "unit_type": "ក្បាល",
+      "image": "/static/images/catalog/chicks.webp",
+      "prior_reference_image": null
+    },
+    {
+      "id": "demo_agri_duck",
+      "category_id": "cat_live",
+      "name": "កូនទាកាប៉ាពូជសាច់",
+      "description": "ទំនិញគំរូ · កូនទាកាប៉ាសម្រាប់ចិញ្ចឹម។ រូបថតគំរូមិនមែនសត្វក្នុងស្តុកផ្ទាល់ទេ។",
+      "price": 3.8,
+      "stock": 80,
+      "unit_type": "ក្បាល",
+      "image": "/static/images/menu/demo_agri_duck-relevant.webp",
+      "prior_reference_image": null
+    },
+    {
+      "id": "demo_agri_piglet",
+      "category_id": "cat_live",
+      "name": "កូនជ្រូកពូជសាច់",
+      "description": "ទំនិញគំរូ · សួរអំពីទម្ងន់ ប្រវត្តិសុខភាព និងលក្ខខណ្ឌដឹកជញ្ជូន។",
+      "price": 82.0,
+      "stock": 18,
+      "unit_type": "ក្បាល",
+      "image": "/static/images/catalog/piglet.webp",
+      "prior_reference_image": null
+    },
+    {
+      "id": "demo_agri_calf",
+      "category_id": "cat_live",
+      "name": "កូនគោពូជសាច់",
+      "description": "ទំនិញគំរូ · សូមពិនិត្យសុខភាព និងឯកសារប្រភពសត្វមុនទិញ។",
+      "price": 375.0,
+      "stock": 7,
+      "unit_type": "ក្បាល",
+      "image": "/static/images/catalog/calf.webp",
+      "prior_reference_image": null
+    },
+    {
+      "id": "demo_agri_buffalo",
+      "category_id": "cat_live",
+      "name": "កូនក្របី",
+      "description": "ទំនិញគំរូ · កូនក្របីសម្រាប់ចិញ្ចឹម។ អាយុ និងទម្ងន់ត្រូវផ្ទៀងផ្ទាត់ជាមួយអ្នកលក់។",
+      "price": 420.0,
+      "stock": 5,
+      "unit_type": "ក្បាល",
+      "image": "/static/images/catalog/buffalo.webp",
+      "prior_reference_image": null
+    },
+    {
+      "id": "demo_agri_goat",
+      "category_id": "cat_live",
+      "name": "កូនពពែពូជសាច់",
+      "description": "ទំនិញគំរូ · សួរអំពីប្រភពពូជ អាយុ និងកំណត់ត្រាសុខភាព។",
+      "price": 75.0,
+      "stock": 16,
+      "unit_type": "ក្បាល",
+      "image": "/static/images/catalog/goat.webp",
+      "prior_reference_image": null
+    },
+    {
+      "id": "demo_agri_shrimp",
+      "category_id": "cat_aqua",
+      "name": "កូនបង្គាពូជ",
+      "description": "ទំនិញគំរូ · សួរអំពីចំនួនក្នុងកញ្ចប់ ប្រភេទបង្គា និងលក្ខខណ្ឌទឹក។ រូបយោងបង្ហាញបង្គាពេញវ័យ។",
+      "price": 8.5,
+      "stock": 24,
+      "unit_type": "កញ្ចប់",
+      "image": "/static/images/catalog/shrimp.webp",
+      "prior_reference_image": null
+    },
+    {
+      "id": "demo_agri_prawn",
+      "category_id": "cat_aqua",
+      "name": "កូនបង្កងទឹកសាប",
+      "description": "ទំនិញគំរូ · កូនបង្កងសម្រាប់ស្រះទឹកសាប។ ផ្ទៀងផ្ទាត់ប្រភព និងការដឹកជញ្ជូនជាមួយអ្នកលក់។",
+      "price": 12.0,
+      "stock": 18,
+      "unit_type": "កញ្ចប់",
+      "image": "/static/images/catalog/prawn.webp",
+      "prior_reference_image": null
+    },
+    {
+      "id": "prod_fert_2",
+      "category_id": "cat_fert",
+      "name": "ជីធម្មជាតិកំប៉ុស្តជីវសរីរាង្គ Organic Compost",
+      "description": "ផលិតពីកាកសំណល់ធម្មជាតិ និងលាមកសត្វផ្អាប់ ជួយកែលម្អរចនាសម្ព័ន្ធដី បង្កើនអតិសុខុមប្រាណ",
+      "price": 12.5,
+      "stock": 300,
+      "unit_type": "បាវ",
+      "image": "/static/images/menu/prod_fert_2-relevant.webp",
+      "prior_reference_image": "https://images.unsplash.com/photo-1628352081506-83c43123ed6d?w=600&auto=format&fit=crop&q=80"
+    },
+    {
+      "id": "prod_fert_4",
+      "category_id": "cat_fert",
+      "name": "ជីទឹកបំប៉នឫស និងស្លឹក Bio-Roots Gold",
+      "description": "សារធាតុជំរុញការលូតលាស់ឫសខ្លាំង ស្លឹកបៃតងរលោង ធន់នឹងភាពរាំងស្ងួត",
+      "price": 9.5,
+      "stock": 90,
+      "unit_type": "លីត្រ",
+      "image": "/static/images/menu/prod_fert_4-relevant.webp",
+      "prior_reference_image": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=600&auto=format&fit=crop&q=80"
+    },
+    {
+      "id": "prod_pest_1",
+      "category_id": "cat_pest",
+      "name": "ថ្នាំកម្ចាត់ដង្កូវ និងទ្រីបជីវសាស្ត្រ Bio-Neem Extra",
+      "description": "ចម្រាញ់ចេញពីប្រេងស្តៅធម្មជាតិ កម្ចាត់មមាច ដង្កូវស៊ីស្លឹក និងចៃបានយ៉ាងមានប្រសិទ្ធភាព",
+      "price": 14.0,
+      "stock": 95,
+      "unit_type": "លីត្រ",
+      "image": "/static/images/menu/prod_pest_1-relevant.webp",
+      "prior_reference_image": "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=600&auto=format&fit=crop&q=80"
+    },
+    {
+      "id": "prod_pest_2",
+      "category_id": "cat_pest",
+      "name": "ថ្នាំការពារ និងព្យាបាលផ្សិតដំណាំ Mancozeb 80% WP",
+      "description": "ការពារជំងឺអុចស្លឹក រលួយគល់ រលួយស្លឹក និងជំងឺផ្សិតនៅលើដំណាំបន្លែ និងស្រូវ",
+      "price": 6.5,
+      "stock": 200,
+      "unit_type": "កញ្ចប់",
+      "image": "/static/images/menu/prod_pest_2-relevant.webp",
+      "prior_reference_image": "https://images.unsplash.com/photo-1587293852726-70cdb56c2866?w=600&auto=format&fit=crop&q=80"
+    },
+    {
+      "id": "prod_pest_3",
+      "category_id": "cat_pest",
+      "name": "ថ្នាំកម្ចាត់ខ្យងស៊ីសំណាបស្រូវ Snail-Kill 70WP",
+      "description": "កម្ចាត់ខ្យងពណ៌មាស និងខ្យងស៊ីសំណាបស្រូវបានឆាប់រហ័ស សន្សំកម្លាំងពលកម្ម",
+      "price": 4.0,
+      "stock": 180,
+      "unit_type": "កញ្ចប់",
+      "image": "/static/images/menu/prod_pest_3-relevant.webp",
+      "prior_reference_image": "https://images.unsplash.com/photo-1530595467537-0b5996c41f2d?w=600&auto=format&fit=crop&q=80"
+    },
+    {
+      "id": "prod_seed_1",
+      "category_id": "cat_seed",
+      "name": "គ្រាប់ពូជស្រូវផ្ការំដួលសុទ្ធ Phka Rumduol Seed",
+      "description": "ពូជស្រូវក្រអូបប្រណីតកម្ពុជា អង្ករវែង ទន់ ក្រអូបឆ្ងាញ់ អត្រាដំណុះ ៩៥%",
+      "price": 28.0,
+      "stock": 250,
+      "unit_type": "បាវ",
+      "image": "/static/images/menu/prod_seed_1.webp",
+      "prior_reference_image": "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600&auto=format&fit=crop&q=80"
+    },
+    {
+      "id": "prod_seed_2",
+      "category_id": "cat_seed",
+      "name": "គ្រាប់ពូជពោតដំណើបផ្អែម F1 Sweet Corn",
+      "description": "ពូជកូនកាត់ F1 ដើមរឹងមាំ ផ្លែធំ គ្រាប់ពេញ ក្បាលផ្លែស្រោបជិត រសជាតិផ្អែមដំណើបឆ្ងាញ់",
+      "price": 8.5,
+      "stock": 160,
+      "unit_type": "កញ្ចប់",
+      "image": "/static/images/menu/prod_seed_2.webp",
+      "prior_reference_image": "https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=600&auto=format&fit=crop&q=80"
+    },
+    {
+      "id": "prod_seed_3",
+      "category_id": "cat_seed",
+      "name": "គ្រាប់ពូជម្ទេសដៃនាង និងម្ទេសអាចម៍សត្វ F1",
+      "description": "ពូជម្ទេសផ្លែច្រើន ផ្លែវែង ពណ៌ក្រហមស្រស់ ហឹរខ្លាំង ធន់នឹងជំងឺរលួយផ្លែ",
+      "price": 5.0,
+      "stock": 210,
+      "unit_type": "កញ្ចប់",
+      "image": "/static/images/menu/prod_seed_3.webp",
+      "prior_reference_image": "https://images.unsplash.com/photo-1588252303782-cb80119abd6d?w=600&auto=format&fit=crop&q=80"
+    },
+    {
+      "id": "prod_live_1",
+      "category_id": "cat_live",
+      "name": "កូនមាន់ស្រែបង្កាត់ពូជ អាយុ ២១ ថ្ងៃ (ចាក់វ៉ាក់សាំងរួច)",
+      "description": "កូនមាន់ស្រែសុខភាពល្អ រហ័សរហួន បានចាក់វ៉ាក់សាំងញូកាស និងហ្គាំបូរ៉ូរួចរាល់",
+      "price": 2.5,
+      "stock": 500,
+      "unit_type": "ក្បាល",
+      "image": "/static/images/menu/prod_live_1.webp",
+      "prior_reference_image": "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=600&auto=format&fit=crop&q=80"
+    },
+    {
+      "id": "prod_live_3",
+      "category_id": "cat_live",
+      "name": "ពូជជ្រូកកាត់សាច់ Duroc-Cambodia (ទម្ងន់ ១០-១២ គីឡូ)",
+      "description": "កូនជ្រូកពូជសាច់ក្រហមច្រើន ឆ្អឹងធំ ធន់ទ្រាំអាកាសធាតុក្តៅ ចាក់វ៉ាក់សាំងរួចរាល់",
+      "price": 85.0,
+      "stock": 35,
+      "unit_type": "ក្បាល",
+      "image": "/static/images/menu/prod_live_3.webp",
+      "prior_reference_image": "https://images.unsplash.com/photo-1516467508483-a7212febe31a?w=600&auto=format&fit=crop&q=80"
+    },
+    {
+      "id": "food3",
+      "category_id": "cat3",
+      "name": "Spicy Beef Noodle",
+      "description": "Asian spicy noodle bowl",
+      "price": 7.25,
+      "stock": 100,
+      "unit_type": "ចាន",
+      "image": "/static/images/menu/food3.webp",
+      "prior_reference_image": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "food5",
+      "category_id": "cat1",
+      "name": "Pepperoni Pizza",
+      "description": "Classic pepperoni pizza",
+      "price": 9.5,
+      "stock": 25,
+      "unit_type": "ចាន",
+      "image": "/static/images/menu/food5.webp",
+      "prior_reference_image": "https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "food7",
+      "category_id": "cat3",
+      "name": "Chicken Rice Bowl",
+      "description": "Chicken with steamed rice",
+      "price": 6.25,
+      "stock": 28,
+      "unit_type": "ចាន",
+      "image": "/static/images/menu/food7.webp",
+      "prior_reference_image": "https://images.unsplash.com/photo-1604909052743-94e838986d24?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "food8",
+      "category_id": "cat4",
+      "name": "Iced Lemon Tea",
+      "description": "Refreshing iced lemon tea",
+      "price": 1.75,
+      "stock": 60,
+      "unit_type": "កែវ",
+      "image": "/static/images/menu/food8.webp",
+      "prior_reference_image": "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "food9",
+      "category_id": "cat1",
+      "name": "Hawaiian Pizza",
+      "description": "Sweet and savory Hawaiian pizza",
+      "price": 10.0,
+      "stock": 18,
+      "unit_type": "ចាន",
+      "image": "/static/images/menu/food9.webp",
+      "prior_reference_image": "https://images.unsplash.com/photo-1594007654729-407eedc4be65?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "food10",
+      "category_id": "cat2",
+      "name": "Double Cheese Burger",
+      "description": "Double beef and cheese burger",
+      "price": 7.5,
+      "stock": 24,
+      "unit_type": "ប្រអប់",
+      "image": "/static/images/menu/food10.webp",
+      "prior_reference_image": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "food11",
+      "category_id": "cat3",
+      "name": "Seafood Fried Rice",
+      "description": "Fried rice with fresh seafood",
+      "price": 7.0,
+      "stock": 22,
+      "unit_type": "ចាន",
+      "image": "/static/images/menu/food11.webp",
+      "prior_reference_image": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "food12",
+      "category_id": "cat4",
+      "name": "Coca Cola",
+      "description": "Cold carbonated soft drink",
+      "price": 1.25,
+      "stock": 100,
+      "unit_type": "កែវ",
+      "image": "/static/images/menu/food12.webp",
+      "prior_reference_image": "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "food13",
+      "category_id": "cat1",
+      "name": "BBQ Chicken Pizza",
+      "description": "Pizza topped with BBQ chicken",
+      "price": 10.5,
+      "stock": 20,
+      "unit_type": "ចាន",
+      "image": "/static/images/menu/food13.webp",
+      "prior_reference_image": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "food14",
+      "category_id": "cat2",
+      "name": "Fish Burger",
+      "description": "Crispy fish fillet burger",
+      "price": 6.75,
+      "stock": 26,
+      "unit_type": "ប្រអប់",
+      "image": "/static/images/menu/food14.webp",
+      "prior_reference_image": "https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "food15",
+      "category_id": "cat3",
+      "name": "Beef Lok Lak Rice",
+      "description": "Cambodian beef rice dish",
+      "price": 7.75,
+      "stock": 30,
+      "unit_type": "ចាន",
+      "image": "/static/images/menu/food15-relevant.webp",
+      "prior_reference_image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "food16",
+      "category_id": "cat4",
+      "name": "Mango Smoothie",
+      "description": "Fresh mango smoothie",
+      "price": 3.0,
+      "stock": 45,
+      "unit_type": "កែវ",
+      "image": "/static/images/menu/food16-relevant.webp",
+      "prior_reference_image": "https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "food17",
+      "category_id": "cat1",
+      "name": "Vegetable Pizza",
+      "description": "Healthy vegetable pizza",
+      "price": 8.75,
+      "stock": 23,
+      "unit_type": "ចាន",
+      "image": "/static/images/menu/food17.webp",
+      "prior_reference_image": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "food18",
+      "category_id": "cat2",
+      "name": "Spicy Chicken Burger",
+      "description": "Hot crispy chicken burger",
+      "price": 6.25,
+      "stock": 32,
+      "unit_type": "ប្រអប់",
+      "image": "/static/images/menu/food18.webp",
+      "prior_reference_image": "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "food19",
+      "category_id": "cat3",
+      "name": "Pad Thai",
+      "description": "Traditional Thai fried noodles",
+      "price": 6.95,
+      "stock": 25,
+      "unit_type": "ចាន",
+      "image": "/static/images/menu/food19.webp",
+      "prior_reference_image": "https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "food20",
+      "category_id": "cat4",
+      "name": "Milk Tea",
+      "description": "Sweet iced milk tea",
+      "price": 2.25,
+      "stock": 70,
+      "unit_type": "កែវ",
+      "image": "/static/images/menu/food20.webp",
+      "prior_reference_image": "https://images.unsplash.com/photo-1558857563-b371033873b8?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "food21",
+      "category_id": "cat1",
+      "name": "Meat Lovers Pizza",
+      "description": "Pizza loaded with mixed meat",
+      "price": 11.25,
+      "stock": 17,
+      "unit_type": "ចាន",
+      "image": "/static/images/menu/food21.webp",
+      "prior_reference_image": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "food22",
+      "category_id": "cat2",
+      "name": "Bacon Burger",
+      "description": "Beef burger with crispy bacon",
+      "price": 7.95,
+      "stock": 20,
+      "unit_type": "ប្រអប់",
+      "image": "/static/images/menu/food22.webp",
+      "prior_reference_image": "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "food23",
+      "category_id": "cat3",
+      "name": "Teriyaki Chicken Bowl",
+      "description": "Japanese teriyaki chicken rice bowl",
+      "price": 7.25,
+      "stock": 27,
+      "unit_type": "ចាន",
+      "image": "/static/images/menu/food23-relevant.webp",
+      "prior_reference_image": "https://images.unsplash.com/photo-1543353071-873f17a7a088?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "food24",
+      "category_id": "cat4",
+      "name": "Mineral Water",
+      "description": "Cold bottled mineral water",
+      "price": 0.75,
+      "stock": 150,
+      "unit_type": "កែវ",
+      "image": "/static/images/menu/food24.webp",
+      "prior_reference_image": "https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "food25",
+      "category_id": "cat1",
+      "name": "Mushroom Pizza",
+      "description": "Pizza topped with fresh mushrooms",
+      "price": 9.25,
+      "stock": 21,
+      "unit_type": "ចាន",
+      "image": "/static/images/menu/food25.webp",
+      "prior_reference_image": "https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "food26",
+      "category_id": "cat2",
+      "name": "Veggie Burger",
+      "description": "Healthy vegetable burger",
+      "price": 5.95,
+      "stock": 29,
+      "unit_type": "ប្រអប់",
+      "image": "/static/images/menu/food26.webp",
+      "prior_reference_image": "https://images.unsplash.com/photo-1520072959219-c595dc870360?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "food27",
+      "category_id": "cat3",
+      "name": "Tom Yum Noodle",
+      "description": "Thai hot and sour noodle soup",
+      "price": 7.5,
+      "stock": 19,
+      "unit_type": "ចាន",
+      "image": "/static/images/menu/food27.webp",
+      "prior_reference_image": "https://images.unsplash.com/photo-1617093727343-374698b1b08d?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "food28",
+      "category_id": "cat4",
+      "name": "Passion Soda",
+      "description": "Refreshing passion fruit soda",
+      "price": 2.5,
+      "stock": 55,
+      "unit_type": "កែវ",
+      "image": "/static/images/menu/food28.webp",
+      "prior_reference_image": "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "food29",
+      "category_id": "cat1",
+      "name": "Four Cheese Pizza",
+      "description": "Rich four cheese pizza",
+      "price": 10.75,
+      "stock": 16,
+      "unit_type": "ចាន",
+      "image": "/static/images/menu/food29.webp",
+      "prior_reference_image": "https://images.unsplash.com/photo-1590947132387-155cc02f3212?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "food30",
+      "category_id": "cat4",
+      "name": "Avocado Shake",
+      "description": "Creamy fresh avocado shake",
+      "price": 3.25,
+      "stock": 40,
+      "unit_type": "កែវ",
+      "image": "/static/images/menu/food30.webp",
+      "prior_reference_image": "https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?auto=format&fit=crop&w=900&q=80"
+    }
+  ]
+}

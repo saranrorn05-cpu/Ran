@@ -15,6 +15,8 @@ def request_stub() -> Request:
 def test_public_registration_forces_customer_role(monkeypatch, mongo_db):
     monkeypatch.setattr(auth_api, "get_db", lambda: mongo_db)
 
+    monkeypatch.setattr(auth_api, "mail_configured", lambda: True)
+
     async def no_email(*args, **kwargs):
         return None
 
