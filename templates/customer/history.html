@@ -825,7 +825,6 @@
             }
 
             try {
-                if (!state.foods.length) await loadMenu();
                 const data = await api(`/orders/user/${state.user.id}`);
                 state.orders = data.orders;
                 historyPage = 1;
