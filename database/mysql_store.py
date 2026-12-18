@@ -106,18 +106,58 @@ def connect():
         read_timeout=30,write_timeout=30,
         **({"ssl":{"ca":os.environ["MYSQL_SSL_CA"]},"ssl_verify_cert":True,"ssl_verify_identity":True} if os.getenv("MYSQL_SSL_CA") else {}))
 
+class SchemaMismatchError(RuntimeError):
+    """An existing database does not match this application's MySQL schema."""
+
+
+def validate_schema(conn, allow_missing=False):
+    """Check existing tables without altering or deleting any user data."""
+    expected = {table: {"_id", "extra", "present", *fields} for table, fields in COLUMNS.items()}
+    expected.update({
+        "cart_items": {"cart_id", "position", "food_id", "qty", "variation", "metadata"},
+        "favorite_items": {"favorite_id", "position", "food_id"},
+        "order_payments": {"order_id", "method", "status", "amount", "metadata"},
+    })
+    with conn.cursor() as cur:
+        cur.execute("SELECT TABLE_NAME AS table_name, COLUMN_NAME AS column_name, DATA_TYPE AS data_type "
+                    "FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE()")
+        existing = {}
+        for row in cur.fetchall():
+            existing.setdefault(row["table_name"], {})[row["column_name"]] = row["data_type"]
+    problems = []
+    for table, columns in expected.items():
+        actual = existing.get(table)
+        if actual is None:
+            if not allow_missing:
+                problems.append(f"{table}: missing table")
+            continue
+        missing = sorted(columns - actual.keys())
+        if missing:
+            problems.append(f"{table}: missing {', '.join(missing)}")
+        if "_id" in actual and actual["_id"] != "varchar":
+            problems.append(f"{table}: _id must be VARCHAR")
+    if problems:
+        raise SchemaMismatchError(
+            "MySQL schema does not match this project. Do not drop or overwrite existing data. "
+            "Back up the existing database and use a separate empty database, or migrate its data. "
+            + "; ".join(problems[:8])
+        )
+
+
 def ensure_schema():
     c=connect()
     try:
+        validate_schema(c, allow_missing=True)
         with c.cursor() as cur:
             for sql in schema_statements(): cur.execute(sql)
+        validate_schema(c)
         c.commit()
     finally: c.close()
 
 def ping():
     c=connect()
     try:
-        with c.cursor() as cur: cur.execute("SELECT 1")
+        validate_schema(c)
     finally: c.close()
 
 @contextmanager

@@ -223,3 +223,21 @@ Set `MYSQL_*` on the service; do not expose MySQL publicly without appropriate
 network restrictions and TLS. For a TLS server set `MYSQL_SSL_CA` to its
 trusted CA certificate path. Existing data and the old main branch should
 remain available until acceptance testing is complete.
+
+
+### Windows local startup (XAMPP / standalone MySQL)
+
+Start MySQL, configure the existing `.env` file with the server host, port,
+database name and credentials, then run from the project root:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\start-local.ps1
+```
+
+The launcher creates an isolated Python 3.13 virtual environment, installs the
+project requirements, checks the connection and existing schema, then starts
+Uvicorn. It never drops tables, resets or seeds any data. If the existing
+database contains an older incompatible schema, back it up and use a new empty
+database (or perform a properly mapped data migration). A successful connection
+alone is not sufficient: `/api/health` also checks the expected tables and columns.
+To seed a deliberately empty demo database, use `.venv\Scripts\python.exe database/seed.py`.

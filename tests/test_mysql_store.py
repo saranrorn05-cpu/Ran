@@ -23,3 +23,34 @@ def test_schema_file_matches_runtime():
     from pathlib import Path
     raw=(Path(__file__).resolve().parents[1]/"database/migrations/schema.sql").read_text()
     assert raw.splitlines()[1:]==(";\n\n".join(schema_statements())+";\n").splitlines()
+
+
+def test_schema_validation_preserves_legacy_data():
+    from database.mysql_store import SchemaMismatchError, validate_schema
+
+    class Cursor:
+        def __init__(self, rows):
+            self.rows = rows
+        def __enter__(self):
+            return self
+        def __exit__(self, *args):
+            pass
+        def execute(self, sql):
+            assert "INFORMATION_SCHEMA.COLUMNS" in sql
+        def fetchall(self):
+            return self.rows
+
+    class Conn:
+        def __init__(self, rows):
+            self.rows = rows
+        def cursor(self):
+            return Cursor(self.rows)
+
+    validate_schema(Conn([]), allow_missing=True)
+    try:
+        validate_schema(Conn([{"table_name": "users", "column_name": "id", "data_type": "int"}]), allow_missing=True)
+    except SchemaMismatchError as exc:
+        assert "users: missing" in str(exc)
+        assert "Do not drop" in str(exc)
+    else:
+        raise AssertionError("Legacy integer-ID schema was accepted")

@@ -49,6 +49,7 @@ const WALLET_POINTS_PER_DOLLAR = 100;
 const state = {
     categories: [],
     foods: [],
+    catalogError: false,
     orders: [],
     cart: JSON.parse(localStorage.getItem("of_cart") || "[]"),
     favorites: JSON.parse(localStorage.getItem("of_favorites") || "[]").map(String).filter(Boolean),
@@ -1124,6 +1125,16 @@ function dashboardRouteForRole(role) {
 }
 
 function accountLabel() {
+    const desktopNav = document.querySelector("#desktopAccountNav");
+    if (desktopNav) {
+        desktopNav.hidden = !state.user;
+        const dashboard = desktopNav.querySelector("[data-account-dashboard]");
+        if (dashboard) {
+            const href = dashboardRouteForRole(state.user?.role_name);
+            dashboard.hidden = !href;
+            if (href) dashboard.href = href;
+        }
+    }
     const node = document.querySelector("#authActions") || document.querySelector("#userActions");
     if (!node) return;
 
@@ -1440,6 +1451,9 @@ function renderHomeBanners() {
             </div>
         ` : ""}
     `;
+    slider.querySelectorAll(".home-banner-slide img").forEach((img) => {
+        img.addEventListener("error", () => { img.src = "/static/images/home-banner-food.jpg"; }, { once: true });
+    });
     setHomeBannerSlide(0);
     startHomeBannerTimer();
 }
@@ -1456,16 +1470,18 @@ const UNIFIED_FILTER_PILLS = [
 async function loadMenu() {
     const currentUserId = state.user?.id || state.user?._id || state.user?.user_id || "";
     const foodEndpoint = currentUserId ? `/foods?user_id=${encodeURIComponent(currentUserId)}` : "/foods";
-    const [categories, foods, banners, guidesRes] = await Promise.all([
+    const [categories, foods, banners, guidesRes] = await Promise.allSettled([
         api("/categories"),
         api(foodEndpoint),
-        api("/banners/public").catch(() => ({ banners: [] })),
-        api("/guides").catch(() => ({ guides: [] })),
+        api("/banners/public"),
+        api("/guides"),
     ]);
-    state.categories = categories.categories || [];
-    state.foods = foods.foods || [];
-    state.banners = banners.banners || [];
-    state.guides = guidesRes.guides || [];
+    state.catalogError = categories.status === "rejected" || foods.status === "rejected";
+    state.categories = categories.value?.categories || [];
+    state.foods = foods.value?.foods || [];
+    state.banners = banners.value?.banners || [];
+    state.guides = guidesRes.value?.guides || [];
+    if (state.catalogError) console.error("Store catalog unavailable", categories.reason || foods.reason);
 
     if (!state.banners || state.banners.length === 0) {
         state.banners = [
@@ -1599,6 +1615,13 @@ function renderFoods() {
     const needle = state.search.toLowerCase().trim();
     const grid = document.querySelector("#foodGrid");
     if (!grid) return;
+
+    if (state.catalogError && state.selectedCategory !== "guides") {
+        grid.innerHTML = `<div class="empty" style="grid-column: 1/-1; padding: 24px;"><i class="fas fa-circle-exclamation" aria-hidden="true"></i><p>មិនអាចទាញយកទិន្នន័យផលិតផលបានទេ។ សូមពិនិត្យ Server ឬ Database។</p><button type="button" class="ghost-btn" id="retryCatalogBtn">ព្យាយាមម្ដងទៀត</button></div>`;
+        grid.querySelector("#retryCatalogBtn")?.addEventListener("click", () => loadMenu().catch((error) => toast(error.message)));
+        renderPagination("#foodPagination", 1, 1);
+        return;
+    }
 
     // Handle "មេរៀន & ការថែទាំ"
     if (state.selectedCategory === "guides") {
