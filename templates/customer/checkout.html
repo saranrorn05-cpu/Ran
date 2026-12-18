@@ -7,9 +7,23 @@
     <link rel="icon" type="image/png" href="/static/images/logo.png">
     <link rel="apple-touch-icon" href="/static/images/logo.png">
     <link rel="stylesheet" href="/static/css/customer/styles.css?v=khmer-font-1">
-    <link rel="stylesheet" href="/static/css/customer/group3-style.css?v=checkout-no-tip-1">
+    <link rel="stylesheet" href="/static/css/customer/group3-style.css?v=checkout-header-stack-2">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
+        /* Keep the two-row header and navigation together while scrolling. */
+        .checkout-sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 120;
+            overflow: visible;
+        }
+
+        .checkout-sticky-header > .nav-bar {
+            position: relative !important;
+            top: auto !important;
+            z-index: 110;
+        }
+
         /* Mobile Header 2-Row Architecture */
         .store-header.checkout-header {
             display: flex !important;
@@ -18,8 +32,8 @@
             padding: 0 !important;
             background: #ffffff !important;
             border-bottom: 1px solid #e2e8f0 !important;
-            position: sticky !important;
-            top: 0 !important;
+            position: relative !important;
+            top: auto !important;
             z-index: 120 !important; /* Above the sibling navigation (110). */
             overflow: visible !important;
             gap: 0 !important;
@@ -271,6 +285,7 @@
         <span><i class="fas fa-truck"></i> ដឹកជញ្ជូនឥតគិតថ្លៃ ចាប់ពី 3 មុខឡើងទៅ | Stor K&C</span>
     </div>
 
+    <div class="checkout-sticky-header">
     <header class="store-header checkout-header">
         <!-- ROW 1: Top Navigation Bar (flex items-center justify-between px-4 py-2) -->
         <div class="checkout-header-top flex items-center justify-between px-4 py-2 w-full">
@@ -310,6 +325,7 @@
         <span class="nav-spacer"></span>
         <span class="hot-deal"><i class="fas fa-fire"></i> បង់ប្រាក់</span>
     </nav>
+    </div>
 
     <div class="customer-shell group3-customer-shell">
 
