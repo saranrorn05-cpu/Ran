@@ -1,0 +1,46 @@
+# Loopback-only review stack. Does not load the original .env or publish MySQL.
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8013:8000"
+    environment:
+      MYSQL_HOST: mysql
+      MYSQL_PORT: "3306"
+      MYSQL_DATABASE: kc_store_local_review
+      MYSQL_USER: kc_review
+      MYSQL_PASSWORD: ${KC_REVIEW_DB_PASSWORD:?Run START-LOCAL-REVIEW.ps1}
+      AUTH_SECRET: ${KC_REVIEW_AUTH_SECRET:?Run START-LOCAL-REVIEW.ps1}
+      KC_LOCAL_REVIEW: "1"
+      TELEGRAM_ENABLED: "false"
+      MAIL_HOST: mailpit
+      MAIL_PORT: "1025"
+      MAIL_FROM_ADDRESS: review@example.com
+      MAIL_USE_TLS: "false"
+      MAIL_USE_SSL: "false"
+      GOOGLE_CLIENT_ID: ${KC_REVIEW_GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${KC_REVIEW_GOOGLE_CLIENT_SECRET:-}
+      GOOGLE_REDIRECT_URI: http://127.0.0.1:8013/api/auth/google/callback
+    depends_on:
+      mysql:
+        condition: service_healthy
+  mailpit:
+    image: axllent/mailpit:v1.27
+    ports:
+      - "127.0.0.1:8026:8025"
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: kc_store_local_review
+      MYSQL_USER: kc_review
+      MYSQL_PASSWORD: ${KC_REVIEW_DB_PASSWORD:?Run START-LOCAL-REVIEW.ps1}
+      MYSQL_ROOT_PASSWORD: ${KC_REVIEW_ROOT_PASSWORD:?Run START-LOCAL-REVIEW.ps1}
+    volumes:
+      - review_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_PASSWORD\" mysql -h 127.0.0.1 -u \"$$MYSQL_USER\" \"$$MYSQL_DATABASE\" -e 'SELECT 1' >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+volumes:
+  review_mysql_data:

@@ -9,7 +9,11 @@ from dotenv import load_dotenv
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR.parent / ".env")
 load_dotenv(BASE_DIR / ".env", override=True)
-from fastapi import FastAPI
+import logging
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
+from pymysql.err import MySQLError
+from database.mysql_store import SchemaMismatchError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from database.database import ensure_indexes
@@ -91,6 +95,24 @@ STATIC_DIR.mkdir(parents=True, exist_ok=True)
 UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 app.mount("/uploads", StaticFiles(directory=str(UPLOADS_DIR)), name="uploads")
+
+
+@app.exception_handler(MySQLError)
+@app.exception_handler(SchemaMismatchError)
+def report_database_error(request: Request, exc: Exception):
+    code = exc.args[0] if isinstance(exc, MySQLError) and exc.args and isinstance(exc.args[0], int) else None
+    setup_error = isinstance(exc, SchemaMismatchError) or code in {1044, 1045, 1049, 1054, 1146, 2002, 2003, 2005, 2006, 2013}
+    logging.getLogger("uvicorn.error").warning(
+        "Database error: %s %s (%s, code=%s)", request.method, request.url.path,
+        type(exc).__name__, code, exc_info=not setup_error,
+    )
+    if setup_error:
+        return JSONResponse(
+            status_code=503,
+            content={"detail": "មិនអាចភ្ជាប់ ឬប្រើ MySQL បាន។ សូមពិនិត្យ /api/health និង Terminal។",
+                     "code": "DATABASE_UNAVAILABLE"},
+        )
+    return JSONResponse(status_code=500, content={"detail": "Database operation failed.", "code": "DATABASE_ERROR"})
 
 
 @app.on_event("startup")

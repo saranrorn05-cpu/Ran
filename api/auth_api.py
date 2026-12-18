@@ -266,6 +266,8 @@ def record_login_history(
 
 @router.post("/register")
 async def register(payload: RegisterRequest, request: Request) -> dict[str, Any]:
+    if not mail_configured():
+        raise HTTPException(status_code=503, detail="ការផ្ញើ OTP មិនទាន់បានកំណត់នៅលើម៉ាស៊ីនមេ។")
     db = get_db()
     email = payload.email.strip().lower()
     if len(payload.password) < 6:
@@ -406,6 +408,8 @@ def _get_google_redirect_uri(request: Request) -> str:
 
 @router.get("/google")
 def google_login(request: Request, platform: str | None = None):
+    if not GOOGLE_CLIENT_ID or not GOOGLE_CLIENT_SECRET:
+        raise HTTPException(status_code=503, detail="Google Login មិនទាន់បានកំណត់នៅលើម៉ាស៊ីនមេ។")
     is_mobile = str(platform or "").strip().lower() in {"mobile", "app", "flutter"}
     redirect_uri = _get_google_redirect_uri(request)
     params = {
@@ -416,10 +420,14 @@ def google_login(request: Request, platform: str | None = None):
         "access_type": "offline",
         "prompt": "consent select_account",
     }
-    if is_mobile:
-        params["state"] = "mobile"
+    state = ("mobile." if is_mobile else "web.") + secrets.token_urlsafe(32)
+    params["state"] = state
     google_auth_url = f"https://accounts.google.com/o/oauth2/v2/auth?{urlencode(params)}"
-    return RedirectResponse(url=google_auth_url)
+    response = RedirectResponse(url=google_auth_url)
+    response.set_cookie("kc_google_state", state, max_age=600, httponly=True,
+                        samesite="lax", secure=redirect_uri.startswith("https://"),
+                        path="/api/auth/google/callback")
+    return response
 
 
 @router.get("/google/callback")
@@ -428,16 +436,17 @@ async def google_callback(
     code: str | None = None,
     state: str | None = None,
 ):
-    is_mobile = str(state or "").strip().lower() == "mobile"
+    saved_state = request.cookies.get("kc_google_state", "")
+    if not state or not saved_state or not secrets.compare_digest(state.encode(), saved_state.encode()):
+        raise HTTPException(status_code=400, detail="Google Login session expired. Start again from Login.")
+    is_mobile = state.startswith("mobile.")
 
     def auth_redirect(params: dict[str, str]) -> RedirectResponse:
-        if is_mobile:
-            return RedirectResponse(url=f"storfoode://auth/google?{urlencode(params)}")
-        # The web login page already consumes the Google user payload, stores
-        # the signed-in user, and redirects to the correct role dashboard.
-        # The static callback page is reserved for popup/mobile hand-off and
-        # otherwise attempts to open the Flutter deep link.
-        return RedirectResponse(url=f"/login?{urlencode(params)}")
+        destination = "storfoode://auth/google" if is_mobile else "/login"
+        response = RedirectResponse(url=f"{destination}?{urlencode(params)}",
+                                    headers={"Cache-Control": "no-store", "Referrer-Policy": "no-referrer"})
+        response.delete_cookie("kc_google_state", path="/api/auth/google/callback")
+        return response
 
     if not code:
         return auth_redirect({"error": "google_auth_cancelled"})
@@ -466,12 +475,18 @@ async def google_callback(
             clock_skew_in_seconds=30,
         )
 
+        if id_info.get("email_verified") is not True or not id_info.get("email"):
+            raise HTTPException(status_code=403, detail="A verified Google email is required.")
+        email = str(id_info["email"]).strip().lower()
         db = get_db()
-        user = db.users.find_one({"email": id_info["email"]})
+        user = db.users.find_one({"email": email})
+        if user and (str(user.get("status") or "Active").lower() != "active"
+                     or str(user.get("role_name") or "").lower() != "customer"):
+            raise HTTPException(status_code=403, detail="Sign in to this account using its own password.")
 
         if not user:
             user_doc = {
-                "_id": generate_object_id(), "name": id_info.get("name", ""), "email": id_info["email"],
+                "_id": generate_object_id(), "name": id_info.get("name", ""), "email": email,
                 "avatar_url": id_info.get("picture", ""), "role_name": "Customer", "status": "Active",
                 "referral_code": _generate_referral_code(db), "loyalty_points": 0, "loyalty_lifetime_points": 0,
                 "created_at": now_iso(),
@@ -479,16 +494,18 @@ async def google_callback(
             db.users.insert_one(user_doc)
             user = user_doc
 
-        record_login_history(request, id_info["email"], user, True, "google_login")
+        record_login_history(request, email, user, True, "google_login")
         user = db.users.find_one({"_id": user["_id"]}) or user
         user = _ensure_referral_code(db, user)
         safe_user = _public_user(user)
         return auth_redirect({"user": json.dumps(safe_user), "access_token": create_access_token(user)})
+    except HTTPException:
+        raise
     except Exception as e:
         message = str(e)
         if "Token used too early" in message or "token used too early" in message.lower():
             return auth_redirect({"error": "google_clock_skew"})
-        raise HTTPException(status_code=400, detail=f"Google login failed: {message}") from e
+        raise HTTPException(status_code=502, detail="Google login did not complete. Check the server configuration and try again.") from e
 
 
 @router.post("/login")

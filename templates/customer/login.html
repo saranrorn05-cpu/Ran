@@ -371,7 +371,7 @@
         <!-- Login Form -->
         <div id="loginView" class="form-container active">
             <h1>Welcome back</h1>
-            <p class="login-subtitle">ចូលប្រើប្រព័ន្ធគ្រប់គ្រងកសិដ្ឋាន StorFarm</p>
+            <p class="login-subtitle">ចូលគណនី K &amp; C Store</p>
             <form id="loginForm">
                 <div class="form-group">
                     <label for="email">Email</label>
@@ -388,11 +388,12 @@
                 </div>
                 <button type="submit" class="btn btn-primary">Login</button>
             </form>
-            <div class="demo-login-grid" aria-label="Demo role logins">
-                <button class="demo-login-btn" type="button" data-demo-login="admin@example.com|admin123"><i class="fas fa-shield-alt"></i> Admin</button>
-                <button class="demo-login-btn" type="button" data-demo-login="restaurant@example.com|restaurant123"><i class="fas fa-user-tie"></i> Farm Manager</button>
-                <button class="demo-login-btn" type="button" data-demo-login="customer@example.com|customer123"><i class="fas fa-user"></i> Customer</button>
-                <button class="demo-login-btn" type="button" data-demo-login="delivery@example.com|delivery123"><i class="fas fa-tractor"></i> Staff (បុគ្គលិក)</button>
+            <p id="account-role-note" aria-live="polite"></p>
+            <div class="demo-login-grid" aria-label="Account roles">
+                <button class="demo-login-btn" type="button" data-account-role="Admin"><i class="fas fa-shield-alt"></i> Admin</button>
+                <button class="demo-login-btn" type="button" data-account-role="Farm Manager"><i class="fas fa-user-tie"></i> Farm Manager</button>
+                <button class="demo-login-btn" type="button" data-account-role="Customer"><i class="fas fa-user"></i> Customer</button>
+                <button class="demo-login-btn" type="button" data-account-role="Staff"><i class="fas fa-tractor"></i> Staff (បុគ្គលិក)</button>
             </div>
             <div class="divider"></div>
 
@@ -526,6 +527,15 @@
 
     <script src="/static/js/customer/login.js?v=auth-session-fix-1"></script>
     <script src="/static/js/customer/delivery-arrival-alert.js?v=arrival-tip-1"></script>
+<script>
+document.querySelectorAll('[data-account-role]').forEach(button => {
+    button.addEventListener('click', () => {
+        document.getElementById('account-role-note').textContent =
+            'បញ្ចូលអ៊ីមែល និងលេខសម្ងាត់គណនី ' + button.dataset.accountRole + ' របស់បង។';
+        document.querySelector('input[type="email"]')?.focus();
+    });
+});
+</script>
 </body>
 
 </html>

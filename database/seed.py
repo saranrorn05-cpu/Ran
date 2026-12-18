@@ -73,11 +73,11 @@ def sync_demo_passwords(db) -> None:
         print(f"Synchronized {updated} demo account password(s).")
 
 
-def seed(reset: bool = False):
+def seed(reset: bool = False, *, credentials=None):
     ensure_indexes()
-    return run_in_transaction(lambda: _seed(reset))
+    return run_in_transaction(lambda: _seed(reset, credentials=credentials))
 
-def _seed(reset: bool):
+def _seed(reset: bool, *, credentials=None):
     db = get_db()
 
     if not reset:
@@ -100,12 +100,18 @@ def _seed(reset: bool):
     restaurant_user_id = "restuser001"
     customer_id = "cust001"
     delivery_user_id = "driveruser001"
+    def account(role):
+        if credentials is None:
+            email = f"{role}@example.com"
+            return email, DEMO_PASSWORDS[email]
+        return credentials[role]
+
     db.users.insert_many([
         {
             "_id": admin_id,
             "name": "Admin User",
-            "email": "admin@example.com",
-            "password": hash_password("admin123"),
+            "email": account("admin")[0],
+            "password": hash_password(account("admin")[1]),
             "phone": "012345678",
             "role_name": "Admin",
             "status": "Active",
@@ -114,8 +120,8 @@ def _seed(reset: bool):
         {
             "_id": staff_user_id,
             "name": "General Farm Staff",
-            "email": "staff@example.com",
-            "password": hash_password("staff123"),
+            "email": account("staff")[0],
+            "password": hash_password(account("staff")[1]),
             "phone": "010203040",
             "role_name": "Staff",
             "role_type": "Greenhouse Specialist",
@@ -126,8 +132,8 @@ def _seed(reset: bool):
         {
             "_id": restaurant_user_id,
             "name": "Farm Manager / Owner",
-            "email": "restaurant@example.com",
-            "password": hash_password("restaurant123"),
+            "email": account("restaurant")[0],
+            "password": hash_password(account("restaurant")[1]),
             "phone": "011222333",
             "role_name": "Farm Manager",
             "status": "Active",
@@ -136,8 +142,8 @@ def _seed(reset: bool):
         {
             "_id": customer_id,
             "name": "Demo Customer",
-            "email": "customer@example.com",
-            "password": hash_password("customer123"),
+            "email": account("customer")[0],
+            "password": hash_password(account("customer")[1]),
             "phone": "098765432",
             "role_name": "Customer",
             "status": "Active",
@@ -146,8 +152,8 @@ def _seed(reset: bool):
         {
             "_id": delivery_user_id,
             "name": "Farm Staff (បុគ្គលិក)",
-            "email": "delivery@example.com",
-            "password": hash_password("delivery123"),
+            "email": account("delivery")[0],
+            "password": hash_password(account("delivery")[1]),
             "phone": "099888777",
             "role_name": "Staff",
             "role_type": "Field Operations",
