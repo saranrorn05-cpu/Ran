@@ -4,7 +4,8 @@ import secrets
 from email_validator import EmailNotValidError, validate_email
 
 from config import MYSQL_DATABASE
-from database.database import get_db
+from database.database import get_db, run_in_transaction
+from database.restore_preview_catalog import restore
 from database.seed import SEED_COLLECTIONS, seed
 
 
@@ -38,6 +39,8 @@ def main():
             break
     credentials["delivery"] = (f"disabled-{secrets.token_hex(12)}@example.com", secrets.token_urlsafe(36))
     seed(credentials=credentials)
+    result = run_in_transaction(lambda: restore(db, apply=True, activate_samples=True))
+    print("Review catalog imported:", result)
 
 
 if __name__ == "__main__":
