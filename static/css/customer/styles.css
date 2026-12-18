@@ -4855,3 +4855,8 @@ article.cart-item,
     }
 }
 
+
+/* Primary customer action icons remain visible even without the icon CDN. */
+.store-action-icon { display: block; width: 1em; height: 1em; flex: none; }
+
+.catalog-reference-badge { position:absolute; inset:8px auto auto 8px; z-index:1; border-radius:5px; padding:3px 7px; background:#fff; color:#35473a; font:600 11px/1.4 system-ui,sans-serif; box-shadow:0 1px 3px #0002; }

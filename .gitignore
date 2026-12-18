@@ -34,3 +34,6 @@ seed_out.txt
 # Large local ML/audio model artifacts are not required by the web app repo
 *.pt
 *.pth
+
+# Private local presentation image; never commit this folder.
+/private-demo/

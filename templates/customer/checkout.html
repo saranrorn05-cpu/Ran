@@ -6,7 +6,7 @@
     <title>កន្ត្រកទំនិញ - Stor K&C</title>
     <link rel="icon" type="image/png" href="/static/images/logo.png">
     <link rel="apple-touch-icon" href="/static/images/logo.png">
-    <link rel="stylesheet" href="/static/css/customer/styles.css?v=khmer-font-1">
+    <link rel="stylesheet" href="/static/css/customer/styles.css?v=photo-review-2">
     <link rel="stylesheet" href="/static/css/customer/group3-style.css?v=checkout-header-stack-2">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
@@ -278,6 +278,49 @@
             font-weight: 700 !important;
             color: #111827 !important; /* font-bold text-gray-900 */
         }
+        .checkout-location-actions { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin:8px 0; }
+        .checkout-header .header-right { flex: 0 0 auto; gap: 10px !important; }
+        #checkoutCartAction,
+        #customerNotificationBell {
+            flex: 0 0 40px !important;
+            width: 40px !important;
+            height: 40px !important;
+            box-sizing: border-box;
+            min-width: 40px !important;
+            min-height: 40px !important;
+            max-width: 40px !important;
+            max-height: 40px !important;
+        }
+        .checkout-header .customer-notification-widget { flex: 0 0 auto; }
+        .checkout-header .customer-notification-count[hidden] { display: none !important; }
+        .checkout-header .account-dropdown:not(.hidden) {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            width: min(13rem, calc(100vw - 32px));
+            max-height: calc(100dvh - 7rem);
+            overflow: auto;
+            display: flex;
+            flex-direction: column;
+            background: #fff;
+            color: #1f2937;
+            z-index: 140;
+        }
+        .checkout-header .account-trigger:focus-visible,
+        .checkout-header .cart-btn:focus-visible,
+        .checkout-header .customer-notification-bell:focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
+        .cart-item-img {
+            flex: 0 0 48px;
+            width: 48px;
+            height: 48px;
+            object-fit: cover;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+        }
+        @media (max-width: 480px) {
+            .checkout-page-body .cart-item { flex-wrap: wrap; }
+            .checkout-page-body .cart-item-actions { margin-inline-start: auto; }
+        }
     </style>
 </head>
 <body class="customer-body checkout-page-body">
@@ -298,8 +341,8 @@
 
             <!-- Right: Bell Notification button (with badge) + Cart button + Profile/Account button -->
             <div class="header-right flex items-center gap-3">
-                <a href="/checkout.html" class="cart-btn k24-icon-btn relative" title="កន្ត្រកទំនិញ" aria-label="កន្ត្រក">
-                    <i class="fas fa-shopping-cart"></i>
+                <a id="checkoutCartAction" href="/checkout.html" class="cart-btn k24-icon-btn relative" title="កន្ត្រកទំនិញ" aria-label="កន្ត្រក">
+                    <svg class="store-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h2l3 12h11l3-9H5"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
                     <span class="cart-count k24-cart-badge" id="cartCount">0</span>
                 </a>
                 <div class="user-menu header-user-slot relative" id="userActions" title="គណនី">
@@ -448,7 +491,38 @@
                             </label>
                             <label class="checkout-contact-field checkout-delivery-address-field">
                                 អាសយដ្ឋាន
-                                <textarea name="address" rows="3" placeholder="អាសយដ្ឋានដឹកជញ្ជូន"></textarea>
+                                <textarea name="address" rows="3" placeholder="ខណ្ឌ/ស្រុក ឃុំ/សង្កាត់ ផ្លូវ លេខផ្ទះ ឬទីសម្គាល់"></textarea>
+                            </label>
+                            <label class="checkout-contact-field checkout-province-field">
+                                រាជធានី/ខេត្ត
+                                <select name="delivery_province" id="deliveryProvince">
+                                    <option value="">ជ្រើសរាជធានី ឬខេត្ត</option>
+                                    <option>ភ្នំពេញ</option>
+                                    <option>បន្ទាយមានជ័យ</option>
+                                    <option>បាត់ដំបង</option>
+                                    <option>កំពង់ចាម</option>
+                                    <option>កំពង់ឆ្នាំង</option>
+                                    <option>កំពង់ស្ពឺ</option>
+                                    <option>កំពង់ធំ</option>
+                                    <option>កំពត</option>
+                                    <option>កណ្ដាល</option>
+                                    <option>កែប</option>
+                                    <option>កោះកុង</option>
+                                    <option>ក្រចេះ</option>
+                                    <option>មណ្ឌលគិរី</option>
+                                    <option>ឧត្តរមានជ័យ</option>
+                                    <option>ប៉ៃលិន</option>
+                                    <option>ព្រះសីហនុ</option>
+                                    <option>ព្រះវិហារ</option>
+                                    <option>ព្រៃវែង</option>
+                                    <option>ពោធិ៍សាត់</option>
+                                    <option>រតនគិរី</option>
+                                    <option>សៀមរាប</option>
+                                    <option>ស្ទឹងត្រែង</option>
+                                    <option>ស្វាយរៀង</option>
+                                    <option>តាកែវ</option>
+                                    <option>ត្បូងឃ្មុំ</option>
+                                </select>
                             </label>
                             <div class="checkout-location-picker">
                                 <div class="location-picker-head">
@@ -461,8 +535,15 @@
                                     </button>
                                 </div>
                                 <div id="checkoutLocationPreview" class="checkout-location-preview">
-                                    ចុច icon map ដើម្បីកំណត់ទីតាំង user សម្រាប់អ្នកដឹក។
+                                    ប្រើ GPS ឬបិទភ្ជាប់កូអរដោនេពីផែនទី។
                                 </div>
+                                <label for="manualDeliveryCoords">កូអរដោនេពីផែនទី (ជាជម្រើស)</label>
+                                <input id="manualDeliveryCoords" inputmode="text" placeholder="11.530000, 104.930000">
+                                <div class="checkout-location-actions">
+                                    <button id="applyDeliveryCoords" class="ghost-btn" type="button">ប្រើកូអរដោនេនេះ</button>
+                                    <a href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">បើកផែនទីរកទីតាំង</a>
+                                </div>
+                                <small>សូមបញ្ជាក់តំបន់ដឹកជាមួយហាង។ ការជ្រើសខេត្តមិនបញ្ជាក់ថាហាងដឹកដល់ទេ។</small>
                                 <a id="checkoutLocationMapLink" class="checkout-location-link" href="#" target="_blank" rel="noopener" hidden>
                                     <i class="fas fa-map"></i> មើលលើ Map
                                 </a>
@@ -606,7 +687,8 @@
     </footer>
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
-    <script src="/static/js/customer/app.js?v=auth-session-fix-1"></script>
+    <script src="/static/js/customer/catalog-images.js?v=photo-review-2"></script>
+    <script src="/static/js/customer/app.js?v=photo-review-2"></script>
     <script src="/static/js/customer/delivery-arrival-alert.js?v=arrival-tip-1"></script>
 </body>
 </html>

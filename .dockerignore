@@ -9,3 +9,6 @@ instance/
 .codex_*.log
 data/
 static/uploads/
+
+# Exclude the private presentation QR from Docker builds.
+private-demo/

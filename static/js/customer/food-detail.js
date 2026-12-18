@@ -302,11 +302,11 @@
             if (o > p) disc = Math.round((1 - p / o) * 100);
         }
         var hasDisc = disc > 0 && Number(food.original_price || 0) > Number(food.price || 0);
-        var img = food.image || fallback(food.name);
+        var img = window.storeCatalogImages.source(food);
         var fav = isFav(food.id);
         
         var imgEl = $("detailPageImage");
-        if (imgEl) { imgEl.src = img; imgEl.alt = food.name; imgEl.onerror = function() { this.src = fallback(food.name); }; }
+        if (imgEl) { imgEl.src = img; imgEl.alt = food.name; imgEl.onerror = function() { this.onerror = null; this.src = window.storeCatalogImages.empty; }; }
         
         var bc = $("fdBreadcrumbCategory");
         if (bc) bc.textContent = food.category_name || "Menu";
@@ -398,7 +398,7 @@
                 stars: 5,
                 text: "អាហារឆ្ងាញ់ យើងពេញចិត្ត",
                 avatar: null,
-                thumb: food ? (food.image || fallback(food.name)) : ""
+                thumb: food ? (window.storeCatalogImages.source(food)) : ""
             },
             {
                 name: "Chenda",
@@ -406,7 +406,7 @@
                 stars: 4,
                 text: "សាច់ឆ្ាញ់ យើងសូមពេញចិត្ត ខ្ញុំចូលចិត្ត",
                 avatar: null,
-                thumb: food ? (food.image || fallback(food.name)) : ""
+                thumb: food ? (window.storeCatalogImages.source(food)) : ""
             },
             {
                 name: "Vuthy",
@@ -414,7 +414,7 @@
                 stars: 5,
                 text: "ម្ហូបឆ្ងាញ់ពិតៗ យើងពេញចិត្តណាស់",
                 avatar: null,
-                thumb: food ? (food.image || fallback(food.name)) : ""
+                thumb: food ? (window.storeCatalogImages.source(food)) : ""
             }
         ];
 
@@ -433,7 +433,7 @@
             html += '<p class="fd-rev-text">' + esc(r.text) + '</p>';
             html += '</div>';
             if (r.thumb) {
-                html += '<img class="fd-rev-photo" src="' + esc(r.thumb) + '" alt="" loading="lazy" onerror="this.src=' + JSON.stringify(fallback(food.name)) + '">';
+                html += '<img class="fd-rev-photo" src="' + esc(r.thumb) + '" alt="" loading="lazy" onerror="this.onerror=null;this.src=' + JSON.stringify(fallback(food.name)) + '">';
             }
             html += '</div>';
         }
@@ -457,10 +457,10 @@
         var html = "";
         for (var i = 0; i < rel.length; i++) {
             var f = rel[i];
-            var img = f.image || fallback(f.name);
+            var img = window.storeCatalogImages.source(f);
             html += '<div class="fd-related-item">';
             html += '<a href="/food-detail.html?id=' + f.id + '" style="text-decoration:none;color:inherit;">';
-            html += '<img src="' + esc(img) + '" alt="' + esc(f.name) + '" loading="lazy" onerror="this.src=' + JSON.stringify(fallback(f.name)) + '">';
+            html += '<img src="' + esc(img) + '" alt="' + esc(f.name) + '" loading="lazy" onerror="this.onerror=null;this.src=' + JSON.stringify(fallback(f.name)) + '">';
             html += '</a>';
             html += '<div class="fd-related-item-info">';
             html += '<div class="fd-related-item-name">' + esc(f.name) + '</div>';

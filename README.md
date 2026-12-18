@@ -241,3 +241,12 @@ database contains an older incompatible schema, back it up and use a new empty
 database (or perform a properly mapped data migration). A successful connection
 alone is not sufficient: `/api/health` also checks the expected tables and columns.
 To seed a deliberately empty demo database, use `.venv\Scripts\python.exe database/seed.py`.
+
+## Expanded agricultural catalog (local classroom demo)
+
+List the 14 sample products, units, prices and example stock without touching the database:
+`python database/seed_catalog_expansion.py`.
+
+To add the rows only to a **local/demo** MySQL database already up and running:
+`docker compose exec app python database/seed_catalog_expansion.py --apply-demo`.
+Rebuild the app image after applying this update. Re-running the demo command preserves changes made to existing stock and prices. The sample counts do not represent actual seller inventory. Upload actual seller photos before listing products for sale; catalog demo photos are illustrative and locally bundled. Photo attribution is in `static/images/catalog/CREDITS.md`.
