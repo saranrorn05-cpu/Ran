@@ -7,9 +7,23 @@
     <link rel="icon" type="image/png" href="/static/images/logo.png">
     <link rel="apple-touch-icon" href="/static/images/logo.png">
     <link rel="stylesheet" href="/static/css/customer/styles.css?v=khmer-font-1">
-    <link rel="stylesheet" href="/static/css/customer/group3-style.css?v=checkout-no-tip-1">
+    <link rel="stylesheet" href="/static/css/customer/group3-style.css?v=checkout-header-stack-2">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
+        /* Keep the two-row header and navigation together while scrolling. */
+        .checkout-sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 120;
+            overflow: visible;
+        }
+
+        .checkout-sticky-header > .nav-bar {
+            position: relative !important;
+            top: auto !important;
+            z-index: 110;
+        }
+
         /* Mobile Header 2-Row Architecture */
         .store-header.checkout-header {
             display: flex !important;
@@ -18,9 +32,9 @@
             padding: 0 !important;
             background: #ffffff !important;
             border-bottom: 1px solid #e2e8f0 !important;
-            position: sticky !important;
-            top: 0 !important;
-            z-index: 100 !important;
+            position: relative !important;
+            top: auto !important;
+            z-index: 120 !important; /* Above the sibling navigation (110). */
             overflow: visible !important;
             gap: 0 !important;
         }
@@ -158,22 +172,42 @@
             display: none !important;
             position: absolute !important;
             right: 0 !important;
-            top: 3rem !important; /* top-12 */
-            z-index: 50 !important;
-            width: 18rem !important; /* w-72 */
+            top: calc(100% + 8px) !important;
+            z-index: 130 !important;
+            width: min(22rem, calc(100vw - 32px)) !important;
             max-width: 90vw !important;
             background-color: #ffffff !important;
             border-radius: 0.75rem !important; /* rounded-xl */
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important; /* shadow-2xl */
             border: 1px solid #f3f4f6 !important; /* border-gray-100 */
             padding: 0.75rem !important; /* p-3 */
-            max-height: 20rem !important; /* max-h-80 */
-            overflow-y: auto !important;
+            max-height: min(24rem, calc(100vh - 9rem)) !important;
+            max-height: min(24rem, calc(100dvh - 9rem)) !important;
+            overflow: hidden !important;
             box-sizing: border-box !important;
         }
 
-        #customerNotificationPanel.is-open {
-            display: block !important;
+        /* Anchor the popup to the header actions, keeping it inside narrow screens. */
+        .checkout-header .customer-notification-widget {
+            position: static !important;
+        }
+
+        #customerNotificationPanel.is-open:not([hidden]) {
+            display: flex !important;
+            flex-direction: column !important;
+        }
+
+        #customerNotificationPanel .customer-notification-head {
+            flex-shrink: 0;
+        }
+
+        #customerNotificationPanel .customer-notification-list {
+            flex: 1 1 auto;
+            min-height: 0;
+            max-height: none;
+            overflow-y: auto;
+            overflow-x: hidden;
+            overscroll-behavior: contain;
         }
 
         /* ROW 2: Separate Search Input Box Container */
@@ -251,6 +285,7 @@
         <span><i class="fas fa-truck"></i> ដឹកជញ្ជូនឥតគិតថ្លៃ ចាប់ពី 3 មុខឡើងទៅ | Stor K&C</span>
     </div>
 
+    <div class="checkout-sticky-header">
     <header class="store-header checkout-header">
         <!-- ROW 1: Top Navigation Bar (flex items-center justify-between px-4 py-2) -->
         <div class="checkout-header-top flex items-center justify-between px-4 py-2 w-full">
@@ -290,6 +325,7 @@
         <span class="nav-spacer"></span>
         <span class="hot-deal"><i class="fas fa-fire"></i> បង់ប្រាក់</span>
     </nav>
+    </div>
 
     <div class="customer-shell group3-customer-shell">
 
