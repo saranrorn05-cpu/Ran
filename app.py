@@ -99,7 +99,7 @@ def initialize_database_indexes() -> None:
         ensure_indexes()
     except Exception as exc:
         print(f"\n[WARNING] Could not initialize database indexes: {exc}")
-        print("[WARNING] Please ensure MongoDB is running and MONGO_URL is correctly set in your .env file.\n")
+        print("[WARNING] Please ensure MySQL is running and MYSQL_* settings are correct in your .env file.\n")
 
 
 # API routers

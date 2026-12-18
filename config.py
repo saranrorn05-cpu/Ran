@@ -2,12 +2,13 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
+from dotenv import load_dotenv
 
 
 BASE_DIR = Path(__file__).resolve().parent
+load_dotenv(BASE_DIR / ".env")
 
-MONGO_URL = os.getenv("MONGO_URL", "mongodb://localhost:27017/")
-MONGO_DB_NAME = os.getenv("MONGO_DB_NAME", "DeliverySystem")
+MYSQL_DATABASE = os.getenv("MYSQL_DATABASE", "kc_store")
 
 TEMPLATES_DIR = BASE_DIR / "templates"
 CUSTOMER_TEMPLATES_DIR = TEMPLATES_DIR / "customer"

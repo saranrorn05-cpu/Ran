@@ -1,5 +1,5 @@
 """
-Seed MongoDB with demo data for the Food Ordering & Delivery + POS System.
+Seed MySQL with demo data for the Food Ordering & Delivery + POS System.
 Run with:
     python database/seed.py
 
@@ -13,14 +13,13 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from pymongo import MongoClient
 
 APP_DIR = Path(__file__).resolve().parents[1]
 if str(APP_DIR) not in sys.path:
     sys.path.insert(0, str(APP_DIR))
 
-from config import MONGO_DB_NAME, MONGO_URL
-from database.database import hash_password
+from config import MYSQL_DATABASE
+from database.database import hash_password, get_db, ensure_indexes, run_in_transaction
 
 SEED_COLLECTIONS = [
     "users",
@@ -57,7 +56,7 @@ def wants_reset() -> bool:
 
 
 def print_counts(db) -> None:
-    print(f"Database: {MONGO_URL}{MONGO_DB_NAME}")
+    print(f"Database: {MYSQL_DATABASE}")
     for collection in SEED_COLLECTIONS:
         print(f"{collection}: {db[collection].count_documents({})}")
 
@@ -75,20 +74,22 @@ def sync_demo_passwords(db) -> None:
 
 
 def seed(reset: bool = False):
-    client = MongoClient(MONGO_URL)
-    db = client[MONGO_DB_NAME]
+    ensure_indexes()
+    return run_in_transaction(lambda: _seed(reset))
+
+def _seed(reset: bool):
+    db = get_db()
 
     if not reset:
         existing_counts = {collection: db[collection].count_documents({}) for collection in SEED_COLLECTIONS}
         if any(existing_counts.values()):
-            sync_demo_passwords(db)
             print("Database already has data. Skipping seed to protect existing storage.")
             print("Use `python database/seed.py --reset` only when you really want to wipe demo data.")
             print_counts(db)
             return
 
     if reset:
-        for col in SEED_COLLECTIONS:
+        for col in reversed(SEED_COLLECTIONS):
             db[col].delete_many({})
 
     db.users.create_index("email", unique=True)
@@ -574,7 +575,7 @@ def seed(reset: bool = False):
         }
     ])
 
-    print("MongoDB seed completed successfully!")
+    print("MySQL seed completed successfully!")
     print_counts(db)
 
 

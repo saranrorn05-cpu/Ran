@@ -8,25 +8,43 @@ services:
     env_file:
       - .env
     environment:
-      MONGO_URL: mongodb://mongodb:27017/?replicaSet=rs0
-      MONGO_DB_NAME: ${MONGO_DB_NAME:-online_food_db}
+      MYSQL_HOST: mysql
+      MYSQL_PORT: "3306"
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-kc_store}
+      MYSQL_USER: ${MYSQL_USER:-kc_store}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}
       GOOGLE_REDIRECT_URI: http://127.0.0.1:8001/api/auth/google/callback
     depends_on:
-      mongodb:
+      mysql:
         condition: service_healthy
     restart: unless-stopped
-
-  mongodb:
-    image: mongo:7
-    container_name: online-food-mongodb
-    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-kc_store}
+      MYSQL_USER: ${MYSQL_USER:-kc_store}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
     ports:
-      - "27017:27017"
+      - "127.0.0.1:3306:3306"
     volumes:
-      - ./data/mongodb:/data/db
+      - mysql_data:/var/lib/mysql
     healthcheck:
-      test: ["CMD-SHELL", "mongosh --quiet --eval \"try { rs.status().ok } catch (e) { rs.initiate({_id:'rs0',members:[{_id:0,host:'mongodb:27017'}]}).ok }\" | grep 1"]
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 --silent && mysql -h 127.0.0.1 -u \"$$MYSQL_USER\" -p\"$$MYSQL_PASSWORD\" \"$$MYSQL_DATABASE\" -e 'SELECT 1' >/dev/null 2>&1"]
       interval: 5s
       timeout: 5s
-      retries: 12
+      retries: 30
     restart: unless-stopped
+  phpmyadmin:
+    image: phpmyadmin:5.2
+    profiles: ["admin"]
+    environment:
+      PMA_HOST: mysql
+    ports:
+      - "127.0.0.1:8081:80"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  mysql_data:

@@ -13,7 +13,7 @@ from api.security import require_management
 from fastapi.responses import Response, StreamingResponse
 from pymongo import DESCENDING
 
-from config import MONGO_DB_NAME
+from config import MYSQL_DATABASE
 from database.database import get_db, serialize_docs
 
 
@@ -789,4 +789,4 @@ def export_json() -> dict[str, Any]:
             if "_id" in doc:
                 doc["_id"] = str(doc["_id"])
         all_data[collection_name] = docs
-    return {"success": True, "database": MONGO_DB_NAME, "data": all_data}
+    return {"success": True, "database": MYSQL_DATABASE, "data": all_data}

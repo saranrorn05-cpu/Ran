@@ -12,7 +12,7 @@ from database.database import get_db, now_iso, generate_object_id
 
 def seed_agriculture():
     db = get_db()
-    print("Connecting to MongoDB database:", db.name)
+    print("Connecting to MySQL database:", db.name)
 
     # 1. Agricultural Categories
     categories = [

@@ -6,13 +6,19 @@ services:
     region: singapore
     branch: main
     autoDeployTrigger: commit
-    healthCheckPath: /
+    healthCheckPath: /api/health
     envVars:
       - key: APP_NAME
         value: storfoode
-      - key: MONGO_DB_NAME
-        value: DeliverySystem
-      - key: MONGO_URL
+      - key: MYSQL_DATABASE
+        value: kc_store
+      - key: MYSQL_HOST
+        sync: false
+      - key: MYSQL_PORT
+        value: "3306"
+      - key: MYSQL_USER
+        sync: false
+      - key: MYSQL_PASSWORD
         sync: false
       - key: AUTH_SECRET
         generateValue: true

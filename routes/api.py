@@ -1,19 +1,14 @@
-from __future__ import annotations
-
-from fastapi import APIRouter
-
-from config import MONGO_DB_NAME, MONGO_URL
-from database.database import get_mongo_client
-
+from fastapi import APIRouter, Response
+from config import MYSQL_DATABASE
+from database.database import ping_database
 
 router = APIRouter(tags=["system"])
 
-
 @router.get("/api/health")
-def health() -> dict[str, str]:
+def health(response: Response):
     try:
-        client = get_mongo_client()
-        client.admin.command("ping")
-        return {"success": "true", "status": "online", "database": f"{MONGO_URL}{MONGO_DB_NAME}"}
-    except Exception as exc:
-        return {"success": "false", "status": "offline", "error": str(exc)}
+        ping_database()
+        return {"success":"true","status":"online","engine":"MySQL","database":MYSQL_DATABASE}
+    except Exception:
+        response.status_code = 503
+        return {"success":"false","status":"offline","engine":"MySQL"}

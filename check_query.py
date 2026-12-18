@@ -1,5 +1,5 @@
-from pymongo import MongoClient
-db = MongoClient('mongodb://localhost:27017')['DeliverySystem']
+from database.database import get_db
+db = get_db()
 
 query = {
     "$or": [
