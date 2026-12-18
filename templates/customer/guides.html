@@ -517,6 +517,7 @@
                 <section id="modalGuideVideo" class="guide-video" aria-labelledby="guideVideoHeading" hidden>
                     <h3 id="guideVideoHeading">វីដេអូសម្រាប់មេរៀននេះ</h3>
                     <p id="guideVideoTitle"></p>
+                    <a id="guideVideoLogin" href="/login" hidden>ចូលគណនីដើម្បីមើលវីដេអូ</a>
                     <button id="guideVideoPlay" type="button" class="video-play-button">ចាក់វីដេអូនៅទីនេះ</button>
                     <div id="guideVideoFrame"></div>
                     <a id="guideVideoLink" target="_blank" rel="noopener noreferrer">បើកលើ YouTube</a>
@@ -607,7 +608,7 @@
         </div>
     </footer>
 
-    <script src="/static/js/customer/guide-lessons.js?v=photo-review-2"></script>
+    <script src="/static/js/customer/guide-lessons.js?v=video-access-1"></script>
     <script>
         let allGuides = [];
         let currentCategory = 'all';
@@ -636,7 +637,7 @@
         }
 
         let openedRequestedGuide = false;
-        function presentGuides(remote = []) {
+        function presentGuides(remote = [], openRequested = false) {
             const byId = new Map(window.storeGuideLessons.map(lesson => [lesson.id, lesson]));
             for (const guide of remote) {
                 const id = String(guide.id || guide._id || "");
@@ -647,7 +648,7 @@
             document.getElementById('guideCatalogCount').textContent = allGuides.length + ' មេរៀន';
             renderGuides();
             const requested = new URLSearchParams(window.location.search).get('lesson');
-            if (!openedRequestedGuide && requested && byId.has(requested)) {
+            if (openRequested && !openedRequestedGuide && requested && byId.has(requested)) {
                 openedRequestedGuide = true;
                 openGuideModal(requested);
             }
@@ -658,13 +659,13 @@
                 const res = await fetch('/api/guides');
                 const data = await res.json();
                 if (data.success && Array.isArray(data.guides)) {
-                    presentGuides(data.guides);
+                    presentGuides(data.guides, true);
                 } else {
-                    if (!allGuides.length) presentGuides();
+                    presentGuides([], true);
                 }
             } catch (err) {
                 console.warn('Live guides are unavailable; showing the bundled collection.', err);
-                if (!allGuides.length) presentGuides();
+                presentGuides([], true);
             }
         }
 
@@ -722,16 +723,45 @@
             }).join('');
         }
 
-        function setGuideVideo(guideId) {
-            const video = window.storeGuideLessons.find(lesson => lesson.id === guideId)?.video;
+        let videoRequest = 0;
+        async function setGuideVideo(guideId) {
+            const request = ++videoRequest;
             const section = document.getElementById('modalGuideVideo');
             const player = document.getElementById('guideVideoFrame');
             const button = document.getElementById('guideVideoPlay');
+            const login = document.getElementById('guideVideoLogin');
+            const link = document.getElementById('guideVideoLink');
             player.replaceChildren();
             button.onclick = null;
-            section.hidden = !video;
-            if (!video) return;
-            const link = document.getElementById('guideVideoLink');
+            button.hidden = login.hidden = link.hidden = true;
+            document.getElementById('guideVideoTitle').textContent = '';
+            section.hidden = !guideId;
+            if (!guideId) return;
+            const offerLogin = () => {
+                login.href = '/login?next=' + encodeURIComponent('/guides.html?lesson=' + encodeURIComponent(guideId));
+                login.hidden = false;
+            };
+            const token = localStorage.getItem('of_access_token');
+            if (!token) return offerLogin();
+            let video;
+            try {
+                const response = await fetch('/api/guides/' + encodeURIComponent(guideId) + '/video', {
+                    headers: { Authorization: 'Bearer ' + token }, cache: 'no-store'
+                });
+                if (request !== videoRequest) return;
+                if (response.status === 401) return offerLogin();
+                if (!response.ok) throw new Error();
+                video = (await response.json()).video;
+            } catch (_) {
+                if (request === videoRequest) document.getElementById('guideVideoTitle').textContent = 'មិនអាចបើកវីដេអូបាន។ សូមសាកម្តងទៀត។';
+                return;
+            }
+            if (request !== videoRequest) return;
+            if (!/^[A-Za-z0-9_-]{11}$/.test(video?.id || '')) {
+                section.hidden = true;
+                return;
+            }
+            link.hidden = false;
             document.getElementById('guideVideoTitle').textContent = video.title;
             link.href = 'https://www.youtube.com/watch?v=' + video.id;
             button.hidden = false;

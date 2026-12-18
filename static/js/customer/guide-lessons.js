@@ -22,10 +22,7 @@ window.storeGuideLessons = [
     "author_id": "specialist_1",
     "author_name": "លោកបណ្ឌិត វិទ្យាសាស្ត្រកសិកម្ម",
     "id": "guide_crop_1",
-    "video": {
-      "id": "GYm3J2xEJxc",
-      "title": "ការប្រើដំណាំគម្របដីក្នុងស្រែ · DPA Cambodia (ខ្មែរ)"
-    }
+    "cover": "https://i.ytimg.com/vi/GYm3J2xEJxc/hqdefault.jpg"
   },
   {
     "title": "វិធីសាស្រ្តចិញ្ចឹមកូនមាន់ស្រែ និងកាលវិភាគផ្តល់វ៉ាក់សាំងការពារជំងឺ",
@@ -50,10 +47,7 @@ window.storeGuideLessons = [
     "author_id": "specialist_vet",
     "author_name": "ពេទ្យសត្វជំនាញកសិដ្ឋាន",
     "id": "guide_live_1",
-    "video": {
-      "id": "DJEO-7FhPtk",
-      "title": "រៀបចំទ្រុងកម្ដៅកូនមាន់ · Alabama Extension (អង់គ្លេស)"
-    }
+    "cover": "https://i.ytimg.com/vi/DJEO-7FhPtk/hqdefault.jpg"
   },
   {
     "title": "ការប្រើប្រាស់ថ្នាំកសិកម្មដោយសុវត្ថិភាព និងវិធានការការពារការពុល",
@@ -78,10 +72,7 @@ window.storeGuideLessons = [
     "author_id": "specialist_eco",
     "author_name": "អ្នកជំនាញសុវត្ថិភាពកសិកម្ម",
     "id": "guide_crop_2",
-    "video": {
-      "id": "IpIqPGeA918",
-      "title": "ការគ្រប់គ្រងសត្វល្អិតចម្រុះ · CIFOR-ICRAF (អង់គ្លេស)"
-    }
+    "cover": "https://i.ytimg.com/vi/IpIqPGeA918/hqdefault.jpg"
   },
   {
     "title": "របៀបធ្វើជីកំប៉ុស្តទឹក និងជីកំប៉ុស្តគោកពីកាកសំណល់ធម្មជាតិ",
@@ -106,10 +97,7 @@ window.storeGuideLessons = [
     "author_id": "specialist_organic",
     "author_name": "អ្នកជំនាញកសិកម្មសរីរាង្គ",
     "id": "guide_crop_3",
-    "video": {
-      "id": "-RFxpxknM20",
-      "title": "បច្ចេកទេសផលិតជីកំប៉ុស្តិ៍គោក · MAFF (ខ្មែរ)"
-    }
+    "cover": "https://i.ytimg.com/vi/-RFxpxknM20/hqdefault.jpg"
   },
   {
     "id": "learn-germination",
@@ -122,15 +110,12 @@ window.storeGuideLessons = [
       "រក្សាសំណើម មិនឱ្យលិចទឹក ហើយពិនិត្យរាល់ថ្ងៃ។",
       "ចែកចំនួនគ្រាប់ដុះនឹងចំនួនសាក ដើម្បីប្រៀបធៀបកញ្ចប់។"
     ],
-    "video": {
-      "id": "Mu9NvGz_AL8",
-      "title": "សាកល្បងអត្រាគ្រាប់ពូជដុះ · AOSA-SCST · អង់គ្លេស"
-    },
     "author_name": "K&C Stor",
     "tags": [
       "បច្ចេកទេស",
       "ដំណាំ"
-    ]
+    ],
+    "cover": "https://i.ytimg.com/vi/Mu9NvGz_AL8/hqdefault.jpg"
   },
   {
     "id": "learn-nursery",
@@ -143,15 +128,12 @@ window.storeGuideLessons = [
       "ស្រោចថ្នមៗ និងដាក់កន្លែងភ្លឺ មិនក្តៅបំផុត។",
       "បំបែកថាសដែលមានដើមដួល និងកត់សភាពគល់។"
     ],
-    "video": {
-      "id": "Hqlx2bktIPg",
-      "title": "រៀបចំថាសបណ្ដុះកូនដំណាំ · East-West Seed · អង់គ្លេស"
-    },
     "author_name": "K&C Stor",
     "tags": [
       "បច្ចេកទេស",
       "ដំណាំ"
-    ]
+    ],
+    "cover": "https://i.ytimg.com/vi/Hqlx2bktIPg/hqdefault.jpg"
   },
   {
     "id": "learn-corn",
@@ -164,15 +146,12 @@ window.storeGuideLessons = [
       "ត្រួតពិនិត្យស្លឹកនិងផ្លែជាប្រចាំ។",
       "សាកពិនិត្យគ្រាប់មួយពីផ្លែតំណាងមុនប្រមូលទាំងអស់។"
     ],
-    "video": {
-      "id": "6FIKy7H86Ms",
-      "title": "ដាំ និងប្រមូលផលពោតផ្អែម · Illinois Extension · អង់គ្លេស"
-    },
     "author_name": "K&C Stor",
     "tags": [
       "បច្ចេកទេស",
       "ដំណាំ"
-    ]
+    ],
+    "cover": "https://i.ytimg.com/vi/6FIKy7H86Ms/hqdefault.jpg"
   },
   {
     "id": "learn-mung",
@@ -185,15 +164,12 @@ window.storeGuideLessons = [
       "ដកស្មៅជុំវិញកូនដំណាំដោយកុំប៉ះគល់។",
       "ប្រមូលផ្លែដែលទុំ ហើយសម្ងួតមុនរក្សាទុកតាមគោលបំណង។"
     ],
-    "video": {
-      "id": "3CPnCfk4BdM",
-      "title": "ដាំសណ្ដែកបាយ · Gardening Australia · អង់គ្លេស"
-    },
     "author_name": "K&C Stor",
     "tags": [
       "បច្ចេកទេស",
       "ដំណាំ"
-    ]
+    ],
+    "cover": "https://i.ytimg.com/vi/3CPnCfk4BdM/hqdefault.jpg"
   },
   {
     "id": "learn-cucumber",
@@ -206,15 +182,12 @@ window.storeGuideLessons = [
       "ពិនិត្យសំណើមជុំវិញគល់ និងស្លឹកខាងក្រោម។",
       "ប្រមូលផ្លែជាប្រចាំ និងកត់ពេលដែលទំហំសមនឹងទីផ្សារ។"
     ],
-    "video": {
-      "id": "rI0kVn4cCr4",
-      "title": "ដាំត្រសក់ · East-West Seed · ខ្មែរ"
-    },
     "author_name": "K&C Stor",
     "tags": [
       "បច្ចេកទេស",
       "ដំណាំ"
-    ]
+    ],
+    "cover": "https://i.ytimg.com/vi/rI0kVn4cCr4/hqdefault.jpg"
   },
   {
     "id": "learn-pumpkin",
@@ -227,15 +200,12 @@ window.storeGuideLessons = [
       "លើកផ្លែពីដីសើមដោយប្រើទ្រស្អាត។",
       "ពិនិត្យភាពរឹងរបស់សំបក និងសភាពទងមុនរក្សាទុក។"
     ],
-    "video": {
-      "id": "3ftElsrmCI8",
-      "title": "ដាំល្ពៅ និងរៀបចំវល្លិ · East-West Seed · ខ្មែរ"
-    },
     "author_name": "K&C Stor",
     "tags": [
       "បច្ចេកទេស",
       "ដំណាំ"
-    ]
+    ],
+    "cover": "https://i.ytimg.com/vi/3ftElsrmCI8/hqdefault.jpg"
   },
   {
     "id": "learn-tomato",
@@ -248,15 +218,12 @@ window.storeGuideLessons = [
       "ស្រោចត្រង់គល់ និងដកស្លឹកខូចចេញពីរង។",
       "កត់ការប្រេះផ្លែ ហើយពិនិត្យថាសំណើមដីប្រែប្រួលឬអត់។"
     ],
-    "video": {
-      "id": "DnUXTZrSYoM",
-      "title": "ដាំប៉េងប៉ោះ និងចងទ្រ · East-West Seed · ខ្មែរ"
-    },
     "author_name": "K&C Stor",
     "tags": [
       "បច្ចេកទេស",
       "ដំណាំ"
-    ]
+    ],
+    "cover": "https://i.ytimg.com/vi/DnUXTZrSYoM/hqdefault.jpg"
   },
   {
     "id": "learn-watermelon",
@@ -269,15 +236,12 @@ window.storeGuideLessons = [
       "ពិនិត្យផ្ទៃខាងក្រោមនិងទងផ្លែ មិនផ្អែកលើសញ្ញាតែមួយ។",
       "កត់ថ្ងៃប្រមូលនិងប្រៀបធៀបគុណភាពរវាងផ្លែ។"
     ],
-    "video": {
-      "id": "eebdybXp3lo",
-      "title": "ដាំឪឡឹក និងសម្គាល់ពេលទុំ · MU Extension · អង់គ្លេស"
-    },
     "author_name": "K&C Stor",
     "tags": [
       "បច្ចេកទេស",
       "ដំណាំ"
-    ]
+    ],
+    "cover": "https://i.ytimg.com/vi/eebdybXp3lo/hqdefault.jpg"
   },
   {
     "id": "learn-drip",
@@ -290,15 +254,12 @@ window.storeGuideLessons = [
       "បើកទឹកពិនិត្យចុងបំពង់ និងចំណុចលេចធ្លាយ។",
       "ប្រៀបធៀបបរិមាណទឹកនៅដើម និងចុងរង ហើយកែចំណុចដែលស្ទះ។"
     ],
-    "video": {
-      "id": "MYC1UUEDN_o",
-      "title": "ដំឡើងប្រព័ន្ធទឹកតំណក់ · East-West Seed · ខ្មែរ"
-    },
     "author_name": "K&C Stor",
     "tags": [
       "បច្ចេកទេស",
       "ដំណាំ"
-    ]
+    ],
+    "cover": "https://i.ytimg.com/vi/MYC1UUEDN_o/hqdefault.jpg"
   },
   {
     "id": "learn-mulch",
@@ -311,15 +272,12 @@ window.storeGuideLessons = [
       "ទុកគល់បើក និងត្រួតពិនិត្យសំណើមក្រោមស្រទាប់។",
       "ប្រមូលសម្ភារៈគ្របដែលមិនរលាយ កុំទុកក្នុងស្រែ។"
     ],
-    "video": {
-      "id": "jfdrmqBISmY",
-      "title": "គ្របរងដើម្បីថែសំណើមដី · East-West Seed · ខ្មែរ"
-    },
     "author_name": "K&C Stor",
     "tags": [
       "បច្ចេកទេស",
       "ដំណាំ"
-    ]
+    ],
+    "cover": "https://i.ytimg.com/vi/jfdrmqBISmY/hqdefault.jpg"
   },
   {
     "id": "learn-soil",
@@ -332,15 +290,12 @@ window.storeGuideLessons = [
       "សម្គាល់តំបន់ កាលបរិច្ឆេទ និងជម្រៅតាមការណែនាំមន្ទីរពិសោធន៍។",
       "កុំលាយចំណុចខុសធម្មតាជាមួយសំណាកតំណាង។"
     ],
-    "video": {
-      "id": "rqwSJRvO7o4",
-      "title": "យកសំណាកដី · University of Minnesota Extension · អង់គ្លេស"
-    },
     "author_name": "K&C Stor",
     "tags": [
       "បច្ចេកទេស",
       "ដំណាំ"
-    ]
+    ],
+    "cover": "https://i.ytimg.com/vi/rqwSJRvO7o4/hqdefault.jpg"
   },
   {
     "id": "learn-rotation",
@@ -353,15 +308,12 @@ window.storeGuideLessons = [
       "ទុកកន្លែងសម្រាប់ដំណាំគម្របដី ឬជួរដំណាំខុសគ្រួសារ។",
       "ប្រៀបធៀបសត្វល្អិត និងទិន្នផលមុននិងក្រោយប្ដូរវេន។"
     ],
-    "video": {
-      "id": "M7HJF1WxDqg",
-      "title": "រៀបផែនការប្ដូរវេនដំណាំ · Illinois Extension · អង់គ្លេស"
-    },
     "author_name": "K&C Stor",
     "tags": [
       "បច្ចេកទេស",
       "ដំណាំ"
-    ]
+    ],
+    "cover": "https://i.ytimg.com/vi/M7HJF1WxDqg/hqdefault.jpg"
   },
   {
     "id": "learn-transplant",
@@ -374,15 +326,12 @@ window.storeGuideLessons = [
       "ស្រោចទឹកបន្ទាប់ពីស្ទូង ហើយមើលសញ្ញាស្រពោន។",
       "កត់ចំនួនរស់ក្រោយស្ទូង មុនបន្ថែមជី ឬថ្នាំដោយស្មាន។"
     ],
-    "video": {
-      "id": "U7-6Q6FPfqo",
-      "title": "ស្ទូងកូនដំណាំ · East-West Seed · ខ្មែរ"
-    },
     "author_name": "K&C Stor",
     "tags": [
       "បច្ចេកទេស",
       "ដំណាំ"
-    ]
+    ],
+    "cover": "https://i.ytimg.com/vi/U7-6Q6FPfqo/hqdefault.jpg"
   },
   {
     "id": "learn-storage",
@@ -395,15 +344,12 @@ window.storeGuideLessons = [
       "បែងចែកតាមកម្រិតទុំ និងកត់ពេលប្រមូល។",
       "កំណត់សីតុណ្ហភាពតាមប្រភេទបន្លែ មិនប្រើលក្ខខណ្ឌតែមួយគ្រប់មុខ។"
     ],
-    "video": {
-      "id": "i2GQJx99yU4",
-      "title": "រៀបចំបន្លែក្រោយប្រមូលផល · UC Davis · អង់គ្លេស"
-    },
     "author_name": "K&C Stor",
     "tags": [
       "បច្ចេកទេស",
       "ដំណាំ"
-    ]
+    ],
+    "cover": "https://i.ytimg.com/vi/i2GQJx99yU4/hqdefault.jpg"
   },
   {
     "id": "learn-brooder",
@@ -416,15 +362,12 @@ window.storeGuideLessons = [
       "ដាក់ទឹកស្អាត និងពិនិត្យសភាពប្រមូលផ្ដុំគ្នា។",
       "បើកូនមាន់ហត់ ឬមិនស៊ី ចូរសុំយោបល់ពេទ្យសត្វ។"
     ],
-    "video": {
-      "id": "lATZI6nQTog",
-      "title": "រៀបចំទ្រុងកូនមាន់មុនទទួលកូន · NC State Extension · អង់គ្លេស"
-    },
     "author_name": "K&C Stor",
     "tags": [
       "បច្ចេកទេស",
       "សត្វ"
-    ]
+    ],
+    "cover": "https://i.ytimg.com/vi/lATZI6nQTog/hqdefault.jpg"
   },
   {
     "id": "learn-ducks",
@@ -437,15 +380,12 @@ window.storeGuideLessons = [
       "ទុកខ្យល់ចេញចូលដោយមិនមានខ្យល់បក់ខ្លាំងផ្ទាល់កូនទា។",
       "ប្ដូរកម្រាលសើម និងពិនិត្យប្រភពលេចទឹក។"
     ],
-    "video": {
-      "id": "9AUW-Pzv0C0",
-      "title": "រៀបចំទ្រុងទាឱ្យស្ងួត · Phú Thọ Agricultural Extension · វៀតណាម"
-    },
     "author_name": "K&C Stor",
     "tags": [
       "បច្ចេកទេស",
       "សត្វ"
-    ]
+    ],
+    "cover": "https://i.ytimg.com/vi/9AUW-Pzv0C0/hqdefault.jpg"
   },
   {
     "id": "learn-pigs",
@@ -458,15 +398,12 @@ window.storeGuideLessons = [
       "ពិនិត្យថាមានទឹកផឹក និងម្លប់ទៀងទាត់។",
       "បើសត្វមានសញ្ញាហត់ខ្លាំង សុំជំនួយពេទ្យសត្វ។"
     ],
-    "video": {
-      "id": "r_T0PwTsEuw",
-      "title": "ខ្យល់ចេញចូលក្នុងទ្រុងជ្រូក · Iowa State Extension · អង់គ្លេស"
-    },
     "author_name": "K&C Stor",
     "tags": [
       "បច្ចេកទេស",
       "សត្វ"
-    ]
+    ],
+    "cover": "https://i.ytimg.com/vi/r_T0PwTsEuw/hqdefault.jpg"
   },
   {
     "id": "learn-calf",
@@ -479,15 +416,12 @@ window.storeGuideLessons = [
       "ត្រួតពិនិត្យទឹក និងធុងចំណីប្រចាំថ្ងៃ។",
       "កត់បម្រែបម្រួលសភាពបរិភោគ និងរាយការណ៍បញ្ហា។"
     ],
-    "video": {
-      "id": "CG_W560P4k0",
-      "title": "ពិនិត្យកន្លែងស្នាក់នៅកូនគោ · Teagasc · អង់គ្លេស"
-    },
     "author_name": "K&C Stor",
     "tags": [
       "បច្ចេកទេស",
       "សត្វ"
-    ]
+    ],
+    "cover": "https://i.ytimg.com/vi/CG_W560P4k0/hqdefault.jpg"
   },
   {
     "id": "learn-buffalo",
@@ -500,15 +434,12 @@ window.storeGuideLessons = [
       "ត្រួតពិនិត្យតំបន់ភក់ និងច្រាំងដែលអាចធ្វើឱ្យសត្វរអិល។",
       "កត់សភាពស្មៅនិងចំនួនសត្វ មុនប្ដូរទៅវាលបន្ទាប់។"
     ],
-    "video": {
-      "id": "GM022ebLp44",
-      "title": "រៀបចំវាលស្មៅសម្រាប់ក្របី · Philippine Carabao Center · ភីលីពីន"
-    },
     "author_name": "K&C Stor",
     "tags": [
       "បច្ចេកទេស",
       "សត្វ"
-    ]
+    ],
+    "cover": "https://i.ytimg.com/vi/GM022ebLp44/hqdefault.jpg"
   },
   {
     "id": "learn-goat-fence",
@@ -521,15 +452,12 @@ window.storeGuideLessons = [
       "រៀបចំម្លប់ កន្លែងស្ងួត និងទឹកផឹកនៅខាងក្នុង។",
       "កត់ចំណុចរបងខូចក្រោយភ្លៀង ឬខ្យល់ខ្លាំង។"
     ],
-    "video": {
-      "id": "ju0jT4kRRL8",
-      "title": "ជ្រើសរបង និងកន្លែងចិញ្ចឹមពពែ · University of Minnesota Extension · អង់គ្លេស"
-    },
     "author_name": "K&C Stor",
     "tags": [
       "បច្ចេកទេស",
       "សត្វ"
-    ]
+    ],
+    "cover": "https://i.ytimg.com/vi/ju0jT4kRRL8/hqdefault.jpg"
   },
   {
     "id": "learn-goat-feed",
@@ -542,15 +470,12 @@ window.storeGuideLessons = [
       "កុំប្ដូរចំណីភ្លាមៗដោយគ្មានការណែនាំ។",
       "កត់ចំណីនៅសល់ និងសុំអ្នកជំនាញពេលសត្វមិនស៊ី។"
     ],
-    "video": {
-      "id": "Ok8ZuX_y5ZQ",
-      "title": "វាយតម្លៃចំណីពពែ · University of Idaho Extension · អង់គ្លេស"
-    },
     "author_name": "K&C Stor",
     "tags": [
       "បច្ចេកទេស",
       "សត្វ"
-    ]
+    ],
+    "cover": "https://i.ytimg.com/vi/Ok8ZuX_y5ZQ/hqdefault.jpg"
   },
   {
     "id": "learn-prawn",
@@ -563,15 +488,12 @@ window.storeGuideLessons = [
       "សុំអ្នកជំនាញតំបន់ជួយកំណត់លក្ខខណ្ឌទឹកតាមប្រភេទបង្កង។",
       "កត់លទ្ធផលវាស់ទឹក មុនសម្រេចនាំកូនពូជចូល។"
     ],
-    "video": {
-      "id": "R8Imwzkkt_Y",
-      "title": "រៀបចំស្រះកូនបង្កង · SEAFDEC · អង់គ្លេស"
-    },
     "author_name": "K&C Stor",
     "tags": [
       "បច្ចេកទេស",
       "សត្វ"
-    ]
+    ],
+    "cover": "https://i.ytimg.com/vi/R8Imwzkkt_Y/hqdefault.jpg"
   },
   {
     "id": "learn-oxygen",
@@ -584,15 +506,12 @@ window.storeGuideLessons = [
       "ពិនិត្យសញ្ញាសត្វឡើងលើផ្ទៃទឹកខុសធម្មតា។",
       "រាយការណ៍ឱ្យអ្នកជំនាញស្រះបើលទ្ធផលធ្លាក់ជាប់គ្នា។"
     ],
-    "video": {
-      "id": "gPNjQhnfRKQ",
-      "title": "តាមដានអុកស៊ីសែនក្នុងស្រះ · University of Wisconsin Extension · អង់គ្លេស"
-    },
     "author_name": "K&C Stor",
     "tags": [
       "បច្ចេកទេស",
       "សត្វ"
-    ]
+    ],
+    "cover": "https://i.ytimg.com/vi/gPNjQhnfRKQ/hqdefault.jpg"
   },
   {
     "id": "learn-shrimp",
@@ -605,15 +524,12 @@ window.storeGuideLessons = [
       "កត់គុណភាពទឹក និងសភាពសត្វជាប្រចាំ។",
       "ប្រើវីដេអូជាករណីសិក្សា មិនជំនួសការណែនាំរបស់អ្នកជំនាញក្នុងស្រុក។"
     ],
-    "video": {
-      "id": "6iRA6jDkVU0",
-      "title": "ការគ្រប់គ្រងស្រះបង្គាប្រកបដោយទំនួលខុសត្រូវ · WorldFish · អង់គ្លេស"
-    },
     "author_name": "K&C Stor",
     "tags": [
       "បច្ចេកទេស",
       "សត្វ"
-    ]
+    ],
+    "cover": "https://i.ytimg.com/vi/6iRA6jDkVU0/hqdefault.jpg"
   },
   {
     "id": "learn-records",
@@ -626,15 +542,12 @@ window.storeGuideLessons = [
       "ផ្ទៀងផ្ទាត់ស្តុកកត់ត្រាជាមួយស្តុកពិតជាប្រចាំ។",
       "កុំលុបទិន្នន័យខុសស្ងាត់ៗ៖ ចុះកំណត់ត្រាការកែ និងមូលហេតុ។"
     ],
-    "video": {
-      "id": "HUKr0MSBJXU",
-      "title": "ធ្វើកំណត់ត្រាកសិដ្ឋាន និងស្តុក · University of Wisconsin Extension · អង់គ្លេស"
-    },
     "author_name": "K&C Stor",
     "tags": [
       "បច្ចេកទេស",
       "សត្វ"
-    ]
+    ],
+    "cover": "https://i.ytimg.com/vi/HUKr0MSBJXU/hqdefault.jpg"
   },
   {
     "id": "learn-transport",
@@ -647,19 +560,16 @@ window.storeGuideLessons = [
       "ផ្ទៀងផ្ទាត់ឯកសារជាមួយអាជ្ញាធរ និងអ្នកដឹកជញ្ជូន។",
       "កត់ម៉ោងចេញ ទីតាំងទទួល និងអ្នកទំនាក់ទំនងបើមានបញ្ហា។"
     ],
-    "video": {
-      "id": "dSKkF9FareA",
-      "title": "ពិនិត្យសុខុមាលភាពសត្វមុនដឹក · University of Wisconsin Extension · អង់គ្លេស"
-    },
     "author_name": "K&C Stor",
     "tags": [
       "បច្ចេកទេស",
       "សត្វ"
-    ]
+    ],
+    "cover": "https://i.ytimg.com/vi/dSKkF9FareA/hqdefault.jpg"
   }
 ];
 
 window.storeGuideCover = (guide = {}) => {
-    const video = guide.video?.id || window.storeGuideLessons.find(g => g.id === String(guide.id || guide._id))?.video?.id;
-    return /^[A-Za-z0-9_-]{11}$/.test(video || "") ? "https://i.ytimg.com/vi/" + video + "/hqdefault.jpg" : (guide.image || "/static/images/catalog/placeholder.svg");
+    return guide.cover || window.storeGuideLessons.find(g => g.id === String(guide.id || guide._id))?.cover
+        || guide.image || "/static/images/catalog/placeholder.svg";
 };

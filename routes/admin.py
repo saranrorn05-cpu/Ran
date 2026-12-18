@@ -9,6 +9,11 @@ from controllers.dashboard_controller import dashboard_page
 router = APIRouter(tags=["admin-pages"])
 
 
+@router.get("/dashboard/guides", response_class=HTMLResponse)
+def dashboard_guide_videos():
+    return dashboard_page("guide-videos.html")
+
+
 @router.get("/dashboard", response_class=HTMLResponse)
 def dashboard_overview():
     return dashboard_page("index.html")

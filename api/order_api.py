@@ -1574,10 +1574,12 @@ def create_order_transaction_body(
 def create_order(
     payload: OrderCreate,
     background_tasks: BackgroundTasks,
-    current_user: dict[str, Any] | None = Depends(get_optional_user),
+    current_user: dict[str, Any] = Depends(get_current_user),
 ) -> dict[str, Any]:
-    if payload.user_id and (not current_user or str(current_user.get("_id")) != str(payload.user_id)):
+    if payload.user_id and str(current_user.get("_id")) != str(payload.user_id):
         raise HTTPException(status_code=403, detail="The order user does not match the authenticated account")
+    if not payload.user_id and normalize_role(current_user.get("role_name")) in {"customer", "buyer", "user"}:
+        payload = payload.model_copy(update={"user_id": str(current_user["_id"])})
     return run_in_transaction(lambda: create_order_transaction_body(payload, background_tasks))
 
 
