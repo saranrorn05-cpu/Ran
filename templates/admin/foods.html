@@ -130,17 +130,26 @@
             <label>តម្លៃលក់ ($) <input name="price" type="number" min="0" max="1000000" step=".01"></label>
             <label>ចំនួនស្តុកពិត <input name="stock" type="number" min="0" max="1000000" step="1"></label>
             <small data-draft-current></small>
-            <small>ការរក្សាទុកមិនបើកឱ្យអតិថិជនបញ្ជាទិញទេ។</small>
+            <label>ប្រភេទសម្រាប់បើកលក់ <select name="publish_category"></select></label>
+            <label>ឯកតាលក់ <select name="publish_unit">
+               <option value="">ជ្រើសឯកតា</option><option value="item">មុខ</option><option value="animal">ក្បាល</option>
+               <option value="plant">ដើម</option><option value="pack">កញ្ចប់</option><option value="bag">បាវ</option>
+               <option value="kg">គីឡូក្រាម</option><option value="set">ឈុត</option>
+               <option value="bottle">ដប</option><option value="meter">ម៉ែត្រ</option>
+            </select></label>
+            <small>«រក្សាទុក» ទុកជាព្រាង។ «បើកលក់» បង្ហាញក្នុងហាង ហើយអតិថិជនអាចកម្មង់បាន។</small>
             <div role="status"></div>
             <div><button class="status-btn secondary" type="submit">រក្សាទុក</button>
+            <button class="status-btn" type="button" data-draft-publish>បើកលក់</button>
             <button class="ghost-btn" type="button" data-draft-cancel>បោះបង់</button></div>
         </form>
     </dialog>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <script src="/static/js/dashboard/shared.js?v=restnav-444"></script>
-    <script src="/static/js/dashboard/product-pages.js?v=combined-catalog-photos-11"></script>
+    <script src="/static/js/dashboard/product-pages.js?v=draft-publish-1"></script>
 </body>
 </html>
+
 
 
 

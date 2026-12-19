@@ -743,6 +743,7 @@ function wireDraftEditor(table) {
     const form = dialog.querySelector("form");
     const save = form.querySelector("[type=submit]");
     const feedback = form.querySelector("[role=status]");
+    const publish = form.querySelector("[data-draft-publish]");
     let editing;
     table.addEventListener("click", event => {
         const button = event.target.closest("button[data-edit-draft]");
@@ -753,6 +754,11 @@ function wireDraftEditor(table) {
         form.elements.name.value = row.name;
         form.elements.price.value = row.price_usd ?? "";
         form.elements.stock.value = row.stock_on_hand ?? "";
+        const cats = productPageState.categories.filter(category => category.status !== "Inactive");
+        form.elements.publish_category.innerHTML = '<option value="">ជ្រើសប្រភេទ</option>' + cats.map(category =>
+            `<option value="${escapeHtml(category.id)}">${escapeHtml(category.name)}</option>`).join("");
+        form.elements.publish_category.value = cats.some(category => category.id === row.category_id) ? row.category_id : "";
+        form.elements.publish_unit.value = "";
         form.querySelector("[data-draft-current]").textContent = "ស្តុកពិតបច្ចុប្បន្ន៖ "
             + (row.stock_on_hand ?? "មិនទាន់កំណត់") + " · លេខសាក៖ " + row.sample_stock;
         feedback.textContent = "";
@@ -762,6 +768,37 @@ function wireDraftEditor(table) {
         if (!save.disabled) dialog.close();
     });
     dialog.addEventListener("cancel", event => { if (save.disabled) event.preventDefault(); });
+    publish.addEventListener("click", async () => {
+        if (save.disabled || publish.disabled || !editing || !form.reportValidity()) return;
+        const row = editing;
+        const price = form.elements.price.valueAsNumber;
+        const stock = form.elements.stock.valueAsNumber;
+        const name = form.elements.name.value.trim();
+        const category = form.elements.publish_category.value;
+        const unit = form.elements.publish_unit.value;
+        if (!name || !(price > 0) || !Number.isInteger(stock) || stock < 1 || !category || !unit) {
+            feedback.textContent = "មុនបើកលក់ សូមបញ្ចូលតម្លៃ ស្តុកពិត ប្រភេទ និងឯកតាលក់។";
+            return;
+        }
+        const unitLabel = form.elements.publish_unit.selectedOptions[0].textContent;
+        const previousStock = row.stock_on_hand ?? "មិនទាន់កំណត់";
+        if (!window.confirm(`បើកលក់ «${name}» តម្លៃ ${money(price)}/${unitLabel}? ស្តុកពិតក្នុងព្រាង៖ ${previousStock}។ ស្តុកពេលបើកលក់៖ ${stock} ${unitLabel}។ អតិថិជននឹងអាចកម្មង់បាន។`)) return;
+        save.disabled = publish.disabled = true;
+        feedback.textContent = "កំពុងបើកលក់…";
+        try {
+            const data = await api("/admin/catalog-drafts/" + encodeURIComponent(row.sku) + "/publish", {
+                method: "POST", body: JSON.stringify({name, price_usd: price, stock_on_hand: stock,
+                    category_id: category, unit_type: unit, confirm_publish: true}),
+            });
+            dialog.close();
+            productPageState.drafts = productPageState.drafts.filter(item => item.sku !== row.sku);
+            productPageState.foods.unshift({...data.food, category_name: productPageState.categories.find(x => x.id === category)?.name});
+            renderProductHub();
+            toast("បានបើកលក់ក្នុងហាង");
+        } catch (error) {
+            feedback.textContent = "បើកលក់មិនបាន។ សូមផ្ទៀងផ្ទាត់ប្រភេទ និងថាមុខនេះមិនទាន់មានក្នុងហាង។";
+        } finally { save.disabled = publish.disabled = false; }
+    });
     form.addEventListener("submit", async event => {
         event.preventDefault();
         if (!editing || save.disabled) return;
@@ -926,3 +963,4 @@ window.addEventListener("pageshow", (event) => {
 });
 
 initProductPages();
+

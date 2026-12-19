@@ -34,6 +34,7 @@ def render_catalog_preview(active_foods=(), *, include_reference_photos=False):
         price_line = f'<p>${price:,.2f}</p>' if isinstance(price, (int, float)) and isfinite(price) and price >= 0 else ""
         active.append(f'<li data-sale><a href="{href}">{_image(row.get("image"))}<h3>{name}</h3></a>{price_line}</li>')
     count = len(active)
+    live_ids = {str(row.get("_id")) for row in active_foods if row.get("status") == "Active"}
     blocks = [f'<details open><summary>ទំនិញកំពុងលក់ <span>{count} មុខ</span></summary><ul>{"".join(active)}</ul></details>'] if active else []
     photos = json.loads((DATA / "reference_photos.json").read_text(encoding="utf-8")) if include_reference_photos else {}
     total = 0
@@ -41,7 +42,8 @@ def render_catalog_preview(active_foods=(), *, include_reference_photos=False):
         rows = json.loads((DATA / f"{key}.json").read_text(encoding="utf-8"))
         cards = []
         for row in rows:
-            if row.get("status") != "draft" or row.get("checkout_enabled") is not False:
+            if (row.get("status") != "draft" or row.get("checkout_enabled") is not False
+                    or "AG-" + row["sku"] in live_ids):
                 continue
             name = html.escape(row["name"], quote=True)
             subgroup = html.escape(row["subgroup"], quote=True)

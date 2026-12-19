@@ -1,6 +1,9 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Literal
+
+from pymongo.errors import DuplicateKeyError
 import json
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -9,7 +12,7 @@ from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from api.security import require_admin
-from database.database import get_db
+from database.database import get_db, now_iso, serialize_doc
 from controllers.dashboard_controller import dashboard_page
 from controllers.demo_sales_controller import build_demo_sales
 
@@ -227,6 +230,7 @@ def dashboard_catalog_drafts():
 
 
 _DRAFT_SETTINGS_PREFIX = "agriculture-draft:"
+_DRAFT_PRODUCT_PREFIX = "AG-"
 _DRAFT_EDITABLE = ("name", "price_usd", "stock_on_hand")
 
 
@@ -235,6 +239,14 @@ class DraftEdit(BaseModel):
     name: str = Field(min_length=1, max_length=200)
     price_usd: float | None = Field(ge=0, le=1000000, allow_inf_nan=False)
     stock_on_hand: int | None = Field(ge=0, le=1000000, strict=True)
+
+
+class DraftPublish(DraftEdit):
+    price_usd: float = Field(gt=0, le=1000000, allow_inf_nan=False)
+    stock_on_hand: int = Field(gt=0, le=1000000, strict=True)
+    category_id: str = Field(min_length=1, max_length=95)
+    unit_type: Literal["item", "animal", "plant", "pack", "bag", "kg", "set", "bottle", "meter"]
+    confirm_publish: Literal[True]
 
 
 def _catalog_groups():
@@ -257,7 +269,10 @@ def _catalog_groups():
 def admin_catalog_drafts():
     groups = _catalog_groups()
     keys = [_DRAFT_SETTINGS_PREFIX + row["sku"] for g in groups for row in g["items"]]
-    saved = {doc["_id"]: doc for doc in get_db().settings.find({"_id": {"$in": keys}})}
+    db = get_db()
+    saved = {doc["_id"]: doc for doc in db.settings.find({"_id": {"$in": keys}})}
+    live_ids = {_DRAFT_PRODUCT_PREFIX + row["sku"] for group in groups for row in group["items"]}
+    published = {doc["_id"] for doc in db.foods.find({"_id": {"$in": list(live_ids)}}, {"_id": 1})}
     index = 0
     for group in groups:
         for row in group["items"]:
@@ -265,6 +280,7 @@ def admin_catalog_drafts():
             row.update({key: edits[key] for key in _DRAFT_EDITABLE if key in edits})
             row.update(seller="K&C Store", sample_stock=1 + index % 20)
             index += 1
+        group["items"] = [row for row in group["items"] if _DRAFT_PRODUCT_PREFIX + row["sku"] not in published]
     return JSONResponse({"groups": groups}, headers={"Cache-Control": "private, no-store"})
 
 
@@ -284,6 +300,32 @@ def update_catalog_draft(sku: str, payload: DraftEdit):
         {"item": {key: saved[key] for key in _DRAFT_EDITABLE}},
         headers={"Cache-Control": "private, no-store"},
     )
+
+
+@router.post("/api/admin/catalog-drafts/{sku}/publish", dependencies=[Depends(require_admin)])
+def publish_catalog_draft(sku: str, payload: DraftPublish):
+    draft = next((row for group in _catalog_groups() for row in group["items"] if row["sku"] == sku), None)
+    if not draft:
+        raise HTTPException(status_code=404, detail="Catalog draft not found")
+    if round(payload.price_usd, 2) != payload.price_usd:
+        raise HTTPException(status_code=422, detail="Price supports up to two decimal places")
+    db = get_db()
+    catalog_id = _DRAFT_PRODUCT_PREFIX + sku
+    if db.foods.find_one({"_id": catalog_id}) or db.foods.find_one({"name": payload.name}):
+        raise HTTPException(status_code=409, detail="A matching product already exists. Edit that product instead.")
+    if not db.categories.find_one({"_id": payload.category_id, "status": {"$ne": "Inactive"}}):
+        raise HTTPException(status_code=422, detail="Choose an existing active category")
+    doc = {
+        "_id": catalog_id, "name": payload.name, "category_id": payload.category_id,
+        "price": payload.price_usd, "stock": payload.stock_on_hand, "unit_type": payload.unit_type,
+        "status": "Active", "image": "", "variations": [], "addons": [],
+        "description": "", "rating": 0, "review_count": 0, "created_at": now_iso(),
+    }
+    try:
+        db.foods.insert_one(doc)
+    except DuplicateKeyError as exc:
+        raise HTTPException(status_code=409, detail="Product already published") from exc
+    return JSONResponse({"food": serialize_doc(doc)}, headers={"Cache-Control": "private, no-store"})
 
 
 @router.get("/dashboard/foods/insert", response_class=HTMLResponse)
