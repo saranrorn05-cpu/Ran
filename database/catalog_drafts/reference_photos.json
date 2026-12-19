@@ -341,5 +341,173 @@
     "Steffen Bauer / SaatPilot",
     "CC BY 4.0",
     "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "DRAFT-SEED-SPINACH": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Spinazie_rondzaad.jpg/330px-Spinazie_rondzaad.jpg",
+    "https://commons.wikimedia.org/wiki/File:Spinazie_rondzaad.jpg",
+    "Rasbak",
+    "CC BY-SA 3.0",
+    "https://creativecommons.org/licenses/by-sa/3.0/"
+  ],
+  "DRAFT-SEED-LUFFA": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Luffa_acutangula_seeds.jpg/330px-Luffa_acutangula_seeds.jpg",
+    "https://commons.wikimedia.org/wiki/File:Luffa_acutangula_seeds.jpg",
+    "WingkeeLEE",
+    "CC BY-SA 3.0",
+    "https://creativecommons.org/licenses/by-sa/3.0/"
+  ],
+  "DRAFT-SEED-BOTTLE-GOURD": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Starr-100623-7797-Lagenaria_siceraria-seeds-Pukalani_Plant_Company_Pulehu-Maui_%2824949067291%29.jpg/330px-Starr-100623-7797-Lagenaria_siceraria-seeds-Pukalani_Plant_Company_Pulehu-Maui_%2824949067291%29.jpg",
+    "https://commons.wikimedia.org/wiki/File:Starr-100623-7797-Lagenaria_siceraria-seeds-Pukalani_Plant_Company_Pulehu-Maui_%2824949067291%29.jpg",
+    "Forest and Kim Starr",
+    "CC BY 3.0 US",
+    "https://creativecommons.org/licenses/by/3.0/us/deed.en"
+  ],
+  "DRAFT-SEED-PIGEON-PEA": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Cajanus_cajan_92A21808-64E9-4DC6-A246-39C3F605DF9A.jpg/330px-Cajanus_cajan_92A21808-64E9-4DC6-A246-39C3F605DF9A.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cajanus_cajan_92A21808-64E9-4DC6-A246-39C3F605DF9A.jpg",
+    "Btcpg",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-SEED-SESAME-WHITE": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Sa_white_sesame_seeds.jpg/330px-Sa_white_sesame_seeds.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sa_white_sesame_seeds.jpg",
+    "Sanjay ach",
+    "CC BY-SA 3.0",
+    "https://creativecommons.org/licenses/by-sa/3.0/"
+  ],
+  "DRAFT-SEED-SESAME-BLACK": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Sesame_seed_black.JPG/330px-Sesame_seed_black.JPG",
+    "https://commons.wikimedia.org/wiki/File:Sesame_seed_black.JPG",
+    "Miansari66",
+    "Public domain",
+    "https://creativecommons.org/publicdomain/mark/1.0/"
+  ],
+  "DRAFT-SEED-MILLET": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Millet_Grains.jpg/250px-Millet_Grains.jpg",
+    "https://commons.wikimedia.org/wiki/File:Millet_Grains.jpg",
+    "IBS-Gh",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-SEED-HOLY-BASIL": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Ocimum_tenuiflorum_%28holy_basil%2C_tulsi%29%2C_seeds_%28SaatPilot%29.jpg/250px-Ocimum_tenuiflorum_%28holy_basil%2C_tulsi%29%2C_seeds_%28SaatPilot%29.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ocimum_tenuiflorum_%28holy_basil%2C_tulsi%29%2C_seeds_%28SaatPilot%29.jpg",
+    "Steffen Bauer SaatPilot",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "DRAFT-SEED-CORIANDER": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Coriander_Seeds.jpg/330px-Coriander_Seeds.jpg",
+    "https://commons.wikimedia.org/wiki/File:Coriander_Seeds.jpg",
+    "Sanjay Acharya",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-SEED-FENNEL": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Foeniculum_vulgare_seeds.jpg/330px-Foeniculum_vulgare_seeds.jpg",
+    "https://commons.wikimedia.org/wiki/File:Foeniculum_vulgare_seeds.jpg",
+    "Júlio Reis (Tintazul)",
+    "CC BY-SA 2.5",
+    "https://creativecommons.org/licenses/by-sa/2.5/"
+  ],
+  "DRAFT-SEED-PARSLEY": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Petroselinum_crispum_seeds.jpg/250px-Petroselinum_crispum_seeds.jpg",
+    "https://commons.wikimedia.org/wiki/File:Petroselinum_crispum_seeds.jpg",
+    "Jacopo Werther",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-SEED-MORINGA": [
+    "https://upload.wikimedia.org/wikipedia/commons/f/f8/Moringa_oleifera_TP01_seeds.jpg",
+    "https://commons.wikimedia.org/wiki/File:Moringa_oleifera_TP01_seeds.jpg",
+    "Tobias 67",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-SEED-BITTER-MELON": [
+    "https://upload.wikimedia.org/wikipedia/commons/8/81/Bitter_gourd_%28Momordica_charantia%29_seeds.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bitter_gourd_%28Momordica_charantia%29_seeds.jpg",
+    "Salil Kumar Mukherjee",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-SEED-CELERY": [
+    "https://upload.wikimedia.org/wikipedia/commons/d/dc/Apium_graveolens_seeds.jpg",
+    "https://commons.wikimedia.org/wiki/File:Apium_graveolens_seeds.jpg",
+    "Amada44",
+    "CC BY 3.0",
+    "https://creativecommons.org/licenses/by/3.0/"
+  ],
+  "DRAFT-SEED-PEA": [
+    "https://upload.wikimedia.org/wikipedia/commons/1/10/Peas%2C_dry_Pisum_sativum_JEG3345.jpg",
+    "https://commons.wikimedia.org/wiki/File:Peas%2C_dry_Pisum_sativum_JEG3345.jpg",
+    "PJeganathan",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-SEED-SORGHUM": [
+    "https://upload.wikimedia.org/wikipedia/commons/e/e2/Sorghum_bicolor_subsp._bicolor_seeds.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sorghum_bicolor_subsp._bicolor_seeds.jpg",
+    "Tracey Slotta / USDA-NRCS PLANTS Database",
+    "Public domain",
+    "https://creativecommons.org/publicdomain/mark/1.0/"
+  ],
+  "DRAFT-SEED-LEEK": [
+    "https://upload.wikimedia.org/wikipedia/commons/d/d8/Allium_porrum_seeds.jpg",
+    "https://commons.wikimedia.org/wiki/File:Allium_porrum_seeds.jpg",
+    "Gmihail",
+    "CC BY-SA 3.0 Serbia",
+    "https://creativecommons.org/licenses/by-sa/3.0/rs/deed.en"
+  ],
+  "DRAFT-SEED-SOYBEAN": [
+    "https://upload.wikimedia.org/wikipedia/commons/e/ed/Glycine_max_seeds.JPG",
+    "https://commons.wikimedia.org/wiki/File:Glycine_max_seeds.JPG",
+    "Ninjatacoshell",
+    "CC BY-SA 3.0",
+    "https://creativecommons.org/licenses/by-sa/3.0/"
+  ],
+  "DRAFT-SWEET-CORN": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Starr-090807-4116-Zea_mays-UH_Yellow_sweet_kernels-Olinda-Maui_%2824604322749%29.jpg/330px-Starr-090807-4116-Zea_mays-UH_Yellow_sweet_kernels-Olinda-Maui_%2824604322749%29.jpg",
+    "https://commons.wikimedia.org/wiki/File:Starr-090807-4116-Zea_mays-UH_Yellow_sweet_kernels-Olinda-Maui_%2824604322749%29.jpg",
+    "Forest and Kim Starr",
+    "CC BY 3.0 US",
+    "https://creativecommons.org/licenses/by/3.0/us/deed.en"
+  ],
+  "DRAFT-SEED-YARDLONG-BEAN": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Vigna_unguiculata_03.jpg/330px-Vigna_unguiculata_03.jpg",
+    "https://commons.wikimedia.org/wiki/File:Vigna_unguiculata_03.jpg",
+    "Amada44",
+    "Public domain",
+    "https://creativecommons.org/publicdomain/mark/1.0/"
+  ],
+  "DRAFT-SEED-WINGED-BEAN": [
+    "https://upload.wikimedia.org/wikipedia/commons/b/b3/Winged_bean_seeds.jpg",
+    "https://commons.wikimedia.org/wiki/File:Winged_bean_seeds.jpg",
+    "PhyEnvironment",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-TOMATO": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Young_S._lycopersicum.jpg/250px-Young_S._lycopersicum.jpg",
+    "https://commons.wikimedia.org/wiki/File:Young_S._lycopersicum.jpg",
+    "MBart0525",
+    "CC0",
+    "https://creativecommons.org/publicdomain/zero/1.0/"
+  ],
+  "DRAFT-PINEAPPLE": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Young_Pineapple_Plant_Growth.jpg/250px-Young_Pineapple_Plant_Growth.jpg",
+    "https://commons.wikimedia.org/wiki/File:Young_Pineapple_Plant_Growth.jpg",
+    "Paul The Writer",
+    "CC0",
+    "https://creativecommons.org/publicdomain/zero/1.0/"
+  ],
+  "DRAFT-STRAWBERRY": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Fruits_and_Vegetables_%2820210216-ARS-LSC-0355%29.jpg/330px-Fruits_and_Vegetables_%2820210216-ARS-LSC-0355%29.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fruits_and_Vegetables_%2820210216-ARS-LSC-0355%29.jpg",
+    "Lance Cheung / U.S. Department of Agriculture",
+    "Public domain",
+    "https://creativecommons.org/publicdomain/mark/1.0/"
   ]
 }
