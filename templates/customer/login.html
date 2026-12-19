@@ -375,7 +375,7 @@
             <form id="loginForm">
                 <div class="form-group">
                     <label for="email">Email</label>
-                    <input type="email" id="email" name="email" required>
+                    <input type="email" id="email" name="email" autocomplete="username" required>
                 </div>
                 <div class="form-group">
                     <label for="password">Password</label>
@@ -388,13 +388,7 @@
                 </div>
                 <button type="submit" class="btn btn-primary">Login</button>
             </form>
-            <p id="account-role-note" aria-live="polite"></p>
-            <div class="demo-login-grid" aria-label="Account roles">
-                <button class="demo-login-btn" type="button" data-account-role="Admin"><i class="fas fa-shield-alt"></i> Admin</button>
-                <button class="demo-login-btn" type="button" data-account-role="Farm Manager"><i class="fas fa-user-tie"></i> Farm Manager</button>
-                <button class="demo-login-btn" type="button" data-account-role="Customer"><i class="fas fa-user"></i> Customer</button>
-                <button class="demo-login-btn" type="button" data-account-role="Staff"><i class="fas fa-tractor"></i> Staff (បុគ្គលិក)</button>
-            </div>
+            <p class="register-link" id="account-role-note">ចូលដោយអ៊ីមែល និងពាក្យសម្ងាត់គណនីរបស់អ្នក។ ប្រព័ន្ធនឹងបើកផ្ទាំងតាមតួនាទីគណនី។</p>
             <div class="divider"></div>
 
             <a href="/api/auth/google" class="btn btn-google">
@@ -525,17 +519,9 @@
 
     <div id="toast" class="toast"></div>
 
-    <script src="/static/js/customer/login.js?v=google-session-2"></script>
+    <script src="/static/js/customer/login.js?v=account-role-routing-3"></script>
     <script src="/static/js/customer/delivery-arrival-alert.js?v=arrival-tip-1"></script>
-<script>
-document.querySelectorAll('[data-account-role]').forEach(button => {
-    button.addEventListener('click', () => {
-        document.getElementById('account-role-note').textContent =
-            'បញ្ចូលអ៊ីមែល និងលេខសម្ងាត់គណនី ' + button.dataset.accountRole + ' របស់បង។';
-        document.querySelector('input[type="email"]')?.focus();
-    });
-});
-</script>
+
 </body>
 
 </html>

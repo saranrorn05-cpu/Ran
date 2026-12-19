@@ -568,9 +568,11 @@
 
         <div class="header-user">
             <div class="user-pill">
-                <i class="fas fa-user-circle"></i>
+                <i class="fas fa-user-circle" id="staffProfileIcon" aria-hidden="true"></i>
+                <img id="staffProfileImage" alt="" width="32" height="32" hidden referrerpolicy="no-referrer" style="border-radius:50%;object-fit:cover;">
                 <span class="user-name" id="staffUserName">បុគ្គលិកកសិដ្ឋាន</span>
                 <span class="role-badge" id="staffRoleBadge">Staff</span>
+                <span id="staffProfileStatus"></span>
             </div>
             <button class="btn-logout" id="btnLogout">
                 <i class="fas fa-sign-out-alt"></i> ចាកចេញ
@@ -745,19 +747,43 @@
             };
         }
 
-        function checkAuth() {
-            const userStr = localStorage.getItem("of_user");
-            if (!userStr) {
-                window.location.href = "/login";
+        async function checkAuth() {
+            if (!getAuthToken()) {
+                window.location.replace("/login");
                 return null;
             }
             try {
-                const user = JSON.parse(userStr);
+                const response = await fetch("/api/auth/me", { headers: getAuthHeaders(), cache: "no-store" });
+                if (response.status === 401) {
+                    localStorage.removeItem("of_user");
+                    localStorage.removeItem("of_access_token");
+                    window.location.replace("/login");
+                    return null;
+                }
+                if (!response.ok) throw new Error("Profile unavailable");
+                const { user } = await response.json();
+                const role = String(user.role_name || "").trim().toLowerCase().replace(/[\s_-]+/g, " ");
+                if (!["staff", "farm staff", "delivery staff", "delivery", "driver", "admin", "farm manager", "farm owner"].includes(role)) {
+                    window.location.replace("/");
+                    return null;
+                }
                 document.getElementById("staffUserName").textContent = user.name || user.email || "បុគ្គលិក";
                 document.getElementById("staffRoleBadge").textContent = user.role_name || "Staff";
+                document.getElementById("staffProfileStatus").textContent = user.status.toLowerCase() === "active" ? "សកម្ម" : user.status;
+                if (user.avatar_url) {
+                    const u = new URL(user.avatar_url, window.location.origin);
+                    if (u.protocol === "https:" || (u.protocol === "http:" && u.origin === window.location.origin)) {
+                        const avatar = document.getElementById("staffProfileImage");
+                        avatar.onload = () => {
+                            avatar.hidden = false;
+                            document.getElementById("staffProfileIcon").hidden = true;
+                        };
+                        avatar.src = u.href;
+                    }
+                }
                 return user;
-            } catch (e) {
-                window.location.href = "/login";
+            } catch (_) {
+                showToast("មិនអាចទាញព័ត៌មានគណនីបានទេ។ សូមផ្ទុកទំព័រម្តងទៀត។");
                 return null;
             }
         }
@@ -899,11 +925,10 @@
         }
 
         // Event Listeners
-        document.addEventListener("DOMContentLoaded", () => {
-            const user = checkAuth();
-            if (user) {
-                fetchTasks();
-            }
+        document.addEventListener("DOMContentLoaded", async () => {
+            const user = await checkAuth();
+            if (!user) return;
+            fetchTasks();
 
             // Set default date in modal
             document.getElementById("taskDueDate").value = new Date().toISOString().split("T")[0];

@@ -27,7 +27,7 @@ from database.database import (
     verify_password,
 )
 from models.user import ForgotPasswordRequest, LoginRequest, RegisterRequest, RegisterVerifyRequest, ResetPasswordRequest
-from api.security import authenticated_user_response, require_admin
+from api.security import authenticated_user_response, get_current_user, require_admin
 from config import AUTH_SECRET
 from utils.email_service import mail_configured, send_auth_otp_email
 
@@ -567,13 +567,23 @@ async def google_callback(
         raise HTTPException(status_code=502, detail="Google login did not complete. Check the server configuration and try again.") from e
 
 
+@router.get("/me")
+def current_profile(user: dict[str, Any] = Depends(get_current_user)):
+    # Return only the signed-in user's own public profile details.
+    profile = {key: str(user.get(key) or "") for key in ("name", "email", "role_name", "avatar_url")}
+    profile["status"] = str(user.get("status") or "Active")
+    return JSONResponse({"user": profile}, headers=_NO_STORE)
+
+
 @router.post("/login")
 def login(payload: LoginRequest, request: Request) -> dict[str, Any]:
     db = get_db()
     email = payload.email.strip().lower()
     user = db.users.find_one({"email": email})
     stored_password = user.get("password", "") if user else ""
-    if not user or not verify_password(payload.password, stored_password):
+    if not user or not verify_password(payload.password, stored_password) or str(
+        user.get("status") or "Active"
+    ).strip().lower() != "active":
         record_login_history(request, email, user, False, "invalid_credentials")
         raise HTTPException(status_code=401, detail="Invalid email or password")
 

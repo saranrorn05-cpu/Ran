@@ -19,7 +19,7 @@ const DASHBOARD_ROUTES = {
     "delivery staff": "/staff/dashboard",
     delivery: "/staff/dashboard",
     driver: "/staff/dashboard",
-    customer: "/",
+    customer: "/dashboard.html",
 };
 
 
@@ -118,13 +118,25 @@ function saveUser(user, accessToken = "") {
     // The renderAccount function was removed as it targeted elements not on this page.
 }
 
+function accountDestination(user, next = "") {
+    const role = normalizeRole(user?.role_name);
+    const home = DASHBOARD_ROUTES[role] || "/";
+    // Preserve customer checkout links without letting a role override its own dashboard.
+    if (role === "customer" && next.startsWith("/") && !next.startsWith("//") && !next.includes("\\")) {
+        try {
+            const target = new URL(next, window.location.origin);
+            const customerPaths = new Set(["/", "/checkout.html", "/history.html", "/my-account.html", "/guides.html", "/dashboard.html", "/food-detail.html"]);
+            if (target.origin === window.location.origin && customerPaths.has(target.pathname)) {
+                return target.pathname + target.search + target.hash;
+            }
+        } catch (_) {}
+    }
+    return home;
+}
+
 function redirectForUser(user) {
     const next = new URLSearchParams(window.location.search).get("next") || "";
-    if (next.startsWith("/") && !next.startsWith("//")) {
-        window.location.href = next;
-        return;
-    }
-    window.location.href = DASHBOARD_ROUTES[normalizeRole(user?.role_name)] || "/";
+    window.location.href = accountDestination(user, next);
 }
 
 function clearOtpHint(selector) {
@@ -393,20 +405,6 @@ function wireEvents() {
         if (target) {
             event.preventDefault();
             showView(target.dataset.viewTarget);
-        }
-
-        const demoLogin = event.target.closest('[data-demo-login]');
-        if (demoLogin) {
-            event.preventDefault();
-            const [email, password] = demoLogin.dataset.demoLogin.split("|");
-            const loginForm = document.querySelector("#loginForm");
-            document.querySelector("#email").value = email;
-            document.querySelector("#password").value = password;
-            if (typeof loginForm?.requestSubmit === "function") {
-                loginForm.requestSubmit();
-            } else {
-                loginForm?.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
-            }
         }
 
         const toggle = event.target.closest("[data-password-toggle]");
