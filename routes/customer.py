@@ -4,6 +4,7 @@ from fastapi import APIRouter
 from fastapi.responses import HTMLResponse, RedirectResponse
 
 from controllers.customer_controller import customer_page
+from controllers.catalog_preview import render_catalog_preview
 
 
 router = APIRouter(tags=["customer-pages"])
@@ -12,6 +13,11 @@ router = APIRouter(tags=["customer-pages"])
 @router.get("/", response_class=HTMLResponse)
 def index():
     return customer_page("index.html")
+
+
+@router.get("/catalog-preview", response_class=HTMLResponse)
+def catalog_preview():
+    return HTMLResponse(render_catalog_preview(), headers={"Cache-Control": "public, max-age=120"})
 
 
 @router.get("/login", response_class=HTMLResponse)
