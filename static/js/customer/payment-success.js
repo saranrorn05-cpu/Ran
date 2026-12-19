@@ -589,7 +589,7 @@ document.querySelector("#cancelOrderBtn")?.addEventListener("click", cancelCurre
 // ==========================================
 // HIGH-QUALITY KHMER VOICE AUDIO PLAYER
 // ==========================================
-const KHMER_ORDER_CONFIRMATION_TEXT = "ការបញ្ជាទិញរបស់អ្នកទទួលបានជោគជ័យហើយ! សូមអរគុណសម្រាប់ការគាំទ្រ KSC Store";
+const KHMER_ORDER_CONFIRMATION_TEXT = "ការបញ្ជាទិញរបស់អ្នកទទួលបានជោគជ័យហើយ! សូមអរគុណសម្រាប់ការគាំទ្រ K&C Store";
 let currentKhmerAudio = null;
 
 function speakKhmerVoice() {

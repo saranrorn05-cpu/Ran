@@ -1447,13 +1447,13 @@ function renderHomeBanners() {
         <div class="home-banner-viewport">
             <div class="home-banner-track">
                 ${banners.map((banner) => {
-                    const action = banner.category_action || (banner.title?.includes('អាហារ') ? 'food_drinks' : (banner.title?.includes('កសិករ') || (banner.title?.includes('KSC Store') || banner.title?.includes('Stor K&C')) ? 'guides' : ''));
+                    const action = banner.category_action || (banner.title?.includes('អាហារ') ? 'food_drinks' : (banner.title?.includes('កសិករ') || (banner.title?.includes('K&C Store') || banner.title?.includes('Stor K&C')) ? 'guides' : ''));
                     return `
                     <a class="home-banner-slide" href="${escapeHtml(bannerHref(banner))}" data-action="${escapeHtml(action)}">
                         <img src="${escapeHtml(bannerImageSrc(banner))}" alt="${escapeHtml(banner.title || "Promotion")}">
                         <span class="home-banner-shade" aria-hidden="true"></span>
                         <span class="home-banner-copy">
-                            <small><i class="fas fa-sparkles" aria-hidden="true"></i> KSC Store Special</small>
+                            <small><i class="fas fa-sparkles" aria-hidden="true"></i> K&C Store Special</small>
                             <strong>${escapeHtml(banner.title || "Special offer")}</strong>
                             ${banner.subtitle ? `<em>${escapeHtml(banner.subtitle)}</em>` : ""}
                             <span class="home-banner-cta"><i class="fas fa-arrow-right" aria-hidden="true"></i> ${escapeHtml(bannerButtonText(banner))}</span>
@@ -1524,7 +1524,7 @@ async function loadMenu() {
             {
                 image: "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=1200&auto=format&fit=crop&q=80",
                 image_url: "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=1200&auto=format&fit=crop&q=80",
-                title: "KSC Store - ដៃគូកសិករខ្មែរ (ពូជ & ជីគុណភាពខ្ពស់)",
+                title: "K&C Store - ដៃគូកសិករខ្មែរ (ពូជ & ជីគុណភាពខ្ពស់)",
                 subtitle: "ផ្គត់ផ្គង់ជី ថ្នាំ ពូជដំណាំ និងពូជសត្វស្តង់ដារ រួមជាមួយមេរៀនកសិកម្ម",
                 button_text: "មើលបច្ចេកទេស",
                 button_link: "/guides.html",
