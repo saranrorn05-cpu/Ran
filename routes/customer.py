@@ -5,6 +5,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 
 from controllers.customer_controller import customer_page
 from controllers.catalog_preview import render_catalog_preview
+from database.database import get_db
 
 
 router = APIRouter(tags=["customer-pages"])
@@ -17,7 +18,8 @@ def index():
 
 @router.get("/catalog-preview", response_class=HTMLResponse)
 def catalog_preview():
-    return HTMLResponse(render_catalog_preview(), headers={"Cache-Control": "public, max-age=120"})
+    active = list(get_db().foods.find({"status": "Active"}, {"_id": 1, "status": 1, "name": 1, "price": 1, "image": 1}).sort("created_at", -1))
+    return HTMLResponse(render_catalog_preview(active, include_reference_photos=True), headers={"Cache-Control": "public, max-age=60"})
 
 
 @router.get("/login", response_class=HTMLResponse)
