@@ -1,0 +1,57 @@
+# Optional Blueprint. Import only after confirming the paid compute and disk estimate.
+# New services only; no changes to other Render services or the ASUS database.
+services:
+  - type: pserv
+    name: kc-stor-mysql-online
+    runtime: image
+    image:
+      url: docker.io/library/mysql:8.4
+    region: singapore
+    plan: starter
+    disk:
+      name: kc-stor-mysql-data
+      mountPath: /var/lib/mysql
+      sizeGB: 2
+    envVars:
+      - key: MYSQL_DATABASE
+        value: kc_store
+      - key: MYSQL_USER
+        value: kc_store
+      - key: MYSQL_PASSWORD
+        generateValue: true
+      - key: MYSQL_ROOT_PASSWORD
+        generateValue: true
+
+  - type: web
+    name: kc-stor-shop-online
+    runtime: docker
+    branch: main
+    region: singapore
+    plan: starter
+    autoDeployTrigger: "off"
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_NAME
+        value: kc-store
+      - key: MYSQL_HOST
+        fromService:
+          type: pserv
+          name: kc-stor-mysql-online
+          property: host
+      - key: MYSQL_PORT
+        value: "3306"
+      - key: MYSQL_DATABASE
+        value: kc_store
+      - key: MYSQL_USER
+        value: kc_store
+      - key: MYSQL_PASSWORD
+        fromService:
+          type: pserv
+          name: kc-stor-mysql-online
+          envVarKey: MYSQL_PASSWORD
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: BAKONG_WEBHOOK_SECRET
+        generateValue: true
+      - key: TELEGRAM_ENABLED
+        value: "false"
