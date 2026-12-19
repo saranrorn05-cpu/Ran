@@ -126,13 +126,14 @@ def payway_qr(payload: BakongCheckRequest, actor: dict = Depends(get_current_use
     if payment.get("payway_qr_image"):
         if str(payment.get("payway_qr_until") or "") <= datetime.now(timezone.utc).isoformat():
             raise HTTPException(409, "The QR expired; check payment before creating a new order")
-        return {"qr_image": payment["payway_qr_image"], "amount": order["total"], "currency": "USD"}
+        return {"qr_image": payment["payway_qr_image"], "amount": order["total"], "currency": "USD", "expires_at": payment["payway_qr_until"]}
     claim = db.orders.update_one(
         {"_id": order["_id"], "payment_status": "Pending", "payment.payway_qr_state": "new"},
         {"$set": {"payment.payway_qr_state": "requested"}},
     )
     if not claim.modified_count:
         raise HTTPException(409, "QR already requested; check this payment before retrying")
+    expires_at = (datetime.now(timezone.utc) + timedelta(minutes=10)).isoformat()
     try:
         image = client.generate_qr(payment["tran_id"], order["total"])
     except PayWayError as exc:
@@ -140,9 +141,9 @@ def payway_qr(payload: BakongCheckRequest, actor: dict = Depends(get_current_use
         raise HTTPException(502, "PayWay QR unavailable; keep this order reference for verification") from exc
     db.orders.update_one({"_id": order["_id"], "payment.payway_qr_state": "requested"}, {"$set": {
         "payment.payway_qr_state": "ready", "payment.payway_qr_image": image,
-        "payment.payway_qr_until": (datetime.now(timezone.utc) + timedelta(minutes=10)).isoformat(),
+        "payment.payway_qr_until": expires_at,
     }})
-    return {"qr_image": image, "amount": order["total"], "currency": "USD"}
+    return {"qr_image": image, "amount": order["total"], "currency": "USD", "expires_at": expires_at}
 
 
 @router.post("/payway/check")

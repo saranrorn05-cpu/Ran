@@ -1,4 +1,4 @@
-"""Server-only ABA PayWay QR client. This checkout supports the sandbox only."""
+"""Server-only ABA PayWay QR client. Live configuration is staged, not wired into checkout."""
 from __future__ import annotations
 
 import base64
@@ -15,6 +15,7 @@ from urllib.error import URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 SANDBOX = "https://checkout-sandbox.payway.com.kh"
+PRODUCTION = "https://checkout.payway.com.kh"
 QR_FIELDS = (
     "req_time", "merchant_id", "tran_id", "amount", "items",
     "first_name", "last_name", "email", "phone", "purchase_type",
@@ -44,6 +45,11 @@ def usd(value) -> Decimal:
 class PayWay:
     merchant_id: str
     key: str = field(repr=False)
+    environment: str = "sandbox"
+
+    def __post_init__(self):
+        if self.environment not in {"sandbox", "production"}:
+            raise PayWayError("Unknown PayWay environment")
 
     @classmethod
     def from_env(cls):
@@ -57,19 +63,36 @@ class PayWay:
             return None
         return cls(merchant, key)
 
+    @classmethod
+    def from_production_env(cls):
+        """Explicit staging entry point; never called by the sandbox checkout."""
+        if os.getenv("PAYWAY_PRODUCTION_ENABLED", "").lower() != "true":
+            return None
+        if not os.getenv("MYSQL_DATABASE", "").strip() or os.getenv("MYSQL_DATABASE", "").endswith("_sandbox"):
+            return None
+        merchant = os.getenv("PAYWAY_PRODUCTION_MERCHANT_ID", "").strip()
+        key = os.getenv("PAYWAY_PRODUCTION_API_KEY", "").strip()
+        if not re.fullmatch(r"[A-Za-z0-9_-]{1,20}", merchant) or not key:
+            return None
+        sandbox_merchant = os.getenv("PAYWAY_SANDBOX_MERCHANT_ID", "").strip()
+        sandbox_key = os.getenv("PAYWAY_SANDBOX_API_KEY", "").strip()
+        if merchant == sandbox_merchant or (sandbox_key and hmac.compare_digest(key.encode(), sandbox_key.encode())):
+            return None
+        return cls(merchant, key, "production")
+
     def hash(self, value: str) -> str:
         return base64.b64encode(hmac.new(self.key.encode(), value.encode(), hashlib.sha512).digest()).decode()
 
     def _request(self, path: str, payload: dict) -> dict:
         try:
             request = Request(
-                SANDBOX + path, data=json.dumps(payload).encode(),
+                (PRODUCTION if self.environment == "production" else SANDBOX) + path, data=json.dumps(payload).encode(),
                 headers={"Content-Type": "application/json"}, method="POST",
             )
-            # Reject redirects so signed requests never leave the fixed sandbox.
+            # Reject redirects so signed requests never leave the fixed provider origin.
             with build_opener(NoRedirect()).open(request, timeout=10) as response:
                 if response.status != 200:
-                    raise PayWayError("PayWay sandbox did not accept the request")
+                    raise PayWayError("PayWay did not accept the request")
                 raw = response.read(2_000_001)
                 if len(raw) > 2_000_000:
                     raise PayWayError("PayWay response exceeded the expected size")
@@ -78,7 +101,7 @@ class PayWay:
                 raise ValueError
             return data
         except (ValueError, URLError, TimeoutError, OSError) as exc:
-            raise PayWayError("PayWay sandbox is temporarily unavailable") from exc
+            raise PayWayError("PayWay is temporarily unavailable") from exc
 
     @staticmethod
     def timestamp() -> str:
