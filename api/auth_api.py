@@ -602,8 +602,6 @@ def google_login(request: Request, platform: str | None = None, purpose: str | N
     if enrolling and not _configured_admin_email():
         raise HTTPException(status_code=403, detail="Admin setup is not enabled.")
     state = ("admin-setup." if enrolling else "web.") + secrets.token_urlsafe(32)
-    if enrolling:
-        params["login_hint"] = _configured_admin_email()
     params["state"] = state
     google_auth_url = f"https://accounts.google.com/o/oauth2/v2/auth?{urlencode(params)}"
     response = RedirectResponse(url=google_auth_url)
