@@ -2298,7 +2298,7 @@ function updateCheckoutPaymentChoice() {
     const timing = getCheckoutPaymentTiming();
     const methodInput = document.querySelector("#checkoutPaymentMethod");
     if (methodInput) {
-        methodInput.value = timing === "now" ? "Bakong" : timing === "wallet" ? "Wallet" : deliveryCheckout ? "Pay on Delivery QR" : "Cash";
+        methodInput.value = timing === "now" ? "PayWay" : timing === "wallet" ? "Wallet" : deliveryCheckout ? "Pay on Delivery QR" : "Cash";
     }
     if (timing !== "now") hideBakongPayment();
     renderCheckoutSummary();
@@ -2358,9 +2358,8 @@ async function placeOrderWithQR() {
         toast("Add food to cart before checkout");
         return;
     }
-    if (state.bakongOrderId) {
-        toast("Please scan or check the current QR payment first");
-        return;
+    if (state.paywayOrder) {
+        return showPayWaySandbox(state.paywayOrder);
     }
     const formNode = document.querySelector("#checkoutForm");
     if (!formNode) {
@@ -2379,7 +2378,7 @@ async function placeOrderWithQR() {
         address: deliveryCheckout ? checkoutAddress(form) : "",
         ...deliveryLocation,
         order_type: orderType,
-        payment_method: "Bakong",
+        payment_method: "PayWay",
         coupon_code: checkoutCouponCode(),
         tip_amount: checkoutTipAmount(),
         table_number: form.get("table_number") || "",
@@ -2387,36 +2386,86 @@ async function placeOrderWithQR() {
         items: orderPayloadItems(state.cart),
     };
     try {
-        const data = await api("/orders", { method: "POST", body: JSON.stringify(payload) });
-        const order = data.order;
-        const payment = order.payment || {};
-        
-        if (payment.bakong_qr) {
-            showBakongPayment(order);
-            startBakongPolling(order.id);
-            await loadWallet();
-            await loadOrders();
-            toast(`Scan QR to pay for order ${order.order_code}`);
-        } else {
-            const qrData = `ORDER:${order.order_code}|TOTAL:${order.total}|PHONE:${order.phone}`;
-            const box = document.querySelector("#bakongPaymentBox");
-            if (box) {
-                state.bakongOrderId = order.id;
-                state.bakongQr = qrData;
-                box.hidden = false;
-                document.querySelector("#bakongPaymentAmount").textContent = money(order.total);
-                document.querySelector("#bakongQrImage").src = qrImageUrl(qrData);
-                const loading = document.querySelector("#bakongQrLoading strong");
-                if (loading) loading.textContent = "កំពុងរង់ចាំការទូទាត់...";
-                setBakongStatus("Waiting", "");
-            }
-            startBakongPolling(order.id);
-            await loadWallet();
-            await loadOrders();
-            toast(`Scan QR to pay for order ${order.order_code}`);
+        const capabilities = await api("/payments/payway/capabilities");
+        if (!capabilities.sandbox_enabled) {
+            return toast("ABA PayWay មិនទាន់បានបើកសម្រាប់ Checkout នេះទេ។ សូមកុំផ្ទេរប្រាក់។");
         }
+        if (!payload.user_id) return toast("សូមចូលគណនី ដើម្បីសាក ABA PayWay");
+        const data = await api("/orders", { method: "POST", body: JSON.stringify(payload) });
+        if (data.order?.payment?.provider !== "PayWay") throw new Error("មិនទទួលបានកម្មង់ ABA PayWay");
+        state.paywayOrder = data.order;
+        await showPayWaySandbox(data.order);
     } catch (error) {
         toast(error.message);
+    }
+}
+
+let paywayCountdownTimer;
+
+async function showPayWaySandbox(order) {
+    const box = document.querySelector("#paywaySandboxPanel");
+    if (!box) return;
+    const status = box.querySelector("[data-payway-status]");
+    const image = box.querySelector("img");
+    const check = box.querySelector("button");
+    const countdown = box.querySelector("[data-payway-countdown]");
+    const amount = box.querySelector("[data-payway-amount]");
+    function hideQr() {
+        clearInterval(paywayCountdownTimer);
+        image.removeAttribute("src");
+        image.hidden = true;
+        countdown.hidden = true;
+    }
+    hideQr();
+    amount.hidden = true;
+    box.hidden = false;
+    status.textContent = "កំពុងស្នើ QR សាកល្បងពី ABA PayWay…";
+    check.onclick = async () => {
+        check.disabled = true;
+        try {
+            const reply = await api("/payments/payway/check", { method: "POST", body: JSON.stringify({ order_id: order.id }) });
+            if (reply.paid) {
+                state.paywayOrder = null;
+                clearCheckoutCart();
+                box.hidden = true;
+                hideQr();
+                openPaymentSuccess(reply.order);
+                return;
+            }
+            status.textContent = "PayWay មិនទាន់បញ្ជាក់ការទូទាត់គំរូ។ សូមរង់ចាំ ១៥ វិនាទី មុនពិនិត្យម្ដងទៀត។";
+        } catch (error) {
+            status.textContent = error.message;
+        } finally {
+            check.disabled = false;
+        }
+    };
+    try {
+        const reply = await api("/payments/payway/qr", { method: "POST", body: JSON.stringify({ order_id: order.id }) });
+        if (!/^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/.test(reply.qr_image || "")) throw new Error("មិនទទួលបានរូប QR ពី PayWay");
+        const until = Date.parse(reply.expires_at);
+        const total = Number(reply.amount);
+        if (!Number.isFinite(until) || until <= Date.now() || reply.currency !== "USD" || !Number.isFinite(total) || total <= 0) {
+            throw new Error("QR មិនអាចប្រើបាន។ សូមពិនិត្យការទូទាត់មុនបង្កើតកម្មង់ថ្មី។");
+        }
+        amount.textContent = money(total) + " USD";
+        amount.hidden = false;
+        image.src = reply.qr_image;
+        image.hidden = false;
+        countdown.hidden = false;
+        status.textContent = "ស្កេន QR ដើម្បីសាកការទូទាត់។";
+        function tick() {
+            const seconds = Math.max(0, Math.ceil((until - Date.now()) / 1000));
+            if (!seconds) {
+                hideQr();
+                status.textContent = "QR ផុតកំណត់។ សូមពិនិត្យការទូទាត់។";
+                return;
+            }
+            countdown.textContent = Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+        }
+        paywayCountdownTimer = setInterval(tick, 1000);
+        tick();
+    } catch (error) {
+        status.textContent = error.message;
     }
 }
 

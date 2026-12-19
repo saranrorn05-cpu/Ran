@@ -2,20 +2,22 @@ from __future__ import annotations
 
 import hashlib
 import hmac
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from io import BytesIO
 from typing import Any
 
 from bakong_khqr import KHQR
 import qrcode
 import requests
-from fastapi import APIRouter, BackgroundTasks, Header, HTTPException, Request
+from fastapi import APIRouter, BackgroundTasks, Depends, Header, HTTPException, Request
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 
 from config import BAKONG_TOKEN, BAKONG_WEBHOOK_SECRET, TELEGRAM_BOT_USERNAME, TELEGRAM_ENABLED
 from database.database import get_db, now_iso, serialize_doc
-from api.order_api import dispatch_new_order_notifications
+from api.order_api import dispatch_new_order_notifications, get_order_with_items
+from api.security import get_current_user
+from utils.payway import PayWay, PayWayError
 from utils.telegram_service import notify_payment_paid
 
 
@@ -94,6 +96,91 @@ def check_bakong_transaction_status(md5_hash: str) -> tuple[bool, str, str | Non
 
 class BakongCheckRequest(BaseModel):
     order_id: str
+
+
+@router.get("/payway/capabilities")
+def payway_capabilities():
+    return {"sandbox_enabled": PayWay.from_env() is not None}
+
+
+def payway_order(order_id: str, actor: dict):
+    client = PayWay.from_env()
+    if client is None:
+        raise HTTPException(503, "PayWay sandbox is not configured")
+    db = get_db()
+    order = db.orders.find_one({"_id": order_id, "user_id": str(actor["_id"])})
+    payment = (order or {}).get("payment") or {}
+    if not order or payment.get("provider") != "PayWay" or payment.get("environment") != "sandbox":
+        raise HTTPException(404, "PayWay order not found")
+    if str(order.get("status") or "").lower() == "cancelled":
+        raise HTTPException(409, "This order has been cancelled")
+    return client, db, order, payment
+
+
+@router.post("/payway/qr")
+def payway_qr(payload: BakongCheckRequest, actor: dict = Depends(get_current_user)):
+    client, db, order, payment = payway_order(payload.order_id, actor)
+    if order.get("payment_status") != "Pending":
+        raise HTTPException(409, "This order is no longer awaiting payment")
+    # Cache the response only for this same transaction until it expires, never mint a second QR.
+    if payment.get("payway_qr_image"):
+        if str(payment.get("payway_qr_until") or "") <= datetime.now(timezone.utc).isoformat():
+            raise HTTPException(409, "The QR expired; check payment before creating a new order")
+        return {"qr_image": payment["payway_qr_image"], "amount": order["total"], "currency": "USD", "expires_at": payment["payway_qr_until"]}
+    claim = db.orders.update_one(
+        {"_id": order["_id"], "payment_status": "Pending", "payment.payway_qr_state": "new"},
+        {"$set": {"payment.payway_qr_state": "requested"}},
+    )
+    if not claim.modified_count:
+        raise HTTPException(409, "QR already requested; check this payment before retrying")
+    expires_at = (datetime.now(timezone.utc) + timedelta(minutes=10)).isoformat()
+    try:
+        image = client.generate_qr(payment["tran_id"], order["total"])
+    except PayWayError as exc:
+        # A timeout can mean the bank accepted the transaction. Do not mint a replacement.
+        raise HTTPException(502, "PayWay QR unavailable; keep this order reference for verification") from exc
+    db.orders.update_one({"_id": order["_id"], "payment.payway_qr_state": "requested"}, {"$set": {
+        "payment.payway_qr_state": "ready", "payment.payway_qr_image": image,
+        "payment.payway_qr_until": expires_at,
+    }})
+    return {"qr_image": image, "amount": order["total"], "currency": "USD", "expires_at": expires_at}
+
+
+@router.post("/payway/check")
+def payway_check(payload: BakongCheckRequest, events: BackgroundTasks, actor: dict = Depends(get_current_user)):
+    client, db, order, payment = payway_order(payload.order_id, actor)
+    if order.get("payment_status") == "Paid" and payment.get("payway_verified_at"):
+        return {"paid": True, "order": get_order_with_items(order["_id"])}
+    if order.get("payment_status") != "Pending" or payment.get("payway_qr_state") not in ("requested", "ready"):
+        raise HTTPException(409, "No pending PayWay transaction")
+    now = datetime.now(timezone.utc)
+    stamp = now.isoformat()
+    claim = db.orders.update_one(
+        {"_id": order["_id"], "payment_status": "Pending",
+         "$or": [{"payment.payway_check_after": {"$exists": False}}, {"payment.payway_check_after": {"$lte": stamp}}]},
+        {"$set": {"payment.payway_check_after": (now + timedelta(seconds=15)).isoformat()}},
+    )
+    if not claim.modified_count:
+        return {"paid": False, "retry_after": 15}
+    try:
+        approved = client.confirmed(payment["tran_id"], order["total"])
+    except PayWayError as exc:
+        raise HTTPException(502, "PayWay could not verify this payment; order remains pending") from exc
+    if not approved:
+        return {"paid": False, "retry_after": 15}
+    updated = db.orders.update_one(
+        {"_id": order["_id"], "payment_status": "Pending", "status": {"$ne": "Cancelled"},
+         "payment.tran_id": payment["tran_id"], "total": order["total"]},
+        {"$set": {"payment_status": "Paid", "payment.payment_status": "Paid",
+                  "payment.paid_at": now_iso(), "payment.payway_verified_at": stamp, "updated_at": now_iso()},
+         "$unset": {"payment.payway_qr_image": ""}},
+    )
+    if not updated.modified_count:
+        refreshed = db.orders.find_one({"_id": order["_id"]}) or {}
+        if refreshed.get("payment_status") != "Paid" or not (refreshed.get("payment") or {}).get("payway_verified_at"):
+            raise HTTPException(409, "Order changed during payment verification; manual review is required")
+    # This integration is locked to a sandbox database. Do not send fulfillment notifications.
+    return {"paid": True, "order": get_order_with_items(order["_id"])}
 
 
 @router.post("/bakong/check")

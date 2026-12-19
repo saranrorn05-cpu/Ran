@@ -322,6 +322,16 @@
             .checkout-page-body .cart-item-actions { margin-inline-start: auto; }
         }
     </style>
+    <style>
+        .payway-qr-panel { width: min(100%, 22rem); margin: 1rem auto 0; text-align: center; }
+        .payway-qr-panel [hidden] { display: none; }
+        .payway-qr-heading { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: .75rem; }
+        .payway-qr-heading time { font-variant-numeric: tabular-nums; }
+        .payway-qr-card { border: 1px solid #dde4ef; border-radius: .9rem; padding: 1rem; background: #fff; color: #182737; }
+        .payway-qr-card small, .payway-qr-card strong { display: block; }
+        .payway-qr-card img { display: block; width: min(100%, 12rem); height: auto; margin: .75rem auto 0; }
+        .payway-qr-panel p { margin: .75rem 0; }
+    </style>
 </head>
 <body class="customer-body checkout-page-body">
     <div class="promo-bar truncate overflow-hidden whitespace-nowrap bg-blue-600 text-white" style="background: #2563eb !important; color: #ffffff !important;">
@@ -590,33 +600,15 @@
                                 លេខតុ
                                 <input name="table_number" placeholder="ឧ. A4">
                             </label>
-                            <fieldset class="payment-choice" aria-label="Payment option">
+                            <fieldset class="payment-choice" aria-label="ជម្រើសទូទាត់">
                                 <legend>ជម្រើសទូទាត់</legend>
                                 <label class="payment-option">
-                                    <input type="radio" name="payment_timing" value="delivery" checked>
-                                    <span>
-                                        <strong id="payOnReceiveTitle">បង់ពេលម្ហូបដល់</strong>
-                                        <small id="payOnReceiveText">អ្នកដឹកបង្ហាញ QR ពេលម្ហូបដល់</small>
-                                    </span>
-                                </label>
-                                <label class="payment-option">
-                                    <input type="radio" name="payment_timing" value="now">
-                                    <span>
-                                        <strong>QR Payment</strong>
-                                        <small>Bakong KHQR</small>
-                                    </span>
-                                </label>
-                                <label class="payment-option">
-                                    <input type="radio" name="payment_timing" value="wallet">
-                                    <span>
-                                        <strong>Wallet</strong>
-                                        <small id="walletChoiceText">Balance $0.00 / 0 points</small>
-                                        <small>ទិញម្តងបាន +5 points, 100 points = $1</small>
-                                    </span>
+                                    <input type="radio" name="payment_timing" value="now" checked>
+                                    <span><strong>ABA PayWay KHQR</strong><small>សាកល្បង · មិនទទួលប្រាក់ពិត</small></span>
                                 </label>
                             </fieldset>
                             <small id="deliveryFailurePolicyStatus" class="coupon-status" hidden></small>
-                            <input type="hidden" name="payment_method" id="checkoutPaymentMethod" value="Pay on Delivery QR">
+                            <input type="hidden" name="payment_method" id="checkoutPaymentMethod" value="PayWay">
                             <input type="hidden" name="coupon_code" id="checkoutCouponCode">
                             <div class="checkout-coupon checkout-coupon-confirm">
                                 <label for="checkoutCouponInput">Promo Code / Coupon</label>
@@ -631,26 +623,19 @@
                                 <button id="backToCartStepBtn" class="ghost-btn" type="button">ត្រឡប់</button>
                                 <button id="buyCartNowBtn" class="buy-now-btn" type="submit">បញ្ជាទិញ</button>
                             </div>
-                            <div id="bakongPaymentBox" class="bakong-payment" hidden>
-                                <div class="bakong-payment-head">
-                                    <div>
-                                        <strong>Bakong payment</strong>
-                                        <span id="bakongPaymentAmount">$0.00</span>
-                                    </div>
-                                    <span id="bakongPaymentStatus" class="payment-status">Waiting</span>
+                            <section id="paywaySandboxPanel" class="payway-qr-panel" hidden aria-label="ABA PayWay KHQR">
+                                <div class="payway-qr-heading">
+                                    <strong>ABA KHQR</strong>
+                                    <time data-payway-countdown hidden aria-label="ពេលនៅសល់"></time>
                                 </div>
-                                <div class="bakong-qr-wrap">
-                                    <img id="bakongQrImage" class="bakong-qr" alt="Bakong KHQR">
-                                    <div class="bakong-code-wrap">
-                                        <div class="bakong-loading" id="bakongQrLoading" role="status" aria-live="polite">
-                                            <span class="bakong-loading-spinner" aria-hidden="true"></span>
-                                            <strong>កំពុងរង់ចាំការទូទាត់...</strong>
-                                            <small>សូមស្កេន QR និងបង់ប្រាក់។ ប្រព័ន្ធនឹងពិនិត្យម្តងក្រោយ 30 វិនាទី។</small>
-                                        </div>
-                                        <button id="confirmBakongPaidBtn" type="button" class="primary-action">Check payment</button>
-                                    </div>
+                                <div class="payway-qr-card">
+                                    <small>សាកល្បង · មិនមែនប្រាក់ពិត</small>
+                                    <strong data-payway-amount hidden></strong>
+                                    <img alt="QR សាកល្បងពី ABA PayWay" hidden>
                                 </div>
-                            </div>
+                                <p role="status" aria-live="polite" data-payway-status></p>
+                                <button type="button" class="ghost-btn">ពិនិត្យការទូទាត់</button>
+                            </section>
                         </form>
                     </section>
                 </div>
@@ -688,7 +673,7 @@
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <script src="/static/js/customer/catalog-images.js?v=photo-review-2"></script>
-    <script src="/static/js/customer/app.js?v=photo-review-2"></script>
+    <script src="/static/js/customer/app.js?v=payway-qr-only-1"></script>
     <script src="/static/js/customer/delivery-arrival-alert.js?v=arrival-tip-1"></script>
 </body>
 </html>
