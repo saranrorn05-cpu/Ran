@@ -30,7 +30,7 @@
                 byId("edit-price").value = row.price_usd ?? "";
                 byId("edit-stock").value = row.stock_on_hand ?? "";
                 byId("edit-current").textContent = "ស្តុកពិតបច្ចុប្បន្ន៖ "
-                    + (row.stock_on_hand ?? "មិនទាន់កំណត់") + " · លេខសាក៖ " + row.sample_stock;
+                    + (row.stock_on_hand ?? "មិនទាន់កំណត់");
                 feedback.textContent = "";
                 dialog.showModal();
             }
@@ -91,7 +91,7 @@
                     details.textContent = "តម្លៃ៖ " + (row.price_usd == null ? "មិនទាន់កំណត់" : "$" + row.price_usd.toFixed(2))
                         + " · ស្តុកពិត៖ " + (row.stock_on_hand ?? "មិនទាន់កំណត់");
                     const sample = document.createElement("small");
-                    sample.textContent = "លេខសាក៖ " + row.sample_stock + " · អ្នកលក់៖ " + row.seller;
+                    sample.textContent = "អ្នកលក់៖ " + row.seller;
                     const button = document.createElement("button");
                     button.type = "button";
                     button.textContent = "កែ";
@@ -117,3 +117,4 @@
     }
     start();
 })();
+

@@ -102,11 +102,24 @@
             </header>
             <section class="dashboard-section active" data-product-page="hub">
                 <section id="foodStatsGrid" class="product-kpi-grid"></section>
+                <details id="bulk-drafts" hidden class="section-note" style="margin:12px;padding:12px;border:1px solid #d5e4e0;border-radius:10px">
+                    <summary>បើកលក់ទំនិញជាក្រុម (CSV)</summary>
+                    <p>ទាញបញ្ជីព្រាង រួចបំពេញ price_usd (ដុល្លារ), stock (ស្តុកពិត), category_id និង unit។ មិនប្ដូរ SKU ឬឈ្មោះជួរឈរ។</p>
+                    <p>unit៖ item (មុខ), animal (ក្បាល), plant (ដើម), pack (កញ្ចប់), bag (បាវ), kg (គីឡូ), set (ឈុត), bottle (ដប), meter (ម៉ែត្រ)។</p>
+                    <p id="bulk-categories"></p>
+                    <button type="button" class="status-btn secondary" id="bulk-download">ទាញបញ្ជី CSV</button>
+                    <label>ជ្រើសឯកសារ <input type="file" id="bulk-file" accept=".csv,text/csv"></label>
+                    <button type="button" class="status-btn secondary" id="bulk-check">ពិនិត្យមុនបើកលក់</button>
+                    <p id="bulk-note" role="status"></p>
+                    <ul id="bulk-review" style="max-height:18rem;overflow:auto"></ul>
+                    <button type="button" class="status-btn" id="bulk-apply" disabled>បើកលក់មុខដែលរួចរាល់</button>
+                </details>
+
                 <section class="product-list-panel">
                     <div class="section-head">
                         <div>
                             <h2 style="display:flex; align-items:center; gap:4px;">បញ្ជីមុខទំនិញ <span class="badge" id="totalProductCount" style="font-size:14px; font-weight:normal;">0</span></h2>
-                            <p class="section-note">មុខទំនិញដើម និងមុខកសិកម្មព្រាងនៅក្នុងតារាងតែមួយ។ លេខសាកមិនមែនស្តុកពិតទេ។</p>
+                            <p class="section-note">មុខទំនិញដើម និងមុខកសិកម្មព្រាងនៅក្នុងតារាងតែមួយ។ បើកលក់តែទំនិញដែលមានតម្លៃ និងស្តុកពិត។</p>
                         </div>
                         <div class="row-actions product-index-actions">
                             <input id="productIndexSearch" class="table-search" type="search" placeholder="ស្វែងរកមុខម្ហូប...">
@@ -146,9 +159,116 @@
     </dialog>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <script src="/static/js/dashboard/shared.js?v=restnav-444"></script>
-    <script src="/static/js/dashboard/product-pages.js?v=draft-publish-1"></script>
+    <script src="/static/js/dashboard/product-pages.js?v=no-sample-2"></script>
+<script>
+(() => {
+    "use strict";
+    const box = document.querySelector("#bulk-drafts");
+    if (!box || normalizeRole(state.user?.role_name) !== "admin") return;
+    box.hidden = false;
+    const el = id => document.getElementById(id);
+    const headings = ["sku","name","price_usd","stock","category_id","unit"];
+    const units = new Set(["item","animal","plant","pack","bag","kg","set","bottle","meter"]);
+    const note = el("bulk-note"), file = el("bulk-file"), confirm = el("bulk-apply");
+    let valid = [], locked = false;
+    async function catalog() {
+        const [drafts, cats] = await Promise.all([api("/admin/catalog-drafts", {cache:"no-store"}), api("/categories", {cache:"no-store"})]);
+        return {rows: drafts.groups.flatMap(x=>x.items), cats: new Map(cats.categories.map(x=>[String(x.id ?? x._id),x.name]))};
+    }
+    function parseCsv(input) {
+        const rows = [], clean = input.replace(/^\uFEFF/, "");
+        let row = [], field = "", state = 0;
+        function cell() { row.push(field.trim()); field = ""; state = 0; }
+        function line() { cell(); if (row.some(Boolean)) rows.push(row); row = []; }
+        for (let i = 0; i < clean.length; i++) {
+            const c = clean[i];
+            if (state === 1) {
+                if (c === '"' && clean[i + 1] === '"') { field += '"'; i++; }
+                else if (c === '"') state = 2;
+                else field += c;
+            } else if (c === ",") cell();
+            else if (c === "\n" || c === "\r") { if (c === "\r" && clean[i + 1] === "\n") i++; line(); }
+            else if (c === '"' && !field && !state) state = 1;
+            else if (c === '"' || state === 2) throw Error("csv");
+            else field += c;
+        }
+        if (state === 1) throw Error("csv");
+        if (field || row.length || state === 2) line();
+        return rows;
+    }
+    const quote = v => '"' + String(v ?? "").replace(/^[\s\uFEFF]*[=+\-@]/, "$&").replace(/"/g, '""') + '"';
+    function safeCell(v) {
+        const s = String(v ?? "");
+        return quote(/^[\s\uFEFF]*[=+\-@]/.test(s) ? "'" + s : s);
+    }
+    el("bulk-download").addEventListener("click", async () => {
+        try {
+            const {rows,cats} = await catalog();
+            const bytes = "\uFEFF" + [headings,...rows.map(r=>[
+                r.sku, r.name, r.price_usd ?? "", r.stock_on_hand ?? "",
+                cats.has(r.category_id) ? r.category_id : "", ""
+            ])].map(r=>r.map(safeCell).join(",")).join("\r\n") + "\r\n";
+            const uri = URL.createObjectURL(new Blob([bytes], {type:"text/csv;charset=utf-8"}));
+            const link = document.createElement("a"); link.href = uri; link.download = "kc-store-drafts.csv";
+            document.body.append(link); link.click(); link.remove(); setTimeout(()=>URL.revokeObjectURL(uri), 1000);
+            el("bulk-categories").textContent = Array.from(cats, ([id,name])=>id+" = "+name).join(" · ");
+            note.textContent = "បានរៀបបញ្ជី " + rows.length + " មុខ។ បំពេញតែតម្លៃ និងស្តុកពិត។";
+        } catch { note.textContent = "មិនអាចទាញបញ្ជីបាន។ សូមចូល Admin ហើយសាកម្ដងទៀត។"; }
+    });
+    file.addEventListener("change", () => { valid = []; confirm.disabled = true; el("bulk-review").replaceChildren(); });
+    el("bulk-check").addEventListener("click", async () => {
+        if (locked) return;
+        valid = []; confirm.disabled = true; el("bulk-review").replaceChildren();
+        const blob = file.files[0];
+        if (!blob || blob.size > 1000000) { note.textContent = "ជ្រើសឯកសារ CSV ទំហំក្រោម 1 MB។"; return; }
+        locked = true;
+        try {
+            const [all, {rows, cats}] = await Promise.all([blob.text().then(parseCsv),catalog()]);
+            if (all.length > 401 || !headings.every((h,i)=>h===all[0]?.[i]) || all[0].length !== headings.length || all.slice(1).some(r=>r.length!==headings.length)) throw Error("columns");
+            const catalogBySku = new Map(rows.map(x=>[x.sku,x]));
+            const occurrences = new Map();
+            for (const [sku] of all.slice(1)) occurrences.set(sku, (occurrences.get(sku) || 0)+1);
+            const notes = [];
+            let incomplete = 0;
+            for (const [sku, , price, stock, category, unit] of all.slice(1)) {
+                const row = catalogBySku.get(sku);
+                if (!row || occurrences.get(sku)!==1) { notes.push(sku+"៖ លេខទំនិញមិនត្រូវ ទំនិញបានបើកលក់ ឬលេខស្ទួន"); continue; }
+                if (!price || !stock || !category || !unit) { incomplete++; continue; }
+                if (!/^\d+(\.\d{1,2})?$/.test(price) || !/^\d+$/.test(stock) || +price<=0 || +price>1000000 || +stock<=0 || +stock>1000000 || !cats.has(category) || !units.has(unit)) {
+                    notes.push(row.name+"៖ ពិនិត្យតម្លៃ ស្តុក ប្រភេទ និងឯកតា"); continue;
+                }
+                valid.push({sku, payload:{name:row.name,price_usd:+price,stock_on_hand:+stock,category_id:category,unit_type:unit,confirm_publish:true}});
+                notes.push(row.name+"៖ តម្លៃ $" + (+price).toFixed(2) + " · ស្តុកចាស់ " + (row.stock_on_hand ?? "មិនទាន់កំណត់") + " → ស្តុកបើកលក់ "+stock+" "+unit+" · "+cats.get(category));
+            }
+            el("bulk-review").replaceChildren(...notes.map(value=>{const item=document.createElement("li");item.textContent=value;return item;}));
+            note.textContent = "រួចរាល់ " + valid.length + " មុខ · ខ្វះព័ត៌មាន " + incomplete + " · ត្រូវពិនិត្យ " + (all.length-1-valid.length-incomplete);
+            confirm.disabled = !valid.length;
+            confirm.textContent = "បើកលក់ "+valid.length+" មុខដែលរួចរាល់";
+        } catch { note.textContent = "អានឯកសារមិនបាន។ សូមប្រើទម្រង់ CSV ដើម ហើយកុំប្ដូរឈ្មោះជួរឈរ។"; }
+        finally { locked=false; }
+    });
+    confirm.addEventListener("click", async () => {
+        if (locked || !valid.length || !window.confirm("បើកលក់ "+valid.length+" មុខដោយប្រើតម្លៃ និងស្តុកពិតដែលបានពិនិត្យខាងលើ?")) return;
+        const pending=valid; valid=[]; locked=true; confirm.disabled=true; file.disabled=true;
+        const errors=[]; let saved=0;
+        for (let i=0; i<pending.length; i++) {
+            const {sku,payload}=pending[i];
+            note.textContent = "កំពុងបើកលក់ "+(i+1)+" / "+pending.length+"…";
+            try {
+                const posted=await api("/admin/catalog-drafts/"+encodeURIComponent(sku)+"/publish", {method:"POST",body:JSON.stringify(payload)});
+                if(!posted.food || posted.food.status!=="Active" || posted.food.stock!==payload.stock_on_hand || posted.food.price!==payload.price_usd) throw Error("save response");
+                saved++;
+            } catch { errors.push(payload.name); }
+        }
+        el("bulk-review").replaceChildren(...errors.map(name=>{const item=document.createElement("li");item.textContent="មិនអាចបើកលក់៖ "+name;return item;}));
+        note.textContent="បានបើកលក់ "+saved+" មុខ។ មិនបានបើក "+errors.length+" មុខ។ ផ្ទុកទំព័រឡើងវិញដើម្បីមើលបញ្ជីថ្មី។";
+        file.disabled=false; locked=false;
+    });
+})();
+</script>
 </body>
 </html>
+
 
 
 

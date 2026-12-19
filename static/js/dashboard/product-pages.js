@@ -308,7 +308,7 @@ function renderProductIndexTable() {
                         <td>${escapeHtml(draft.group)}<br><small>${escapeHtml(draft.subgroup)}</small></td>
                         <td>${draft.price_usd == null ? "មិនទាន់កំណត់" : escapeHtml(money(draft.price_usd))}</td>
                         <td>${draft.stock_on_hand == null ? "មិនទាន់កំណត់" : escapeHtml(numberLabel(draft.stock_on_hand))}
-                            <br><small>លេខសាក៖ ${escapeHtml(String(draft.sample_stock))}</small></td>
+</td>
                         <td><span class="badge">ព្រាង · មិនទាន់បើកលក់</span></td>
                         <td><button class="status-btn secondary" type="button" data-edit-draft="${escapeHtml(draft.sku)}">កែប្រែ</button></td>
                     </tr>
@@ -797,7 +797,7 @@ function wireDraftEditor(table) {
         form.elements.publish_category.value = cats.some(category => category.id === row.category_id) ? row.category_id : "";
         form.elements.publish_unit.value = "";
         form.querySelector("[data-draft-current]").textContent = "ស្តុកពិតបច្ចុប្បន្ន៖ "
-            + (row.stock_on_hand ?? "មិនទាន់កំណត់") + " · លេខសាក៖ " + row.sample_stock;
+            + (row.stock_on_hand ?? "មិនទាន់កំណត់");
         feedback.textContent = "";
         dialog.showModal();
     });
@@ -1000,4 +1000,5 @@ window.addEventListener("pageshow", (event) => {
 });
 
 initProductPages();
+
 
