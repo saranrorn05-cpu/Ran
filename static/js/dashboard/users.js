@@ -3,6 +3,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const roleSlug = window.location.pathname.split("/").filter(Boolean).pop() || "";
     const roleMap = {
+        sellers: { apiRole: "Seller", title: "គ្រប់គ្រងអ្នកលក់", navId: "nav-sellers" },
+        "farm-managers": { apiRole: "Farm Manager", title: "គ្រប់គ្រងអ្នកគ្រប់គ្រងកសិដ្ឋាន", navId: "nav-farm-managers" },
         customers: { apiRole: "Customer", title: "គ្រប់គ្រងអតិថិជន", navId: "nav-customers" },
         staff: { apiRole: "Staff", title: "គ្រប់គ្រងបុគ្គលិក", navId: "nav-staff" },
         delivery: { apiRole: "Delivery Staff", title: "គ្រប់គ្រងអ្នកដឹកជញ្ជូន", navId: "nav-delivery" },

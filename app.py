@@ -132,6 +132,20 @@ def initialize_database_indexes() -> None:
         except Exception:
             logging.getLogger(__name__).exception("Railway review catalog bootstrap did not complete")
 
+    demo_roster_project = os.getenv("KC_RAILWAY_DEMO_USERS_PROJECT", "").strip()
+    if demo_roster_project:
+        from database.database import get_db, run_in_transaction
+        from database.demo_roster import bootstrap_demo_roster
+
+        try:
+            result = run_in_transaction(lambda: bootstrap_demo_roster(
+                get_db(), requested_project=demo_roster_project,
+                running_project=os.getenv("RAILWAY_PROJECT_ID", ""),
+            ))
+            logging.getLogger(__name__).warning("Railway demo roster: %s", result)
+        except Exception:
+            logging.getLogger(__name__).exception("Railway demo roster did not complete")
+
 
 
 # API routers

@@ -1,9 +1,11 @@
 from __future__ import annotations
 
-from fastapi import APIRouter
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi import APIRouter, Depends
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 
+from api.security import require_admin
 from controllers.dashboard_controller import dashboard_page
+from controllers.demo_sales_controller import build_demo_sales
 
 
 router = APIRouter(tags=["admin-pages"])
@@ -301,6 +303,17 @@ def dashboard_expenses():
 @router.get("/dashboard/objectives", response_class=HTMLResponse)
 def dashboard_objectives():
     return dashboard_page("objectives.html")
+
+
+@router.get("/dashboard/reports/demo-sales", response_class=HTMLResponse)
+def dashboard_demo_sales():
+    # Public shell contains no data; the bearer-authenticated API below supplies the report.
+    return dashboard_page("demo-sales.html")
+
+
+@router.get("/api/reports/demo-sales", dependencies=[Depends(require_admin)])
+def demo_sales_api():
+    return JSONResponse(build_demo_sales(), headers={"Cache-Control": "no-store"})
 
 
 @router.get("/dashboard/reports", response_class=HTMLResponse)

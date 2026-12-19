@@ -83,6 +83,8 @@
         <i class="fas fa-chevron-down toggle-icon"></i>
     </div>
     <div class="nav-group-items">
+        <a id="nav-sellers" href="/dashboard/users/sellers"><i class="fas fa-store" aria-hidden="true"></i> អ្នកលក់</a>
+        <a id="nav-farm-managers" href="/dashboard/users/farm-managers"><i class="fas fa-user-tie" aria-hidden="true"></i> អ្នកគ្រប់គ្រងកសិដ្ឋាន</a>
         <a href="/dashboard/reviews"><i class="fas fa-star" aria-hidden="true"></i> Review អតិថិជន</a>
         <a id="nav-staff" href="/dashboard/users/staff"><i class="fas fa-user-tie" aria-hidden="true"></i> បុគ្គលិក</a>
         <a id="nav-delivery" href="/dashboard/users/delivery"><i class="fas fa-motorcycle" aria-hidden="true"></i> អ្នកដឹកជញ្ជូន</a>
@@ -198,6 +200,8 @@
                     <label>តួនាទី (Role) *</label>
                     <select id="userRole" required>
                         <option value="Customer">អតិថិជន (Customer)</option>
+                        <option value="Seller">អ្នកលក់</option>
+                        <option value="Farm Manager">អ្នកគ្រប់គ្រងកសិដ្ឋាន</option>
                         <option value="Staff">បុគ្គលិក (Staff)</option>
                         <option value="Delivery Staff">អ្នកដឹកជញ្ជូន (Delivery Staff)</option>
                         <option value="Restaurant">ម្ចាស់ភោជនីយដ្ឋាន (Restaurant Owner)</option>
@@ -221,7 +225,7 @@
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <script src="/static/js/dashboard/shared.js?v=cashout-sidebar-3"></script>
-    <script src="/static/js/dashboard/users.js?v=auth-fix-3"></script>
+    <script src="/static/js/dashboard/users.js?v=demo-roster-1"></script>
 </body>
 </html>
 

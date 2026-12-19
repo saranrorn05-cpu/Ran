@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="km">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>របាយការណ៍លក់គំរូ ៦ ខែ | K &amp; C Store</title>
+    <link rel="stylesheet" href="/static/css/dashboard/demo-sales.css">
+    <script defer src="/static/js/dashboard/demo-sales.js"></script>
+</head>
+<body>
+    <main class="demo-shell">
+        <nav><a href="/dashboard/reports">← ត្រឡប់ទៅរបាយការណ៍ពិត</a></nav>
+        <header>
+            <div>
+                <span class="demo-label">K &amp; C Store · ទិន្នន័យគំរូ</span>
+                <h1>របាយការណ៍លក់គំរូ ៦ ខែ</h1>
+                <p>សម្រាប់បង្ហាញប៉ុណ្ណោះ។ មិនមែនជាការលក់ ឬចំណូលពិតទេ។</p>
+            </div>
+            <button type="button" id="demo-export" hidden>ទាញយក CSV គំរូ</button>
+        </header>
+        <p id="demo-status" role="status">កំពុងពិនិត្យសិទ្ធិ Admin…</p>
+        <div id="demo-content" hidden>
+            <p id="demo-period" class="demo-period"></p>
+            <dl class="demo-metrics">
+                <div><dt>ការលក់គំរូសរុប</dt><dd id="demo-sales-total"></dd></div>
+                <div><dt>ការបញ្ជាទិញគំរូ</dt><dd id="demo-order-total"></dd></div>
+                <div><dt>ចំនួនទំនិញគំរូ</dt><dd id="demo-unit-total"></dd></div>
+                <div><dt>មធ្យមភាគក្នុងមួយការបញ្ជាទិញ</dt><dd id="demo-average"></dd></div>
+            </dl>
+            <section class="demo-panel">
+                <h2>ការលក់គំរូតាមខែ (USD)</h2>
+                <div id="demo-chart" class="demo-chart" aria-hidden="true"></div>
+                <p class="demo-note">* ខែបច្ចុប្បន្ន មិនទាន់ចប់ (ម៉ោងកម្ពុជា UTC+7)។ តួលេខទាំងអស់សុទ្ធតែជាគំរូ។</p>
+            </section>
+            <section class="demo-panel">
+                <h2>តារាងទិន្នន័យគំរូ</h2>
+                <div class="demo-table-scroll" tabindex="0" role="region" aria-label="តារាងទិន្នន័យគំរូតាមខែ">
+                    <table>
+                        <thead><tr><th scope="col">ខែ</th><th scope="col">ការបញ្ជាទិញ</th><th scope="col">ទំនិញ</th><th scope="col">ការលក់ (USD)</th><th scope="col">មធ្យមភាគ/ការបញ្ជាទិញ</th></tr></thead>
+                        <tbody id="demo-table"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
