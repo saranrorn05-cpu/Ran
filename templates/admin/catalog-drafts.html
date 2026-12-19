@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="km">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>បញ្ជីព្រាងកសិកម្ម | K&amp;C Store</title>
+<style>
+:root{font:16px/1.6 system-ui,sans-serif;background:#f2f6f7;color:#173330}*{box-sizing:border-box}body{margin:0}
+main{max-width:1120px;margin:auto;padding:clamp(1rem,4vw,2.5rem)}nav{margin-bottom:1rem}nav a{color:#12604d}
+header{background:#174a3d;color:#fff;padding:clamp(1rem,4vw,2rem);border-radius:18px}h1,h2{margin:.35rem 0}header p{margin:.6rem 0 0}
+.controls{display:grid;gap:.8rem;margin-top:1rem}.controls input{width:min(100%,27rem);font:inherit;border:1px solid #b9ceca;border-radius:9px;padding:.5rem .75rem}
+#tabs{display:flex;flex-wrap:wrap;gap:.5rem}button{font:inherit;border:1px solid #b7cdc5;border-radius:9px;padding:.4rem .7rem;background:white;color:#173330}
+button[aria-pressed=true]{background:#20604e;color:white;border-color:#20604e}#products{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.65rem;margin:0;padding:0;list-style:none}li{background:white;border:1px solid #dfe9e5;border-radius:12px;padding:.8rem}li small{display:block;color:#41685c;line-height:1.55}#summary{color:#32584e}
+</style>
+<script defer src="/static/js/dashboard/catalog-drafts.js?v=1"></script>
+</head>
+<body><main>
+<nav><a href="/dashboard/foods">‹ ត្រឡប់ទៅទំនិញពិត</a></nav>
+<header><small>K&amp;C Store · Admin</small><h1>បញ្ជីព្រាងកសិកម្ម</h1><p>សម្រាប់ពិនិត្យមុខទំនិញ មិនមែនស្តុកពិត និងមិនអាចបញ្ជាទិញបាន។</p></header>
+<p id="draft-status" role="status">កំពុងពិនិត្យសិទ្ធិ Admin…</p>
+<section id="draft-content" hidden>
+<div class="controls"><div id="tabs" role="group" aria-label="ប្រភេទទំនិញ"></div>
+<label>ស្វែងរក <input type="search" id="query" placeholder="ឧ. កៅស៊ូ មាន់ ឬ ជីកំប៉ុស្ត"></label></div>
+<h2 id="draft-heading"></h2><p id="summary" aria-live="polite"></p><ul id="products"></ul>
+</section>
+</main></body></html>

@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from pathlib import Path
+import json
+
 from fastapi import APIRouter, Depends
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 
@@ -213,6 +216,28 @@ def dashboard_delivery_failures():
 @router.get("/dashboard/foods", response_class=HTMLResponse)
 def dashboard_foods():
     return dashboard_page("foods.html")
+
+
+@router.get("/dashboard/foods/catalog-drafts", response_class=HTMLResponse)
+def dashboard_catalog_drafts():
+    return dashboard_page("catalog-drafts.html")
+
+
+@router.get("/api/admin/catalog-drafts", dependencies=[Depends(require_admin)])
+def admin_catalog_drafts():
+    folder = Path(__file__).resolve().parents[1] / "database" / "catalog_drafts"
+    groups = {
+        "seeds": "គ្រាប់ពូជដំណាំ",
+        "plants": "កសិកម្ម៖ កូនឈើ និងផ្កា",
+        "animals": "ពូជសត្វចិញ្ចឹម",
+        "fertilizers": "ជី និងសម្ភារៈកែលម្អដី",
+        "supplies": "ឧបករណ៍កសិកម្ម ស្រោចទឹក និងថែទាំសត្វ",
+    }
+    rows = []
+    for group_id, label in groups.items():
+        records = json.loads((folder / f"{group_id}.json").read_text(encoding="utf-8"))
+        rows.append({"id": group_id, "label": label, "items": records})
+    return JSONResponse({"groups": rows}, headers={"Cache-Control": "private, no-store"})
 
 
 @router.get("/dashboard/foods/insert", response_class=HTMLResponse)
