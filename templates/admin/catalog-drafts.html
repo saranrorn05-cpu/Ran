@@ -10,16 +10,28 @@ header{background:#174a3d;color:#fff;padding:clamp(1rem,4vw,2rem);border-radius:
 .controls{display:grid;gap:.8rem;margin-top:1rem}.controls input{width:min(100%,27rem);font:inherit;border:1px solid #b9ceca;border-radius:9px;padding:.5rem .75rem}
 #tabs{display:flex;flex-wrap:wrap;gap:.5rem}button{font:inherit;border:1px solid #b7cdc5;border-radius:9px;padding:.4rem .7rem;background:white;color:#173330}
 button[aria-pressed=true]{background:#20604e;color:white;border-color:#20604e}#products{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.65rem;margin:0;padding:0;list-style:none}li{background:white;border:1px solid #dfe9e5;border-radius:12px;padding:.8rem}li small{display:block;color:#41685c;line-height:1.55}#summary{color:#32584e}
+dialog{width:min(92vw,29rem);border:1px solid #b7cdc5;border-radius:14px;color:#173330}dialog form,dialog label{display:grid;gap:.45rem}dialog form{gap:.8rem}dialog input{min-width:0;width:100%;font:inherit;padding:.45rem;border:1px solid #b7cdc5;border-radius:7px}dialog::backdrop{background:#17333099}
 </style>
-<script defer src="/static/js/dashboard/catalog-drafts.js?v=1"></script>
+<script defer src="/static/js/dashboard/catalog-drafts.js?v=2"></script>
 </head>
 <body><main>
 <nav><a href="/dashboard/foods">‹ ត្រឡប់ទៅទំនិញពិត</a></nav>
-<header><small>K&amp;C Store · Admin</small><h1>បញ្ជីព្រាងកសិកម្ម</h1><p>សម្រាប់ពិនិត្យមុខទំនិញ មិនមែនស្តុកពិត និងមិនអាចបញ្ជាទិញបាន។</p></header>
+<header><small>K&amp;C Store · Admin</small><h1>បញ្ជីព្រាងកសិកម្ម</h1><p>កែឈ្មោះ តម្លៃ និងស្តុកពិតនៅទីនេះ។ លេខសាកមិនមែនស្តុកពិតទេ ហើយការរក្សាទុកមិនបើកឱ្យបញ្ជាទិញឡើយ។</p></header>
 <p id="draft-status" role="status">កំពុងពិនិត្យសិទ្ធិ Admin…</p>
 <section id="draft-content" hidden>
 <div class="controls"><div id="tabs" role="group" aria-label="ប្រភេទទំនិញ"></div>
 <label>ស្វែងរក <input type="search" id="query" placeholder="ឧ. កៅស៊ូ មាន់ ឬ ជីកំប៉ុស្ត"></label></div>
 <h2 id="draft-heading"></h2><p id="summary" aria-live="polite"></p><ul id="products"></ul>
 </section>
+<dialog id="draft-editor" aria-labelledby="draft-editor-title">
+<form id="draft-form">
+<h2 id="draft-editor-title">កែទំនិញព្រាង</h2>
+<label>ឈ្មោះទំនិញ <input id="edit-name" maxlength="200" required></label>
+<label>តម្លៃលក់ ($) <input id="edit-price" type="number" min="0" max="1000000" step="0.01"></label>
+<label>ចំនួនស្តុកពិត <input id="edit-stock" type="number" min="0" max="1000000" step="1"></label>
+<small id="edit-current"></small>
+<div id="edit-status" role="status"></div>
+<div><button id="edit-save" type="submit">រក្សាទុក</button> <button id="edit-cancel" type="button">បោះបង់</button></div>
+</form>
+</dialog>
 </main></body></html>

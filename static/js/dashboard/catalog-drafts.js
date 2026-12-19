@@ -19,6 +19,51 @@
                 return;
             }
             const {groups} = await r.json();
+            const dialog = byId("draft-editor");
+            const form = byId("draft-form");
+            const save = byId("edit-save");
+            const feedback = byId("edit-status");
+            let editing;
+            function edit(row) {
+                editing = row;
+                byId("edit-name").value = row.name;
+                byId("edit-price").value = row.price_usd ?? "";
+                byId("edit-stock").value = row.stock_on_hand ?? "";
+                byId("edit-current").textContent = "ស្តុកពិតបច្ចុប្បន្ន៖ "
+                    + (row.stock_on_hand ?? "មិនទាន់កំណត់") + " · លេខសាក៖ " + row.sample_stock;
+                feedback.textContent = "";
+                dialog.showModal();
+            }
+            byId("edit-cancel").addEventListener("click", () => { if (!save.disabled) dialog.close(); });
+            dialog.addEventListener("cancel", (e) => { if (save.disabled) e.preventDefault(); });
+            form.addEventListener("submit", async (event) => {
+                event.preventDefault();
+                if (save.disabled || !editing) return;
+                const row = editing;
+                const readNum = (id) => byId(id).value === "" ? null : byId(id).valueAsNumber;
+                save.disabled = true;
+                feedback.textContent = "កំពុងរក្សាទុក…";
+                try {
+                    const response = await fetch("/api/admin/catalog-drafts/" + encodeURIComponent(row.sku), {
+                        method: "PUT",
+                        headers: {Authorization: "Bearer " + token, "Content-Type": "application/json"},
+                        body: JSON.stringify({
+                            name: byId("edit-name").value.trim(),
+                            price_usd: readNum("edit-price"),
+                            stock_on_hand: readNum("edit-stock"),
+                        }),
+                    });
+                    if (!response.ok) throw new Error("save failed");
+                    Object.assign(row, (await response.json()).item);
+                    dialog.close();
+                    render();
+                    byId("summary").append(" · បានរក្សាទុក");
+                } catch {
+                    feedback.textContent = "រក្សាទុកមិនបាន។ សូមពិនិត្យព័ត៌មាន ឬចូលគណនី Admin ម្តងទៀត។";
+                } finally {
+                    save.disabled = false;
+                }
+            });
             let active = groups[0].id;
             const buttons = groups.map((g) => {
                 const b = document.createElement("button");
@@ -41,12 +86,18 @@
                     const name = document.createElement("strong");
                     name.textContent = row.name;
                     const meta = document.createElement("small");
-                    meta.textContent = row.subgroup + " · តម្លៃ/ស្តុកមិនទាន់បញ្ជាក់";
-                    const seller = document.createElement("small");
-                    seller.textContent = row.seller && row.merchant_id
-                        ? "អ្នកលក់៖ " + row.seller + " · លេខសម្គាល់ហាង៖ " + row.merchant_id
-                        : "អ្នកលក់៖ មិនទាន់ផ្ទៀងផ្ទាត់";
-                    item.append(name, meta, seller);
+                    meta.textContent = row.subgroup + " · មិនទាន់បើកលក់";
+                    const details = document.createElement("small");
+                    details.textContent = "តម្លៃ៖ " + (row.price_usd == null ? "មិនទាន់កំណត់" : "$" + row.price_usd.toFixed(2))
+                        + " · ស្តុកពិត៖ " + (row.stock_on_hand ?? "មិនទាន់កំណត់");
+                    const sample = document.createElement("small");
+                    sample.textContent = "លេខសាក៖ " + row.sample_stock + " · អ្នកលក់៖ " + row.seller;
+                    const button = document.createElement("button");
+                    button.type = "button";
+                    button.textContent = "កែ";
+                    button.setAttribute("aria-label", "កែ " + row.name);
+                    button.addEventListener("click", () => edit(row));
+                    item.append(name, meta, details, sample, button);
                     if (row.scope?.includes("មិនទាន់បញ្ជាក់អ្នកលក់")) {
                         const scope = document.createElement("small");
                         scope.textContent = row.scope;

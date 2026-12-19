@@ -3,10 +3,13 @@ from __future__ import annotations
 from pathlib import Path
 import json
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 
+from pydantic import BaseModel, ConfigDict, Field
+
 from api.security import require_admin
+from database.database import get_db
 from controllers.dashboard_controller import dashboard_page
 from controllers.demo_sales_controller import build_demo_sales
 
@@ -223,8 +226,18 @@ def dashboard_catalog_drafts():
     return dashboard_page("catalog-drafts.html")
 
 
-@router.get("/api/admin/catalog-drafts", dependencies=[Depends(require_admin)])
-def admin_catalog_drafts():
+_DRAFT_SETTINGS_PREFIX = "agriculture-draft:"
+_DRAFT_EDITABLE = ("name", "price_usd", "stock_on_hand")
+
+
+class DraftEdit(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    name: str = Field(min_length=1, max_length=200)
+    price_usd: float | None = Field(ge=0, le=1000000, allow_inf_nan=False)
+    stock_on_hand: int | None = Field(ge=0, le=1000000, strict=True)
+
+
+def _catalog_groups():
     folder = Path(__file__).resolve().parents[1] / "database" / "catalog_drafts"
     groups = {
         "seeds": "គ្រាប់ពូជដំណាំ",
@@ -237,7 +250,40 @@ def admin_catalog_drafts():
     for group_id, label in groups.items():
         records = json.loads((folder / f"{group_id}.json").read_text(encoding="utf-8"))
         rows.append({"id": group_id, "label": label, "items": records})
-    return JSONResponse({"groups": rows}, headers={"Cache-Control": "private, no-store"})
+    return rows
+
+
+@router.get("/api/admin/catalog-drafts", dependencies=[Depends(require_admin)])
+def admin_catalog_drafts():
+    groups = _catalog_groups()
+    keys = [_DRAFT_SETTINGS_PREFIX + row["sku"] for g in groups for row in g["items"]]
+    saved = {doc["_id"]: doc for doc in get_db().settings.find({"_id": {"$in": keys}})}
+    index = 0
+    for group in groups:
+        for row in group["items"]:
+            edits = saved.get(_DRAFT_SETTINGS_PREFIX + row["sku"], {})
+            row.update({key: edits[key] for key in _DRAFT_EDITABLE if key in edits})
+            row.update(seller="K&C Store", sample_stock=1 + index % 20)
+            index += 1
+    return JSONResponse({"groups": groups}, headers={"Cache-Control": "private, no-store"})
+
+
+@router.put("/api/admin/catalog-drafts/{sku}", dependencies=[Depends(require_admin)])
+def update_catalog_draft(sku: str, payload: DraftEdit):
+    if not any(row["sku"] == sku for g in _catalog_groups() for row in g["items"]):
+        raise HTTPException(status_code=404, detail="Catalog draft not found")
+    updates = payload.model_dump()
+    if payload.price_usd is not None:
+        if round(payload.price_usd, 2) != payload.price_usd:
+            raise HTTPException(status_code=422, detail="Price supports up to two decimal places")
+    settings = get_db().settings
+    query = {"_id": _DRAFT_SETTINGS_PREFIX + sku}
+    settings.update_one(query, {"$set": updates}, upsert=True)
+    saved = settings.find_one(query)
+    return JSONResponse(
+        {"item": {key: saved[key] for key in _DRAFT_EDITABLE}},
+        headers={"Cache-Control": "private, no-store"},
+    )
 
 
 @router.get("/dashboard/foods/insert", response_class=HTMLResponse)
