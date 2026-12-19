@@ -116,6 +116,22 @@ def initialize_database_indexes() -> None:
     except Exception as exc:
         print(f"\n[WARNING] Could not initialize database indexes: {exc}")
         print("[WARNING] Please ensure MySQL is running and MYSQL_* settings are correct in your .env file.\n")
+        return
+    review_project = os.getenv("KC_RAILWAY_REVIEW_CATALOG_PROJECT", "").strip()
+    if review_project:
+        from database.database import get_db, run_in_transaction
+        from database.restore_preview_catalog import bootstrap_railway_review_catalog
+
+        db = get_db()
+        try:
+            result = run_in_transaction(lambda: bootstrap_railway_review_catalog(
+                db, requested_project=review_project,
+                running_project=os.getenv("RAILWAY_PROJECT_ID", ""),
+            ))
+            logging.getLogger(__name__).warning("Railway review catalog bootstrap: %s", result)
+        except Exception:
+            logging.getLogger(__name__).exception("Railway review catalog bootstrap did not complete")
+
 
 
 # API routers

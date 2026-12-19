@@ -22,6 +22,10 @@ def catalog():
 def restore(db, *, apply=False, activate_samples=False):
     if activate_samples and db.name not in {"kc_store_local_review", "kc_store_preview"}:
         raise ValueError("Only an isolated review database may publish sample entries.")
+    return _restore_catalog(db, apply=apply, activate_samples=activate_samples)
+
+
+def _restore_catalog(db, *, apply=False, activate_samples=False):
     categories, products = catalog()
     result = dict(new_categories=0, new_products=0, photo_fixes=0)
     for entry in categories:
@@ -49,6 +53,20 @@ def restore(db, *, apply=False, activate_samples=False):
             if apply:
                 db.foods.update_one(query, {"$set": {"image": entry["image"], "reference_photo": True}})
     return result
+
+
+def bootstrap_railway_review_catalog(db, *, requested_project: str, running_project: str):
+    """Run inside a DB transaction, once, for an explicitly selected empty Railway catalog."""
+    if not requested_project or running_project != requested_project or db.name != "railway":
+        raise ValueError("Railway review catalog is not enabled for this database")
+    marker = {"_id": "kc_review_catalog_import_v1"}
+    if db.settings.find_one(marker):
+        return {"status": "already_imported"}
+    if db.foods.count_documents({}) or db.categories.count_documents({}) or db.orders.count_documents({}):
+        return {"status": "not_empty"}
+    result = _restore_catalog(db, apply=True, activate_samples=True)
+    db.settings.update_one(marker, {"$setOnInsert": {"applied": True}}, upsert=True)
+    return {"status": "imported", **result}
 
 
 def main():
