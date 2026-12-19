@@ -8,12 +8,13 @@ import os
 import secrets
 import time
 from datetime import datetime, timedelta
+from html import escape
 from typing import Any
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 
 import httpx
-from fastapi import APIRouter, Depends, HTTPException, Request
-from fastapi.responses import JSONResponse, RedirectResponse
+from fastapi import APIRouter, Depends, Form, HTTPException, Request
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 from google.auth.transport import requests
 from google.oauth2 import id_token
 
@@ -459,8 +460,130 @@ def google_web_session(request: Request):
     return response
 
 
+_ADMIN_SETUP_PATH = "/api/auth/admin-setup"
+_ADMIN_SETUP_COOKIE = "kc_admin_enroll"
+_ADMIN_SETUP_TTL = 300
+
+
+def _configured_admin_email() -> str:
+    return os.getenv("KC_ADMIN_ENROLL_EMAIL", "").strip().lower()
+
+
+def _admin_enrollment_signature(payload: str) -> str:
+    return hmac.new(
+        AUTH_SECRET.encode("utf-8"),
+        ("kc-admin-bootstrap:" + payload).encode("ascii"),
+        hashlib.sha256,
+    ).hexdigest()
+
+
+def _issue_admin_enrollment(email: str) -> str:
+    body = json.dumps([email, int(time.time()) + _ADMIN_SETUP_TTL, secrets.token_urlsafe(18)])
+    payload = base64.urlsafe_b64encode(body.encode()).decode("ascii")
+    return payload + "." + _admin_enrollment_signature(payload)
+
+
+def _admin_enrollment_email(request: Request) -> str | None:
+    ticket = request.cookies.get(_ADMIN_SETUP_COOKIE, "")
+    if len(ticket) > 1024 or not ticket.isascii():
+        return None
+    payload, sep, signature = ticket.partition(".")
+    if not sep or not hmac.compare_digest(signature, _admin_enrollment_signature(payload)):
+        return None
+    try:
+        email, expiry, _ = json.loads(base64.urlsafe_b64decode(payload))
+    except (ValueError, TypeError):
+        return None
+    allowed = _configured_admin_email()
+    return allowed if allowed and email == allowed and isinstance(expiry, int) and expiry > time.time() else None
+
+
+def _admin_setup_page(body: str, status: int = 200) -> HTMLResponse:
+    return HTMLResponse(
+        '<!doctype html><html lang="km"><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<title>K&amp;C Store · Admin</title><style>'
+        'body{font:1rem system-ui,sans-serif;max-width:35rem;margin:2rem auto;padding:1rem;line-height:1.6}'
+        'input{box-sizing:border-box;width:100%;font:inherit;padding:.55rem;margin:.3rem 0 .8rem}'
+        'button,a.primary{display:inline-block;background:#17652e;color:#fff;padding:.6rem 1rem;border:0;border-radius:.4rem;font:inherit}'
+        '</style><main><h1>រៀបចំគណនី Admin</h1>' + body + '</main></html>',
+        status_code=status,
+        headers={**_NO_STORE, "Content-Security-Policy":
+                 "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"},
+    )
+
+
+def _admin_setup_closed():
+    return _admin_setup_page('<p>គណនីនេះមិនអាចកំណត់តាមទំព័រនេះបានទេ។</p><a href="/login">ត្រឡប់ទៅ Login</a>', 403)
+
+
+def _admin_account_can_enroll(user: dict[str, Any] | None) -> bool:
+    if not user:
+        return True
+    # Do not overwrite a staff, manager or admin login, or an email/password customer.
+    return (str(user.get("status") or "Active").strip().lower() == "active"
+            and str(user.get("role_name") or "").strip().lower() == "customer"
+            and not user.get("password"))
+
+
+@router.get("/admin-setup", response_class=HTMLResponse)
+def admin_setup_form(request: Request):
+    if not _configured_admin_email():
+        return _admin_setup_closed()
+    email = _admin_enrollment_email(request)
+    if not email:
+        return _admin_setup_page(
+            '<p>ផ្ទៀងផ្ទាត់ Gmail ដែលបានអនុញ្ញាតសិន។</p>'
+            '<a class="primary" href="/api/auth/google?purpose=admin-setup">ផ្ទៀងផ្ទាត់ជាមួយ Google</a>'
+        )
+    user = get_db().users.find_one({"email": email})
+    if not _admin_account_can_enroll(user):
+        return _admin_setup_closed()
+    notice = ('<p>គណនី Customer នេះនឹងប្ដូរទៅ Admin។ ទិន្នន័យចាស់នៅដដែល '
+              'ប៉ុន្តែបន្ទាប់មកត្រូវចូលជា Admin ដោយពាក្យសម្ងាត់របស់ហាង។</p>') if user else ''
+    return _admin_setup_page(
+        '<p>Gmail បានផ្ទៀងផ្ទាត់៖ <strong>' + escape(email) + '</strong></p>' + notice +
+        '<p>បង្កើតពាក្យសម្ងាត់ថ្មីសម្រាប់ហាង។ កុំប្រើពាក្យសម្ងាត់ Gmail។</p>'
+        '<form method="post"><label>ពាក្យសម្ងាត់ថ្មី (យ៉ាងតិច 12 តួអក្សរ)'
+        '<input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></label>'
+        '<label>វាយពាក្យសម្ងាត់ម្តងទៀត<input name="confirm" type="password" autocomplete="new-password" required></label>'
+        '<button type="submit">កំណត់ពាក្យសម្ងាត់ Admin</button></form>'
+    )
+
+
+@router.post("/admin-setup")
+def complete_admin_setup(request: Request, password: str = Form(...), confirm: str = Form(...)):
+    origin = urlsplit(_get_google_redirect_uri(request))
+    if request.headers.get("origin") != f"{origin.scheme}://{origin.netloc}":
+        return _admin_setup_closed()
+    email = _admin_enrollment_email(request)
+    if not email:
+        return _admin_setup_closed()
+    if not 12 <= len(password) <= 128 or password != confirm:
+        return _admin_setup_page('<p>ពាក្យសម្ងាត់មិនដូចគ្នា ឬខ្លីពេក។</p><a href="' + _ADMIN_SETUP_PATH + '">សាកម្ដងទៀត</a>', 400)
+    db = get_db()
+    user = db.users.find_one({"email": email})
+    if not _admin_account_can_enroll(user):
+        return _admin_setup_closed()
+    now = now_iso()
+    changes = {"password": hash_password(password), "role_name": "Admin", "updated_at": now,
+               "session_version": secrets.token_urlsafe(24)}
+    if user:
+        # Keep the existing customer identity and records if the verified owner adopts that account.
+        result = db.users.update_one({"_id": user["_id"], "email": email, "role_name": user["role_name"],
+                                      "password": user.get("password")}, {"$set": changes})
+        if not result.modified_count:
+            return _admin_setup_closed()
+    else:
+        db.users.insert_one({"_id": generate_object_id(), "name": email.split("@", 1)[0],
+                             "email": email, "status": "Active", "created_at": now, **changes})
+    response = _admin_setup_page('<p>បានកំណត់គណនី Admin រួច។</p><a class="primary" href="/login">ចូល Dashboard Admin</a>')
+    response.delete_cookie(_ADMIN_SETUP_COOKIE, path=_ADMIN_SETUP_PATH)
+    return response
+
+
 @router.get("/google")
-def google_login(request: Request, platform: str | None = None):
+def google_login(request: Request, platform: str | None = None, purpose: str | None = None):
     if not GOOGLE_CLIENT_ID or not GOOGLE_CLIENT_SECRET:
         raise HTTPException(status_code=503, detail="Google Login មិនទាន់បានកំណត់នៅលើម៉ាស៊ីនមេ។")
     is_mobile = str(platform or "").strip().lower() in {"mobile", "app", "flutter"}
@@ -475,7 +598,12 @@ def google_login(request: Request, platform: str | None = None):
         "access_type": "offline",
         "prompt": "consent select_account",
     }
-    state = "web." + secrets.token_urlsafe(32)
+    enrolling = purpose == "admin-setup"
+    if enrolling and not _configured_admin_email():
+        raise HTTPException(status_code=403, detail="Admin setup is not enabled.")
+    state = ("admin-setup." if enrolling else "web.") + secrets.token_urlsafe(32)
+    if enrolling:
+        params["login_hint"] = _configured_admin_email()
     params["state"] = state
     google_auth_url = f"https://accounts.google.com/o/oauth2/v2/auth?{urlencode(params)}"
     response = RedirectResponse(url=google_auth_url)
@@ -494,7 +622,8 @@ async def google_callback(
     saved_state = request.cookies.get("kc_google_state", "")
     if not state or not saved_state or not secrets.compare_digest(state.encode(), saved_state.encode()):
         raise HTTPException(status_code=400, detail="Google Login session expired. Start again from Login.")
-    if not state.startswith("web."):
+    enrolling = state.startswith("admin-setup.")
+    if not state.startswith("web.") and not enrolling:
         raise HTTPException(status_code=400, detail="Open the K & C Store website to sign in with Google.")
 
     def auth_redirect(params: dict[str, str]) -> RedirectResponse:
@@ -503,6 +632,8 @@ async def google_callback(
         return response
 
     if not code:
+        if enrolling:
+            return RedirectResponse(url=_ADMIN_SETUP_PATH, headers=_NO_STORE)
         return auth_redirect({"error": "google_auth_cancelled"})
 
     try:
@@ -532,6 +663,15 @@ async def google_callback(
         if id_info.get("email_verified") is not True or not id_info.get("email"):
             raise HTTPException(status_code=403, detail="A verified Google email is required.")
         email = str(id_info["email"]).strip().lower()
+        if enrolling:
+            if not _configured_admin_email() or email != _configured_admin_email():
+                return _admin_setup_closed()
+            response = RedirectResponse(url=_ADMIN_SETUP_PATH, headers=_NO_STORE)
+            response.delete_cookie("kc_google_state", path="/api/auth/google/callback")
+            response.set_cookie(_ADMIN_SETUP_COOKIE, _issue_admin_enrollment(email), httponly=True,
+                                secure=redirect_uri.startswith("https://"), samesite="lax",
+                                max_age=_ADMIN_SETUP_TTL, path=_ADMIN_SETUP_PATH)
+            return response
         db = get_db()
         user = db.users.find_one({"email": email})
         if user and (str(user.get("status") or "Active").lower() != "active"

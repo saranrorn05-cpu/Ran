@@ -37,6 +37,7 @@ def create_access_token(user: dict[str, Any]) -> str:
         "iat": now,
         "exp": now + max(AUTH_TOKEN_EXPIRE_MINUTES, 1) * 60,
         "jti": uuid.uuid4().hex,
+        "session_version": str(user.get("session_version") or ""),
     }
     encoded = _b64encode(json.dumps(payload, separators=(",", ":"), sort_keys=True).encode("utf-8"))
     signature = _b64encode(hmac.new(AUTH_SECRET.encode("utf-8"), encoded.encode("ascii"), hashlib.sha256).digest())
@@ -70,6 +71,8 @@ def get_current_user(
     user = get_db().users.find_one({"_id": str(payload["sub"])})
     if not user or str(user.get("status") or "Active").lower() != "active":
         raise HTTPException(status_code=401, detail="User account is unavailable")
+    if str(payload.get("session_version") or "") != str(user.get("session_version") or ""):
+        raise HTTPException(status_code=401, detail="Sign in again to refresh your session")
     return user
 
 
@@ -114,6 +117,7 @@ require_delivery = require_roles("delivery", "delivery staff", "driver", "staff"
 def authenticated_user_response(user: dict[str, Any]) -> dict[str, Any]:
     safe = serialize_doc(user) or {}
     safe.pop("password", None)
+    safe.pop("session_version", None)
     return {
         "user": safe,
         "access_token": create_access_token(user),
