@@ -3,6 +3,8 @@
  */
 const productPageState = {
     foods: [],
+    drafts: [],
+    draftLoadFailed: false,
     categories: [],
     indexSearch: "",
     updateSearch: "",
@@ -18,14 +20,18 @@ function productLowStockLimit() {
 }
 
 async function loadProductData() {
-    const [categories, foods, settings] = await Promise.all([
+    const showDrafts = productPageMode() === "hub" && !!document.getElementById("product-draft-editor") && normalizeRole(state.user?.role_name) === "admin";
+    const [categories, foods, settings, drafts] = await Promise.all([
         api("/categories?include_inactive=true", { cache: "no-store" }).catch(() => ({ categories: [] })),
         api("/foods?include_inactive=true", { cache: "no-store" }).catch(() => ({ foods: [] })),
         api("/settings/public", { cache: "no-store" }).catch(() => ({ settings: null })),
+        showDrafts ? api("/admin/catalog-drafts", { cache: "no-store" }).catch(() => null) : null,
     ]);
     productPageState.categories = categories.categories || [];
     productPageState.foods = foods.foods || [];
     state.settings = settings.settings || state.settings;
+    productPageState.draftLoadFailed = showDrafts && !drafts;
+    if (drafts) productPageState.drafts = drafts.groups.flatMap(group => group.items.map(item => ({ ...item, group: group.label })));
 }
 
 function productPageMode() {
@@ -120,6 +126,7 @@ function renderFoodStats() {
     if (!node) return;
 
     const total = productPageState.foods.length;
+    const drafts = productPageState.drafts.length;
     const active = productPageState.foods.filter((f) => String(f.status || "").toLowerCase() === "active").length;
     const inactive = total - active;
     const highStock = productPageState.foods.filter((f) => f.stock >= 20).length;
@@ -132,7 +139,8 @@ function renderFoodStats() {
             <div style="display:flex; justify-content:space-between; align-items:flex-start;">
                 <div>
                     <span>Product សរុប</span>
-                    <strong>${total}</strong>
+                    <strong>${total + drafts}</strong>
+                    ${drafts ? `<small>${total} មុខដើម + ${drafts} មុខព្រាង</small>` : ""}
                 </div>
                 <div style="padding:12px; background:#eff6ff; border-radius:12px; color:#3b82f6; font-size:20px;">
                     <i class="fas fa-utensils"></i>
@@ -199,12 +207,33 @@ function renderProductHub() {
     renderProductIndexTable();
 }
 
+const draftReferencePhotos = new Map([
+    ["DRAFT-PAPAYA-SEEDLING", ["https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Carica_Papaya_or_papaya_tree.jpg/250px-Carica_Papaya_or_papaya_tree.jpg", "https://commons.wikimedia.org/wiki/File:Carica_Papaya_or_papaya_tree.jpg", "HermioneG2011", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"]],
+    ["DRAFT-CASHEW-TREE", ["https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Cashew_tree_%28Anacardium_occidentale%29.jpg/250px-Cashew_tree_%28Anacardium_occidentale%29.jpg", "https://commons.wikimedia.org/wiki/File:Cashew_tree_(Anacardium_occidentale).jpg", "Philipola", "CC0", "https://creativecommons.org/publicdomain/zero/1.0/"]],
+    ["DRAFT-RUBBER-TREE", ["https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Koh_Chang%2C_Thailand%2C_Rubber_tree.jpg/330px-Koh_Chang%2C_Thailand%2C_Rubber_tree.jpg", "https://commons.wikimedia.org/wiki/File:Koh_Chang,_Thailand,_Rubber_tree.jpg", "Vyacheslav Argenberg / vascoplanet.com", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"]],
+]);
+
+function draftReferencePhotoHtml(draft) {
+    const photo = draftReferencePhotos.get(draft.sku);
+    if (!photo) return "";
+    const [image, source, author, license, licenseUrl] = photo.map(escapeHtml);
+    return `<figure class="draft-reference-photo">
+        <a href="${source}" target="_blank" rel="noopener noreferrer"><img loading="lazy" referrerpolicy="no-referrer" src="${image}" alt="រូបតំណាងប្រភេទដំណាំ"></a>
+        <figcaption>រូបតំណាងប្រភេទ · មិនមែនរូបស្តុកហាង<br>
+        <a href="${source}" target="_blank" rel="noopener noreferrer">${author}</a> · <a href="${licenseUrl}" target="_blank" rel="noopener noreferrer">${license}</a></figcaption>
+    </figure>`;
+}
+
 function renderProductIndexTable() {
     const node = document.querySelector("#productIndexTable");
     if (!node) return;
     const foods = filteredProducts(productPageState.indexSearch);
+    const needle = productPageState.indexSearch.trim().toLowerCase();
+    const drafts = productPageState.stockFilter === "all" ? productPageState.drafts.filter(draft =>
+        [draft.name, draft.group, draft.subgroup, draft.sku, draft.seller, "ព្រាង"].join(" ").toLowerCase().includes(needle)) : [];
+    const total = productPageState.foods.length + productPageState.drafts.length;
     const countNode = document.querySelector("#totalProductCount");
-    if (countNode) countNode.textContent = `បង្ហាញ ${foods.length} / សរុប ${productPageState.foods.length} Products`;
+    if (countNode) countNode.textContent = `បង្ហាញ ${foods.length + drafts.length} / សរុប ${total} Products`;
     node.innerHTML = `
         <table>
             <thead><tr><th>មុខម្ហូប</th><th>ប្រភេទ</th><th>តម្លៃ</th><th>ស្តុក</th><th>ស្ថានភាព</th><th>សកម្មភាព</th></tr></thead>
@@ -228,7 +257,19 @@ function renderProductIndexTable() {
                           </td>
                     </tr>
                 `).join("")}
-                ${foods.length ? "" : `
+                ${drafts.map(draft => `
+                    <tr data-draft-sku="${escapeHtml(draft.sku)}">
+                        <td><strong>${escapeHtml(draft.name)}</strong><br><small>${escapeHtml(draft.seller || "K&C Store")}</small>${draftReferencePhotoHtml(draft)}</td>
+                        <td>${escapeHtml(draft.group)}<br><small>${escapeHtml(draft.subgroup)}</small></td>
+                        <td>${draft.price_usd == null ? "មិនទាន់កំណត់" : escapeHtml(money(draft.price_usd))}</td>
+                        <td>${draft.stock_on_hand == null ? "មិនទាន់កំណត់" : escapeHtml(numberLabel(draft.stock_on_hand))}
+                            <br><small>លេខសាក៖ ${escapeHtml(String(draft.sample_stock))}</small></td>
+                        <td><span class="badge">ព្រាង · មិនទាន់បើកលក់</span></td>
+                        <td><button class="status-btn secondary" type="button" data-edit-draft="${escapeHtml(draft.sku)}">កែប្រែ</button></td>
+                    </tr>
+                `).join("")}
+                ${productPageState.draftLoadFailed ? '<tr><td colspan="6">ទាញមុខព្រាងមិនបាន។ សូមផ្ទុកទំព័រឡើងវិញ។</td></tr>' : ""}
+                ${foods.length || drafts.length ? "" : `
                     <tr>
                         <td colspan="6"><div class="empty">រកមិនឃើញមុខម្ហូបទេ។</div></td>
                     </tr>
@@ -688,8 +729,61 @@ function wireInsertPage() {
     updateInsertSummary(form);
 }
 
+function wireDraftEditor(table) {
+    const dialog = document.getElementById("product-draft-editor");
+    if (!dialog) return;
+    const form = dialog.querySelector("form");
+    const save = form.querySelector("[type=submit]");
+    const feedback = form.querySelector("[role=status]");
+    let editing;
+    table.addEventListener("click", event => {
+        const button = event.target.closest("button[data-edit-draft]");
+        if (!button) return;
+        const row = productPageState.drafts.find(item => item.sku === button.dataset.editDraft);
+        if (!row) return;
+        editing = row;
+        form.elements.name.value = row.name;
+        form.elements.price.value = row.price_usd ?? "";
+        form.elements.stock.value = row.stock_on_hand ?? "";
+        form.querySelector("[data-draft-current]").textContent = "ស្តុកពិតបច្ចុប្បន្ន៖ "
+            + (row.stock_on_hand ?? "មិនទាន់កំណត់") + " · លេខសាក៖ " + row.sample_stock;
+        feedback.textContent = "";
+        dialog.showModal();
+    });
+    form.querySelector("[data-draft-cancel]").addEventListener("click", () => {
+        if (!save.disabled) dialog.close();
+    });
+    dialog.addEventListener("cancel", event => { if (save.disabled) event.preventDefault(); });
+    form.addEventListener("submit", async event => {
+        event.preventDefault();
+        if (!editing || save.disabled) return;
+        const row = editing;
+        const num = input => input.value === "" ? null : input.valueAsNumber;
+        save.disabled = true;
+        feedback.textContent = "កំពុងរក្សាទុក…";
+        try {
+            const data = await api("/admin/catalog-drafts/" + encodeURIComponent(row.sku), {
+                method: "PUT",
+                body: JSON.stringify({
+                    name: form.elements.name.value.trim(),
+                    price_usd: num(form.elements.price),
+                    stock_on_hand: num(form.elements.stock),
+                }),
+            });
+            Object.assign(row, data.item);
+            dialog.close();
+            renderProductIndexTable();
+            toast("បានរក្សាទុកទំនិញព្រាង");
+        } catch {
+            feedback.textContent = "រក្សាទុកមិនបាន។ សូមពិនិត្យព័ត៌មាន ហើយសាកម្តងទៀត។";
+        } finally { save.disabled = false; }
+    });
+}
+
 function wireProductHub() {
     renderProductHub();
+    const table = document.querySelector("#productIndexTable");
+    wireDraftEditor(table);
     document.querySelector("#productIndexSearch").addEventListener("input", (event) => {
         productPageState.indexSearch = event.target.value;
         renderProductIndexTable();

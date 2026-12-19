@@ -18,6 +18,11 @@
         .data-table table th { background: #f8fafc; font-weight: 600; color: #475569; padding: 16px; border-bottom: 2px solid #e2e8f0; }
         .data-table table td { padding: 16px; vertical-align: middle; border-bottom: 1px solid #f1f5f9; }
         .data-table table tr:hover { background: #f8fafc; }
+        .draft-reference-photo{margin:.35rem 0;font-size:.75rem}.draft-reference-photo img{width:64px;height:56px;object-fit:contain;display:block}.draft-reference-photo a{color:#175748}
+        #product-draft-editor{border:1px solid #bdd2c8;border-radius:14px;width:min(92vw,30rem);padding:1rem}
+        #product-draft-editor::backdrop{background:#16332999}
+        #product-draft-editor form,#product-draft-editor label{display:grid;gap:.65rem}
+        #product-draft-editor input{font:inherit;padding:.55rem;border:1px solid #bdd2c8;border-radius:7px;width:100%;box-sizing:border-box}
     </style>
 </head>
 <body class="role-dashboard-body" data-role-dashboard="Admin" data-admin-page="foods">
@@ -100,12 +105,12 @@
                 <section class="product-list-panel">
                     <div class="section-head">
                         <div>
-                            <h2 style="display:flex; align-items:center; gap:4px;">បញ្ជីមុខម្ហូប <span class="badge" id="totalProductCount" style="font-size:14px; font-weight:normal;">0</span></h2>
-                            <p class="section-note">គ្រប់គ្រងឈ្មោះ តម្លៃ រូបភាព ស្តុក និងស្ថានភាពបង្ហាញលើ Homepage។</p>
+                            <h2 style="display:flex; align-items:center; gap:4px;">បញ្ជីមុខទំនិញ <span class="badge" id="totalProductCount" style="font-size:14px; font-weight:normal;">0</span></h2>
+                            <p class="section-note">មុខទំនិញដើម និងមុខកសិកម្មព្រាងនៅក្នុងតារាងតែមួយ។ លេខសាកមិនមែនស្តុកពិតទេ។</p>
                         </div>
                         <div class="row-actions product-index-actions">
                             <input id="productIndexSearch" class="table-search" type="search" placeholder="ស្វែងរកមុខម្ហូប...">
-                            <a class="status-btn product-link-btn" href="/dashboard/foods/catalog-drafts">កែបញ្ជីកសិកម្ម · ៣៤៣ មុខ</a>
+                            <a class="status-btn product-link-btn" href="/dashboard/foods/catalog-drafts">កសិកម្មតាមប្រភេទ</a>
                             <a class="status-btn product-link-btn" href="/dashboard/foods/insert" style="display:inline-flex; align-items:center; gap:6px; background:#3b82f6; color:white; border-radius:6px; padding:8px 16px; font-weight:500;">
                                 <i class="fas fa-plus-circle"></i> បន្ថែមមុខម្ហូបថ្មី
                             </a>
@@ -118,9 +123,22 @@
             </section>
         </main>
     </div>
+    <dialog id="product-draft-editor" aria-labelledby="product-draft-title">
+        <form>
+            <h2 id="product-draft-title">កែទំនិញព្រាង</h2>
+            <label>ឈ្មោះទំនិញ <input name="name" maxlength="200" required></label>
+            <label>តម្លៃលក់ ($) <input name="price" type="number" min="0" max="1000000" step=".01"></label>
+            <label>ចំនួនស្តុកពិត <input name="stock" type="number" min="0" max="1000000" step="1"></label>
+            <small data-draft-current></small>
+            <small>ការរក្សាទុកមិនបើកឱ្យអតិថិជនបញ្ជាទិញទេ។</small>
+            <div role="status"></div>
+            <div><button class="status-btn secondary" type="submit">រក្សាទុក</button>
+            <button class="ghost-btn" type="button" data-draft-cancel>បោះបង់</button></div>
+        </form>
+    </dialog>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <script src="/static/js/dashboard/shared.js?v=restnav-444"></script>
-    <script src="/static/js/dashboard/product-pages.js?v=settings-audit-1"></script>
+    <script src="/static/js/dashboard/product-pages.js?v=combined-catalog-1"></script>
 </body>
 </html>
 
