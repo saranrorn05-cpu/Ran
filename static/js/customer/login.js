@@ -359,20 +359,21 @@ async function resetPassword(event) {
 
 function loadGoogleResult() {
     const params = new URLSearchParams(window.location.search);
-    const encodedUser = params.get("user");
-    const accessToken = params.get("access_token") || "";
-    if (!encodedUser) return false;
-    try {
-        const user = JSON.parse(decodeURIComponent(encodedUser));
-        saveUser(user, accessToken);
-        toast("Logged in with Google");
+    if (params.get("error")?.startsWith("google_")) {
         window.history.replaceState({}, document.title, "/login");
-        window.setTimeout(() => {
-            redirectForUser(user);
-        }, 650);
-    } catch (error) {
-        toast("Could not finish Google login");
+        toast("Could not finish Google login. Try again.");
+        return true;
     }
+    if (params.get("google") !== "ready") return false;
+    window.history.replaceState({}, document.title, "/login");
+    api("/auth/google/session", {
+        method: "POST",
+        headers: { "X-KC-Google-Session": "1" },
+    }).then(({ user, access_token }) => {
+        if (!user || !access_token) throw new Error("Google session not available");
+        saveUser(user, access_token);
+        redirectForUser(user);
+    }).catch(() => toast("Could not finish Google login. Try again."));
     return true;
 }
 

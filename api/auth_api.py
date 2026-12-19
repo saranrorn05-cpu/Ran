@@ -1,16 +1,19 @@
 from __future__ import annotations
 
+import base64
 import hashlib
+import hmac
 import json
 import os
 import secrets
+import time
 from datetime import datetime, timedelta
 from typing import Any
 from urllib.parse import urlencode
 
 import httpx
 from fastapi import APIRouter, Depends, HTTPException, Request
-from fastapi.responses import RedirectResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 from google.auth.transport import requests
 from google.oauth2 import id_token
 
@@ -24,7 +27,8 @@ from database.database import (
     verify_password,
 )
 from models.user import ForgotPasswordRequest, LoginRequest, RegisterRequest, RegisterVerifyRequest, ResetPasswordRequest
-from api.security import authenticated_user_response, create_access_token, require_admin
+from api.security import authenticated_user_response, require_admin
+from config import AUTH_SECRET
 from utils.email_service import mail_configured, send_auth_otp_email
 
 
@@ -406,11 +410,62 @@ def _get_google_redirect_uri(request: Request) -> str:
     return GOOGLE_REDIRECT_URI or str(request.url_for("google_callback"))
 
 
+_GOOGLE_TICKET_COOKIE = "kc_google_ticket"
+_GOOGLE_TICKET_PATH = "/api/auth/google/session"
+_GOOGLE_TICKET_AGE = 90
+_NO_STORE = {"Cache-Control": "no-store", "Referrer-Policy": "no-referrer"}
+
+
+def _google_ticket_signature(payload: str) -> str:
+    return hmac.new(
+        AUTH_SECRET.encode("utf-8"),
+        ("kc-google-web-ticket:" + payload).encode("ascii"),
+        hashlib.sha256,
+    ).hexdigest()
+
+
+def _issue_google_ticket(user_id: str) -> str:
+    envelope = json.dumps([str(user_id), int(time.time()) + _GOOGLE_TICKET_AGE]).encode()
+    payload = base64.urlsafe_b64encode(envelope).decode("ascii")
+    return payload + "." + _google_ticket_signature(payload)
+
+
+def _google_ticket_user_id(ticket: str) -> str | None:
+    if len(ticket) > 512 or not ticket.isascii():
+        return None
+    payload, sep, signature = ticket.partition(".")
+    if not sep or not hmac.compare_digest(signature, _google_ticket_signature(payload)):
+        return None
+    try:
+        user_id, expiry = json.loads(base64.urlsafe_b64decode(payload))
+    except (ValueError, TypeError):
+        return None
+    return user_id if isinstance(user_id, str) and isinstance(expiry, int) and expiry > time.time() else None
+
+
+@router.post("/google/session")
+def google_web_session(request: Request):
+    if request.headers.get("X-KC-Google-Session") != "1":
+        raise HTTPException(status_code=403, detail="Start Google sign-in again.")
+    uid = _google_ticket_user_id(request.cookies.get(_GOOGLE_TICKET_COOKIE, ""))
+    user = get_db().users.find_one({"_id": uid}) if uid else None
+    if not user or str(user.get("role_name") or "").lower() != "customer" or str(
+        user.get("status") or "Active"
+    ).lower() != "active":
+        response = JSONResponse({"detail": "Start Google sign-in again."}, status_code=401, headers=_NO_STORE)
+    else:
+        response = JSONResponse({"success": True, **authenticated_user_response(user)}, headers=_NO_STORE)
+    response.delete_cookie(_GOOGLE_TICKET_COOKIE, path=_GOOGLE_TICKET_PATH)
+    return response
+
+
 @router.get("/google")
 def google_login(request: Request, platform: str | None = None):
     if not GOOGLE_CLIENT_ID or not GOOGLE_CLIENT_SECRET:
         raise HTTPException(status_code=503, detail="Google Login មិនទាន់បានកំណត់នៅលើម៉ាស៊ីនមេ។")
     is_mobile = str(platform or "").strip().lower() in {"mobile", "app", "flutter"}
+    if is_mobile:
+        raise HTTPException(status_code=400, detail="Open the K & C Store website to sign in with Google.")
     redirect_uri = _get_google_redirect_uri(request)
     params = {
         "response_type": "code",
@@ -420,7 +475,7 @@ def google_login(request: Request, platform: str | None = None):
         "access_type": "offline",
         "prompt": "consent select_account",
     }
-    state = ("mobile." if is_mobile else "web.") + secrets.token_urlsafe(32)
+    state = "web." + secrets.token_urlsafe(32)
     params["state"] = state
     google_auth_url = f"https://accounts.google.com/o/oauth2/v2/auth?{urlencode(params)}"
     response = RedirectResponse(url=google_auth_url)
@@ -439,12 +494,11 @@ async def google_callback(
     saved_state = request.cookies.get("kc_google_state", "")
     if not state or not saved_state or not secrets.compare_digest(state.encode(), saved_state.encode()):
         raise HTTPException(status_code=400, detail="Google Login session expired. Start again from Login.")
-    is_mobile = state.startswith("mobile.")
+    if not state.startswith("web."):
+        raise HTTPException(status_code=400, detail="Open the K & C Store website to sign in with Google.")
 
     def auth_redirect(params: dict[str, str]) -> RedirectResponse:
-        destination = "storfoode://auth/google" if is_mobile else "/login"
-        response = RedirectResponse(url=f"{destination}?{urlencode(params)}",
-                                    headers={"Cache-Control": "no-store", "Referrer-Policy": "no-referrer"})
+        response = RedirectResponse(url=f"/login?{urlencode(params)}", headers=_NO_STORE)
         response.delete_cookie("kc_google_state", path="/api/auth/google/callback")
         return response
 
@@ -497,8 +551,13 @@ async def google_callback(
         record_login_history(request, email, user, True, "google_login")
         user = db.users.find_one({"_id": user["_id"]}) or user
         user = _ensure_referral_code(db, user)
-        safe_user = _public_user(user)
-        return auth_redirect({"user": json.dumps(safe_user), "access_token": create_access_token(user)})
+        response = auth_redirect({"google": "ready"})
+        response.set_cookie(
+            _GOOGLE_TICKET_COOKIE, _issue_google_ticket(str(user["_id"])),
+            httponly=True, secure=redirect_uri.startswith("https://"), samesite="strict",
+            max_age=_GOOGLE_TICKET_AGE, path=_GOOGLE_TICKET_PATH,
+        )
+        return response
     except HTTPException:
         raise
     except Exception as e:
