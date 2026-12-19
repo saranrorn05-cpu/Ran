@@ -1,1 +1,345 @@
-{"DRAFT-PAPAYA-SEEDLING":["https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Carica_papaya_seedlings.jpg/330px-Carica_papaya_seedlings.jpg","https://commons.wikimedia.org/wiki/File:Carica_papaya_seedlings.jpg","Ksd5","CC0","https://creativecommons.org/publicdomain/zero/1.0/"],"DRAFT-CASHEW-TREE":["https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Cashew_newly_grafted_seedlings.jpg/250px-Cashew_newly_grafted_seedlings.jpg","https://commons.wikimedia.org/wiki/File:Cashew_newly_grafted_seedlings.jpg","Porto Neto","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0/"],"DRAFT-RUBBER-TREE":["https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Sprouting_rubber_tree_seed.jpg/250px-Sprouting_rubber_tree_seed.jpg","https://commons.wikimedia.org/wiki/File:Sprouting_rubber_tree_seed.jpg","Azreey","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0/"],"DRAFT-TURMERIC":["https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Curcumae1.JPG/330px-Curcumae1.JPG","https://commons.wikimedia.org/wiki/File:Curcumae1.JPG","Maša Sinreih in Valentina Vivod","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0/"],"DRAFT-MANGO-TREE":["https://upload.wikimedia.org/wikipedia/commons/1/1b/Mango_indica_seedling_D150722.jpg","https://commons.wikimedia.org/wiki/File:Mango_indica_seedling_D150722.jpg","Tangopaso","Public domain","https://creativecommons.org/publicdomain/mark/1.0/"],"DRAFT-BANANA-SUCKER":["https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Young_Banana_plant.jpg/250px-Young_Banana_plant.jpg","https://commons.wikimedia.org/wiki/File:Young_Banana_plant.jpg","Adesolive","CC0","https://creativecommons.org/publicdomain/zero/1.0/"],"DRAFT-GUAVA-TREE":["https://upload.wikimedia.org/wikipedia/commons/1/14/Common_guava_seedling%2C_14_months.jpg","https://commons.wikimedia.org/wiki/File:Common_guava_seedling,_14_months.jpg","Davidals","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0/"],"DRAFT-JACKFRUIT-TREE":["https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Image_of_jackfruit_seedling_2.jpg/330px-Image_of_jackfruit_seedling_2.jpg","https://commons.wikimedia.org/wiki/File:Image_of_jackfruit_seedling_2.jpg","Sk.Faruk Ahmed","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0/"],"DRAFT-COCONUT-SEEDLING":["https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Coconut_sprouting.jpg/250px-Coconut_sprouting.jpg","https://commons.wikimedia.org/wiki/File:Coconut_sprouting.jpg","Pallavi Dessai","CC0","https://creativecommons.org/publicdomain/zero/1.0/"],"DRAFT-POMELO-TREE":["https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Pomelo_seedling.jpg/250px-Pomelo_seedling.jpg","https://commons.wikimedia.org/wiki/File:Pomelo_seedling.jpg","Davidals","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0/"],"DRAFT-AVOCADO":["https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Persea_americana_seedling_%28sprout_and_first_leaves%29.jpg/330px-Persea_americana_seedling_%28sprout_and_first_leaves%29.jpg","https://commons.wikimedia.org/wiki/File:Persea_americana_seedling_(sprout_and_first_leaves).jpg","Eiku","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0/"]}
+{
+  "DRAFT-PAPAYA-SEEDLING": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Carica_papaya_seedlings.jpg/330px-Carica_papaya_seedlings.jpg",
+    "https://commons.wikimedia.org/wiki/File:Carica_papaya_seedlings.jpg",
+    "Ksd5",
+    "CC0",
+    "https://creativecommons.org/publicdomain/zero/1.0/"
+  ],
+  "DRAFT-CASHEW-TREE": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Cashew_newly_grafted_seedlings.jpg/250px-Cashew_newly_grafted_seedlings.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cashew_newly_grafted_seedlings.jpg",
+    "Porto Neto",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-RUBBER-TREE": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Sprouting_rubber_tree_seed.jpg/250px-Sprouting_rubber_tree_seed.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sprouting_rubber_tree_seed.jpg",
+    "Azreey",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-TURMERIC": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Curcumae1.JPG/330px-Curcumae1.JPG",
+    "https://commons.wikimedia.org/wiki/File:Curcumae1.JPG",
+    "Maša Sinreih in Valentina Vivod",
+    "CC BY-SA 3.0",
+    "https://creativecommons.org/licenses/by-sa/3.0/"
+  ],
+  "DRAFT-MANGO-TREE": [
+    "https://upload.wikimedia.org/wikipedia/commons/1/1b/Mango_indica_seedling_D150722.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mango_indica_seedling_D150722.jpg",
+    "Tangopaso",
+    "Public domain",
+    "https://creativecommons.org/publicdomain/mark/1.0/"
+  ],
+  "DRAFT-BANANA-SUCKER": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Young_Banana_plant.jpg/250px-Young_Banana_plant.jpg",
+    "https://commons.wikimedia.org/wiki/File:Young_Banana_plant.jpg",
+    "Adesolive",
+    "CC0",
+    "https://creativecommons.org/publicdomain/zero/1.0/"
+  ],
+  "DRAFT-GUAVA-TREE": [
+    "https://upload.wikimedia.org/wikipedia/commons/1/14/Common_guava_seedling%2C_14_months.jpg",
+    "https://commons.wikimedia.org/wiki/File:Common_guava_seedling,_14_months.jpg",
+    "Davidals",
+    "CC BY-SA 3.0",
+    "https://creativecommons.org/licenses/by-sa/3.0/"
+  ],
+  "DRAFT-JACKFRUIT-TREE": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Image_of_jackfruit_seedling_2.jpg/330px-Image_of_jackfruit_seedling_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Image_of_jackfruit_seedling_2.jpg",
+    "Sk.Faruk Ahmed",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-COCONUT-SEEDLING": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Coconut_sprouting.jpg/250px-Coconut_sprouting.jpg",
+    "https://commons.wikimedia.org/wiki/File:Coconut_sprouting.jpg",
+    "Pallavi Dessai",
+    "CC0",
+    "https://creativecommons.org/publicdomain/zero/1.0/"
+  ],
+  "DRAFT-POMELO-TREE": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Pomelo_seedling.jpg/250px-Pomelo_seedling.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pomelo_seedling.jpg",
+    "Davidals",
+    "CC BY-SA 3.0",
+    "https://creativecommons.org/licenses/by-sa/3.0/"
+  ],
+  "DRAFT-AVOCADO": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Persea_americana_seedling_%28sprout_and_first_leaves%29.jpg/330px-Persea_americana_seedling_%28sprout_and_first_leaves%29.jpg",
+    "https://commons.wikimedia.org/wiki/File:Persea_americana_seedling_(sprout_and_first_leaves).jpg",
+    "Eiku",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-LEGHORN": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Leghorn_Rooster_Crowing.jpg/250px-Leghorn_Rooster_Crowing.jpg",
+    "https://commons.wikimedia.org/wiki/File:Leghorn_Rooster_Crowing.jpg",
+    "Aditya - ChiChi",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-RHODE-ISLAND-RED": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Rhode_Island_Red.jpg/330px-Rhode_Island_Red.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rhode_Island_Red.jpg",
+    "Sherool",
+    "Public domain",
+    "https://creativecommons.org/publicdomain/mark/1.0/"
+  ],
+  "DRAFT-PLYMOUTH-ROCK": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Plymouth_Rock_chicken.jpg/330px-Plymouth_Rock_chicken.jpg",
+    "https://commons.wikimedia.org/wiki/File:Plymouth_Rock_chicken.jpg",
+    "Bramans",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-KHAKI-CAMPBELL": [
+    "https://upload.wikimedia.org/wikipedia/commons/8/81/Khaki.Campbells.jpg",
+    "https://commons.wikimedia.org/wiki/File:Khaki.Campbells.jpg",
+    "Oztronix",
+    "Public domain",
+    "https://creativecommons.org/publicdomain/mark/1.0/"
+  ],
+  "DRAFT-ROUEN-DUCK": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Rouen_Duck.jpg/250px-Rouen_Duck.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rouen_Duck.jpg",
+    "Ayyuha Sideeq",
+    "CC0",
+    "https://creativecommons.org/publicdomain/zero/1.0/"
+  ],
+  "DRAFT-INDIAN-RUNNER": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Indian_Runner_ducks.jpg/330px-Indian_Runner_ducks.jpg",
+    "https://commons.wikimedia.org/wiki/File:Indian_Runner_ducks.jpg",
+    "Oleg Yunakov",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-HOLSTEIN": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Holstein_COW.jpg/330px-Holstein_COW.jpg",
+    "https://commons.wikimedia.org/wiki/File:Holstein_COW.jpg",
+    "Vkraja",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-JERSEY-COW": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Jersey_cow.jpg/250px-Jersey_cow.jpg",
+    "https://commons.wikimedia.org/wiki/File:Jersey_cow.jpg",
+    "Pranit Anil Kamble",
+    "CC0",
+    "https://creativecommons.org/publicdomain/zero/1.0/"
+  ],
+  "DRAFT-PEKIN-DUCK": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Pekin_Ducks.jpg/330px-Pekin_Ducks.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pekin_Ducks.jpg",
+    "Katie Chodil",
+    "CC BY 2.0",
+    "https://creativecommons.org/licenses/by/2.0/"
+  ],
+  "DRAFT-MUSCOVY-DUCK": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Muscovy_ducks.jpg/330px-Muscovy_ducks.jpg",
+    "https://commons.wikimedia.org/wiki/File:Muscovy_ducks.jpg",
+    "Unnerving duck",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-SUSSEX": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Light_Sussex_Chicken.JPG/330px-Light_Sussex_Chicken.JPG",
+    "https://commons.wikimedia.org/wiki/File:Light_Sussex_Chicken.JPG",
+    "Officially_Mr_X",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-SAANEN-GOAT": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Saanen_goats.jpg/330px-Saanen_goats.jpg",
+    "https://commons.wikimedia.org/wiki/File:Saanen_goats.jpg",
+    "Oleg Yunakov",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-BRAHMAN": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Brahman_Thai_cow.jpg/330px-Brahman_Thai_cow.jpg",
+    "https://commons.wikimedia.org/wiki/File:Brahman_Thai_cow.jpg",
+    "PumpkinSky",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-ANGUS": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Black_angus_cattle.jpg/330px-Black_angus_cattle.jpg",
+    "https://commons.wikimedia.org/wiki/File:Black_angus_cattle.jpg",
+    "Wikideas1",
+    "CC0",
+    "https://creativecommons.org/publicdomain/zero/1.0/"
+  ],
+  "DRAFT-TEXEL-SHEEP": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Texel_sheep_-.jpg/330px-Texel_sheep_-.jpg",
+    "https://commons.wikimedia.org/wiki/File:Texel_sheep_-.jpg",
+    "Elekes Andor",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-SUPPLY-HAND-TROWEL": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Dirt_on_garden_trowel_1.jpg/330px-Dirt_on_garden_trowel_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dirt_on_garden_trowel_1.jpg",
+    "PumpkinSky",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-SUPPLY-LEAF-RAKE": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Fan-shaped_leaf_rake.jpg/330px-Fan-shaped_leaf_rake.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fan-shaped_leaf_rake.jpg",
+    "Henry Tseng",
+    "CC BY 2.0",
+    "https://creativecommons.org/licenses/by/2.0/"
+  ],
+  "DRAFT-SUPPLY-BOW-RAKE": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/SoilRake.jpg/330px-SoilRake.jpg",
+    "https://commons.wikimedia.org/wiki/File:SoilRake.jpg",
+    "Albert Cahalan",
+    "Public domain",
+    "https://creativecommons.org/publicdomain/mark/1.0/"
+  ],
+  "DRAFT-SUPPLY-WHEELBARROW": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Wheelbarrow_1.jpg/330px-Wheelbarrow_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Wheelbarrow_1.jpg",
+    "Si Griffiths",
+    "CC BY-SA 3.0",
+    "https://creativecommons.org/licenses/by-sa/3.0/"
+  ],
+  "DRAFT-SUPPLY-GARDEN-GLOVES": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Gants_jardinage.jpg/330px-Gants_jardinage.jpg",
+    "https://commons.wikimedia.org/wiki/File:Gants_jardinage.jpg",
+    "Arn",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "DRAFT-SUPPLY-SEED-DIBBER": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/SmallDibber.JPG/330px-SmallDibber.JPG",
+    "https://commons.wikimedia.org/wiki/File:SmallDibber.JPG",
+    "Simon Speed",
+    "Public domain",
+    "https://creativecommons.org/publicdomain/mark/1.0/"
+  ],
+  "DRAFT-SUPPLY-SOIL-SIEVE": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Sieve_lg.jpg/250px-Sieve_lg.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sieve_lg.jpg",
+    "Pacificpavingstone",
+    "CC BY-SA 3.0",
+    "https://creativecommons.org/licenses/by-sa/3.0/"
+  ],
+  "DRAFT-SUPPLY-GARDEN-HOSE": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Garden_hose.jpg/330px-Garden_hose.jpg",
+    "https://commons.wikimedia.org/wiki/File:Garden_hose.jpg",
+    "Nandhp",
+    "CC BY-SA 3.0",
+    "https://creativecommons.org/licenses/by-sa/3.0/"
+  ],
+  "DRAFT-SUPPLY-HOSE-REEL": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Schlauchwagen_schwer_vierrad.jpg/250px-Schlauchwagen_schwer_vierrad.jpg",
+    "https://commons.wikimedia.org/wiki/File:Schlauchwagen_schwer_vierrad.jpg",
+    "Archivux",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-SUPPLY-HOSE-NOZZLE": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Garden_hose_nozzle.jpg/330px-Garden_hose_nozzle.jpg",
+    "https://commons.wikimedia.org/wiki/File:Garden_hose_nozzle.jpg",
+    "Ivan Radic",
+    "CC BY 2.0",
+    "https://creativecommons.org/licenses/by/2.0/"
+  ],
+  "DRAFT-SUPPLY-RAIN-GAUGE": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Rain-Gauge-8777.jpg/330px-Rain-Gauge-8777.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rain-Gauge-8777.jpg",
+    "Loadmaster (David R. Tribble)",
+    "CC BY-SA 3.0",
+    "https://creativecommons.org/licenses/by-sa/3.0/"
+  ],
+  "DRAFT-SUPPLY-OSCILLATING-SPRINKLER": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Oscillating_Sprinkler.jpg/250px-Oscillating_Sprinkler.jpg",
+    "https://commons.wikimedia.org/wiki/File:Oscillating_Sprinkler.jpg",
+    "steve p2008",
+    "CC BY 2.0",
+    "https://creativecommons.org/licenses/by/2.0/"
+  ],
+  "DRAFT-SUPPLY-SEEDLING-TRAY": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Pro_tray_plants.jpg/330px-Pro_tray_plants.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pro_tray_plants.jpg",
+    "Pradeepmano",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-SUPPLY-HOE": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Gardening_process_with_tools_in_a_backyard_closeup.jpg/330px-Gardening_process_with_tools_in_a_backyard_closeup.jpg",
+    "https://commons.wikimedia.org/wiki/File:Gardening_process_with_tools_in_a_backyard_closeup.jpg",
+    "Shixart1985",
+    "CC BY 2.0",
+    "https://creativecommons.org/licenses/by/2.0/"
+  ],
+  "DRAFT-SUPPLY-RAIN-BARREL": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/20140530-AMS-LSC-9001_-_Peoples_Garden_-_Rain_Barrel_%2815498316125%29.jpg/330px-20140530-AMS-LSC-9001_-_Peoples_Garden_-_Rain_Barrel_%2815498316125%29.jpg",
+    "https://commons.wikimedia.org/wiki/File:20140530-AMS-LSC-9001_-_Peoples_Garden_-_Rain_Barrel_%2815498316125%29.jpg",
+    "U.S. Department of Agriculture",
+    "Public domain",
+    "https://creativecommons.org/publicdomain/mark/1.0/"
+  ],
+  "DRAFT-SUPPLY-EGG-TRAY": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Fresh_eggs_carton_and_paper_egg_tray.jpg/330px-Fresh_eggs_carton_and_paper_egg_tray.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fresh_eggs_carton_and_paper_egg_tray.jpg",
+    "Peachyeung316",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-SUPPLY-POULTRY-DRINKER": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Chicken_waterer.jpg/250px-Chicken_waterer.jpg",
+    "https://commons.wikimedia.org/wiki/File:Chicken_waterer.jpg",
+    "Achiri Bitamsimli",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-SUPPLY-CATTLE-WATER-TROUGH": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Cattle_water_trough.jpg/250px-Cattle_water_trough.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cattle_water_trough.jpg",
+    "Azorbli",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-SUPPLY-SPADE": [
+    "https://upload.wikimedia.org/wikipedia/commons/7/7e/Schep.jpg",
+    "https://commons.wikimedia.org/wiki/File:Schep.jpg",
+    "Rasbak",
+    "CC BY-SA 3.0",
+    "https://creativecommons.org/licenses/by-sa/3.0/"
+  ],
+  "DRAFT-SUPPLY-GARDEN-FORK": [
+    "https://upload.wikimedia.org/wikipedia/commons/1/17/Jardinage_petits_outils.jpg",
+    "https://commons.wikimedia.org/wiki/File:Jardinage_petits_outils.jpg",
+    "Myrabella",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-SUPPLY-DRIP-EMITTER": [
+    "https://upload.wikimedia.org/wikipedia/commons/5/53/Drip_Emitters.JPG",
+    "https://commons.wikimedia.org/wiki/File:Drip_Emitters.JPG",
+    "Qmmckenna",
+    "CC BY-SA 3.0",
+    "https://creativecommons.org/licenses/by-sa/3.0/"
+  ],
+  "DRAFT-SEED-OKRA": [
+    "https://upload.wikimedia.org/wikipedia/commons/8/80/Abelmoschus_esculentus_%28L.%29_Moench%3B_seeds.JPG",
+    "https://commons.wikimedia.org/wiki/File:Abelmoschus_esculentus_%28L.%29_Moench%3B_seeds.JPG",
+    "Planteur",
+    "CC BY-SA 3.0",
+    "https://creativecommons.org/licenses/by-sa/3.0/"
+  ],
+  "DRAFT-SEED-WATER-SPINACH": [
+    "https://upload.wikimedia.org/wikipedia/commons/3/3d/Ipomoea_aquatica_%28water_spinach%29%2C_seeds_%28SaatPilot%29.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ipomoea_aquatica_%28water_spinach%29%2C_seeds_%28SaatPilot%29.jpg",
+    "Steffen Bauer / SaatPilot",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/"
+  ]
+}
