@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
 from pymongo.errors import DuplicateKeyError
 import json
@@ -12,7 +12,7 @@ from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from api.security import require_admin
-from database.database import get_db, now_iso, serialize_doc
+from database.database import get_db, now_iso, run_in_transaction, serialize_doc
 from controllers.dashboard_controller import dashboard_page
 from controllers.demo_sales_controller import build_demo_sales
 
@@ -326,6 +326,44 @@ def publish_catalog_draft(sku: str, payload: DraftPublish):
     except DuplicateKeyError as exc:
         raise HTTPException(status_code=409, detail="Product already published") from exc
     return JSONResponse({"food": serialize_doc(doc)}, headers={"Cache-Control": "private, no-store"})
+
+
+_Count = Annotated[int, Field(ge=0, le=1000000, strict=True)]
+
+
+class DraftStockBatch(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    final_stock: _Count
+    prior_stock: dict[str, _Count | None] = Field(min_length=1, max_length=343)
+    confirm_stock: Literal[True]
+
+
+@router.post("/api/admin/catalog-drafts/stock-batch", dependencies=[Depends(require_admin)])
+def draft_stock_batch(payload: DraftStockBatch):
+    known = {row["sku"] for group in _catalog_groups() for row in group["items"]}
+    if not payload.prior_stock.keys() <= known:
+        raise HTTPException(status_code=422, detail="Unknown draft")
+    db = get_db()
+    changes = {sku: previous for sku, previous in payload.prior_stock.items() if previous != payload.final_stock}
+
+    def write_batch():
+        if any(db.foods.find_one({"_id": _DRAFT_PRODUCT_PREFIX + sku}) for sku in payload.prior_stock):
+            raise HTTPException(status_code=409, detail="A draft was published since the preview")
+        keys = [_DRAFT_SETTINGS_PREFIX + sku for sku in payload.prior_stock]
+        before = {row["_id"]: row.get("stock_on_hand") for row in db.settings.find({"_id": {"$in": keys}})}
+        if any(before.get(_DRAFT_SETTINGS_PREFIX + sku) != previous for sku, previous in payload.prior_stock.items()):
+            raise HTTPException(status_code=409, detail="Draft stock changed since the preview")
+        for sku in changes:
+            db.settings.update_one({"_id": _DRAFT_SETTINGS_PREFIX + sku},
+                                   {"$set": {"stock_on_hand": payload.final_stock}}, upsert=True)
+        after = {row["_id"]: row.get("stock_on_hand") for row in db.settings.find({"_id": {"$in": keys}})}
+        if any(after.get(key) != payload.final_stock for key in keys):
+            raise HTTPException(status_code=500, detail="Could not verify saved draft stock")
+
+    run_in_transaction(write_batch)
+    return JSONResponse({"drafts_verified": len(payload.prior_stock), "changed": len(changes),
+                         "stock_on_hand": payload.final_stock},
+                        headers={"Cache-Control": "private, no-store"})
 
 
 @router.get("/dashboard/foods/insert", response_class=HTMLResponse)

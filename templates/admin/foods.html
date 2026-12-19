@@ -102,6 +102,15 @@
             </header>
             <section class="dashboard-section active" data-product-page="hub">
                 <section id="foodStatsGrid" class="product-kpi-grid"></section>
+                <details id="bulk-stock" hidden class="section-note" style="margin:12px;padding:12px;border:1px solid #d5e4e0;border-radius:10px">
+                    <summary>កំណត់ស្តុកពិតគ្រប់មុខព្រាង</summary>
+                    <p>ដាក់ចំនួនដែលបានរាប់ពិត។ មិនប្ដូរតម្លៃ ទំនិញចាស់ ឬបើកលក់ទេ។</p>
+                    <label>ចំនួនចុងក្រោយក្នុងមួយមុខ <input id="stock-batch-value" type="number" inputmode="numeric" min="0" step="1" max="1000000"></label>
+                    <button type="button" class="status-btn secondary" id="stock-batch-review">ពិនិត្យស្តុកចាស់ និងចំនួនថ្មី</button>
+                    <p id="stock-batch-message" role="status"></p>
+                    <ul id="stock-batch-rows" style="max-height:18rem;overflow:auto"></ul>
+                    <button type="button" class="status-btn" id="stock-batch-save" disabled>រក្សាទុកស្តុកព្រាង</button>
+                </details>
                 <details id="bulk-drafts" hidden class="section-note" style="margin:12px;padding:12px;border:1px solid #d5e4e0;border-radius:10px">
                     <summary>បើកលក់ទំនិញជាក្រុម (CSV)</summary>
                     <p>ទាញបញ្ជីព្រាង រួចបំពេញ price_usd (ដុល្លារ), stock (ស្តុកពិត), category_id និង unit។ មិនប្ដូរ SKU ឬឈ្មោះជួរឈរ។</p>
@@ -263,6 +272,53 @@
         el("bulk-review").replaceChildren(...errors.map(name=>{const item=document.createElement("li");item.textContent="មិនអាចបើកលក់៖ "+name;return item;}));
         note.textContent="បានបើកលក់ "+saved+" មុខ។ មិនបានបើក "+errors.length+" មុខ។ ផ្ទុកទំព័រឡើងវិញដើម្បីមើលបញ្ជីថ្មី។";
         file.disabled=false; locked=false;
+    });
+})();
+</script>
+<script>
+(() => {
+    const box=document.getElementById("bulk-stock");
+    if (!box || normalizeRole(state.user?.role_name)!=="admin") return;
+    box.hidden=false;
+    const qty=document.getElementById("stock-batch-value");
+    const save=document.getElementById("stock-batch-save");
+    const review=document.getElementById("stock-batch-review");
+    const note=document.getElementById("stock-batch-message");
+    const list=document.getElementById("stock-batch-rows");
+    let pending=null, busy=false;
+    qty.addEventListener("input",()=>{pending=null;save.disabled=true;list.replaceChildren();note.textContent="";});
+    review.addEventListener("click",async()=>{
+        if(busy) return;
+        pending=null;save.disabled=true;list.replaceChildren();
+        const n=qty.valueAsNumber;
+        if(!Number.isInteger(n)||n<0||n>1000000){note.textContent="សូមបញ្ចូលចំនួនស្តុកពិតជាលេខគត់។";return;}
+        busy=true;
+        try{
+            const data=await api("/admin/catalog-drafts",{cache:"no-store"});
+            if(qty.valueAsNumber!==n)return;
+            const items=data.groups.flatMap(g=>g.items);
+            if(!items.length){note.textContent="មិនមានមុខព្រាងសល់ទេ។";return;}
+            pending={final_stock:n,prior_stock:Object.fromEntries(items.map(item=>[item.sku,item.stock_on_hand??null])),confirm_stock:true};
+            list.replaceChildren(...items.map(item=>{
+                const li=document.createElement("li");
+                li.textContent=item.name+"៖ "+(item.stock_on_hand??"មិនទាន់កំណត់")+" → "+n;
+                return li;
+            }));
+            note.textContent=items.length+" មុខព្រាង × "+n+" ក្នុងមួយមុខ = "+(n*items.length)+" ឯកតា។";
+            save.disabled=false;
+        }catch{note.textContent="ពិនិត្យស្តុកចាស់មិនបាន។ សូមចូល Admin ហើយសាកម្ដងទៀត។";}
+        finally{busy=false;}
+    });
+    save.addEventListener("click",async()=>{
+        if(!pending||busy||!window.confirm("បញ្ជាក់ថាបានរាប់ស្តុកពិត ហើយរក្សាទុកចំនួននេះលើមុខព្រាងទាំងអស់ខាងលើ?"))return;
+        const request=pending;pending=null;busy=true;qty.disabled=save.disabled=review.disabled=true;
+        try{
+            const result=await api("/admin/catalog-drafts/stock-batch",{method:"POST",body:JSON.stringify(request)});
+            note.textContent="បានផ្ទៀងផ្ទាត់ "+result.drafts_verified+" មុខ · ស្តុក "+result.stock_on_hand+" ក្នុងមួយមុខ។ មិនទាន់បើកលក់។";
+            list.replaceChildren();
+            if(typeof refreshProductPageFromServer==="function")await refreshProductPageFromServer();
+        }catch{note.textContent="រក្សាទុកមិនបាន។ សូមពិនិត្យស្តុកឡើងវិញ មុនសាកម្ដងទៀត។";}
+        finally{busy=false;qty.disabled=review.disabled=false;}
     });
 })();
 </script>
