@@ -59,3 +59,21 @@ def render_catalog_preview(active_foods=(), *, include_reference_photos=False):
         blocks.append(f"<details{opened}><summary>{html.escape(label)} <span>{len(cards)} មុខ</span></summary><ul>{''.join(cards)}</ul></details>")
     page = (CUSTOMER_TEMPLATES_DIR / "catalog-preview.html").read_text(encoding="utf-8")
     return page.replace("{{TOTAL}}", str(total + count)).replace("{{ACTIVE_COUNT}}", str(count)).replace("{{DRAFT_COUNT}}", str(total)).replace("{{GROUPS}}", "".join(blocks))
+
+
+
+def preview_grid_products(active_ids):
+    """Only publish browse fields; never copy Admin inventory or pricing."""
+    photos = json.loads((DATA / "reference_photos.json").read_text(encoding="utf-8"))
+    categories = {"seeds": "agri_seed", "plants": "agri_plants", "animals": "agri_live",
+                  "fertilizers": "agri_fert_pest", "supplies": "agri_supplies"}
+    products = []
+    for group, _ in GROUPS:
+        for row in json.loads((DATA / f"{group}.json").read_text(encoding="utf-8")):
+            live_id = "AG-" + row["sku"]
+            if live_id in active_ids or row.get("status") != "draft" or row.get("checkout_enabled") is not False:
+                continue
+            products.append({"name": row["name"], "subgroup": row["subgroup"],
+                             "group": categories[group], "category": row["category_id"],
+                             "photo": photos.get(row["sku"])})
+    return products
