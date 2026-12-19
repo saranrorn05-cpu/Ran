@@ -637,12 +637,13 @@
         }
 
         let openedRequestedGuide = false;
-        function presentGuides(remote = [], openRequested = false) {
+        function presentGuides(remote = [], openRequested = false, archivedIds = []) {
             const byId = new Map(window.storeGuideLessons.map(lesson => [lesson.id, lesson]));
             for (const guide of remote) {
                 const id = String(guide.id || guide._id || "");
                 if (id) byId.set(id, { ...byId.get(id), ...guide });
             }
+            for (const id of archivedIds) byId.delete(String(id));
             allGuides = Array.from(byId.values()).sort((a, b) =>
                 Number(!String(a.id || a._id).startsWith('guide_')) - Number(!String(b.id || b._id).startsWith('guide_')));
             document.getElementById('guideCatalogCount').textContent = allGuides.length + ' មេរៀន';
@@ -659,7 +660,7 @@
                 const res = await fetch('/api/guides');
                 const data = await res.json();
                 if (data.success && Array.isArray(data.guides)) {
-                    presentGuides(data.guides, true);
+                    presentGuides(data.guides, true, data.archived_ids || []);
                 } else {
                     presentGuides([], true);
                 }

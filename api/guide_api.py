@@ -46,7 +46,12 @@ def list_guides(
         ]
 
     rows = list(db.guides.find(query).sort("created_at", DESCENDING))
-    return {"success": True, "guides": [_guide_preview(row) for row in serialize_docs(rows)]}
+    archived_ids = [str(row["_id"]) for row in db.guides.find({"status": "Archived"})]
+    return {
+        "success": True,
+        "guides": [_guide_preview(row) for row in serialize_docs(rows) if row.get("status") != "Archived"],
+        "archived_ids": archived_ids,
+    }
 
 
 class GuideVideoEdit(BaseModel):
@@ -60,7 +65,7 @@ class GuideVideoEdit(BaseModel):
 
 
 def _guide_preview(doc: dict[str, Any]) -> dict[str, Any]:
-    return {key: value for key, value in doc.items() if key != "video"}
+    return {key: value for key, value in doc.items() if key not in {"video", "status_before_archive"}}
 
 
 def _youtube_id(raw: str) -> str:
@@ -99,10 +104,68 @@ def list_video_editor_lessons() -> dict[str, Any]:
         lessons[guide_id] = {**lessons.get(guide_id, {}), **doc}
     return {"guides": [
         {"id": key, **{field: value.get(field) for field in (
-            "title", "video", "summary", "content", "category_type", "tags", "care_guidelines"
+            "title", "video", "summary", "content", "category_type", "tags", "care_guidelines", "status"
         )}}
         for key, value in lessons.items()
     ]}
+
+
+class GuideAdminCreate(GuideVideoEdit):
+    title: str = Field(min_length=1, max_length=250)
+    content: str = Field(min_length=1, max_length=30000)
+    category_type: str = Field(pattern=r"^(ដំណាំ|សត្វ)$")
+
+
+class GuideVisibility(BaseModel):
+    archived: bool
+
+
+@guides_router.post("/admin/video-editor", status_code=201)
+def create_video_editor_lesson(
+    payload: GuideAdminCreate, admin: dict[str, Any] = Depends(require_admin),
+) -> dict[str, Any]:
+    title, content = payload.title.strip(), payload.content.strip()
+    if not title or not content:
+        raise HTTPException(status_code=422, detail="A lesson needs a title and content")
+    url = (payload.youtube_url or "").strip()
+    video = {"id": _youtube_id(url), "title": title} if url else {}
+    now = now_iso()
+    doc = {
+        "_id": generate_object_id(), "title": title, "content": content,
+        "category_type": payload.category_type, "summary": (payload.summary or "").strip(),
+        "tags": payload.tags or [], "care_guidelines": payload.care_guidelines or [],
+        "video": video, "status": "Published",
+        "author_id": str(admin.get("id") or admin.get("_id") or ""),
+        "author_name": admin.get("full_name") or admin.get("name") or "Admin",
+        "created_at": now, "updated_at": now,
+    }
+    get_db().guides.insert_one(doc)
+    return {"success": True, "lesson": serialize_doc(doc)}
+
+
+@guides_router.patch("/admin/video-editor/{guide_id}/visibility", dependencies=[Depends(require_admin)])
+def set_video_editor_visibility(guide_id: str, payload: GuideVisibility) -> dict[str, Any]:
+    guides = get_db().guides
+    query = _guide_id_query(guide_id)
+    existing = guides.find_one(query)
+    bundled = _bundled_lessons().get(guide_id)
+    if not existing and not bundled:
+        raise HTTPException(status_code=404, detail="Guide not found")
+    if existing and (existing.get("status") == "Archived") == payload.archived:
+        return {"success": True, "status": existing.get("status")}
+    status = "Archived" if payload.archived else (existing or {}).get("status_before_archive", "Published")
+    updates = {"status": status, "updated_at": now_iso()}
+    if payload.archived:
+        updates["status_before_archive"] = (existing or bundled).get("status") or "Published"
+    if existing:
+        guides.update_one(query, {"$set": updates})
+    else:
+        initial = {key: value for key, value in bundled.items() if key != "id"}
+        try:
+            guides.insert_one({**initial, **updates, "_id": guide_id, "created_at": now_iso()})
+        except DuplicateKeyError:
+            raise HTTPException(status_code=409, detail="Lesson changed; refresh and try again")
+    return {"success": True, "status": status}
 
 
 @guides_router.put("/{guide_id}/video", dependencies=[Depends(require_admin)])
@@ -148,7 +211,7 @@ def view_guide_video(guide_id: str) -> dict[str, Any]:
 def get_guide(guide_id: str) -> dict[str, Any]:
     db = get_db()
     guide = db.guides.find_one(_guide_id_query(guide_id))
-    if not guide:
+    if not guide or guide.get("status") == "Archived":
         raise HTTPException(status_code=404, detail="Guide not found")
     return {"success": True, "guide": _guide_preview(serialize_doc(guide))}
 

@@ -1506,6 +1506,7 @@ async function loadMenu() {
         const id = String(lesson.id || lesson._id || "");
         if (id) lessonMap.set(id, { ...lessonMap.get(id), ...lesson });
     }
+    for (const id of guidesRes.value?.archived_ids || []) lessonMap.delete(String(id));
     state.guides = Array.from(lessonMap.values());
     if (state.catalogError) console.error("Store catalog unavailable", categories.reason || foods.reason);
 

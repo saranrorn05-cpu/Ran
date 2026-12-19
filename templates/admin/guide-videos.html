@@ -11,17 +11,24 @@ main{max-width:44rem;margin:2rem auto;padding:0 1rem}h1{font-size:1.6rem;margin:
 form{display:grid;gap:.8rem;background:white;padding:clamp(1rem,4vw,2rem);border:1px solid #cbd5e1;border-radius:1rem}
 select,input,textarea,button{min-height:44px;padding:.55rem .75rem;font:inherit;border:1px solid #64748b;border-radius:.5rem;width:100%}
 button{background:#07523e;color:white;font-weight:700;border:0;cursor:pointer}button:disabled{opacity:.65;cursor:default}
-a{color:#07523e}#status{min-height:2rem}#status[data-error=true]{color:#991b1b}
+.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.55rem;margin:.75rem 0}.danger{background:#991b1b}.secondary{background:#334155}a{color:#07523e}#status{min-height:2rem}#status[data-error=true]{color:#991b1b}
 </style>
-<script src="/static/js/dashboard/guide-videos.js" defer></script>
+<script src="/static/js/dashboard/guide-videos.js?v=manage-lessons-1" defer></script>
 </head>
 <body>
 <main>
 <a href="/dashboard">ត្រឡប់ទៅផ្ទាំង Admin</a>
-<h1>កែព័ត៌មានមេរៀន</h1>
-<p>ជ្រើសមេរៀនដែលចង់កែ។ បន្ទាប់មកចុចរក្សាទុក ដើម្បីឲ្យអ្នកអានឃើញការកែថ្មី។</p>
+<h1>គ្រប់គ្រងមេរៀន និងវីដេអូ YouTube</h1>
+<section id="controls" hidden aria-label="គ្រប់គ្រងមេរៀន">
+<label for="lesson">ជ្រើសមេរៀន</label><select id="lesson"></select>
+<div class="actions">
+<button type="button" id="add">+ បន្ថែមមេរៀន</button>
+<button type="button" id="edit" class="secondary">កែប្រែ</button>
+<button type="button" id="visibility" class="danger">ដកមេរៀន</button>
+</div>
+</section>
 <form id="editor" hidden>
-<label for="lesson">មេរៀន</label><select id="lesson" required></select>
+<h2 id="editorTitle">កែប្រែមេរៀន</h2>
 <label for="title">ចំណងជើង</label><input id="title" maxlength="250" required>
 <label for="category">ប្រភេទ</label><select id="category"><option>ដំណាំ</option><option>សត្វ</option></select>
 <label for="summary">សេចក្តីសង្ខេប</label><textarea id="summary" maxlength="2000" rows="3"></textarea>
@@ -31,7 +38,11 @@ a{color:#07523e}#status{min-height:2rem}#status[data-error=true]{color:#991b1b}
 <label for="youtube">តំណវីដេអូ YouTube</label>
 <input id="youtube" type="url" inputmode="url" maxlength="2048" placeholder="https://www.youtube.com/watch?v=…">
 <a id="current" hidden target="_blank" rel="noopener noreferrer">បើកវីដេអូបច្ចុប្បន្ន</a>
+<button id="clearVideo" type="button" class="secondary">សម្អាតតំណ YouTube</button>
+<div class="actions">
 <button id="save" type="submit">រក្សាទុកមេរៀន</button>
+<button id="cancel" type="button" class="secondary">បោះបង់</button>
+</div>
 </form>
 <p id="status" role="status" aria-live="polite"></p>
 <p><a id="preview" href="/guides.html">ទៅទំព័រមេរៀន</a></p>
