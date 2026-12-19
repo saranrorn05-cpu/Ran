@@ -520,10 +520,14 @@ def _admin_setup_closed():
 def _admin_account_can_enroll(user: dict[str, Any] | None) -> bool:
     if not user:
         return True
-    # Do not overwrite a staff, manager or admin login, or an email/password customer.
+    # Only the designated verified owner can adopt an existing active customer account.
     return (str(user.get("status") or "Active").strip().lower() == "active"
-            and str(user.get("role_name") or "").strip().lower() == "customer"
-            and not user.get("password"))
+            and str(user.get("role_name") or "").strip().lower() == "customer")
+
+
+def _admin_setup_csrf(request: Request) -> str:
+    return hmac.new(AUTH_SECRET.encode("utf-8"), ("kc-admin-form:" +
+                    request.cookies.get(_ADMIN_SETUP_COOKIE, "")).encode(), hashlib.sha256).hexdigest()
 
 
 @router.get("/admin-setup", response_class=HTMLResponse)
@@ -541,32 +545,47 @@ def admin_setup_form(request: Request):
         return _admin_setup_closed()
     notice = ('<p>គណនី Customer នេះនឹងប្ដូរទៅ Admin។ ទិន្នន័យចាស់នៅដដែល '
               'ប៉ុន្តែបន្ទាប់មកត្រូវចូលជា Admin ដោយពាក្យសម្ងាត់របស់ហាង។</p>') if user else ''
+    existing = bool(user and user.get("password"))
+    fields = ('<label>ពាក្យសម្ងាត់ហាងដែលបងប្រើស្រាប់'
+              '<input name="current_password" type="password" autocomplete="current-password" required></label>') if existing else ''
+    required = '' if existing else ' required'
+    new_note = ' (ទុកទទេបើចង់រក្សាពាក្យសម្ងាត់ដែលប្រើស្រាប់)' if existing else ''
     return _admin_setup_page(
         '<p>Gmail បានផ្ទៀងផ្ទាត់៖ <strong>' + escape(email) + '</strong></p>' + notice +
-        '<p>បង្កើតពាក្យសម្ងាត់ថ្មីសម្រាប់ហាង។ កុំប្រើពាក្យសម្ងាត់ Gmail។</p>'
-        '<form method="post"><label>ពាក្យសម្ងាត់ថ្មី (យ៉ាងតិច 12 តួអក្សរ)'
-        '<input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></label>'
-        '<label>វាយពាក្យសម្ងាត់ម្តងទៀត<input name="confirm" type="password" autocomplete="new-password" required></label>'
-        '<button type="submit">កំណត់ពាក្យសម្ងាត់ Admin</button></form>'
+        '<p>កុំប្រើពាក្យសម្ងាត់ Gmail នៅទីនេះ។</p><form method="post">'
+        '<input type="hidden" name="csrf" value="' + _admin_setup_csrf(request) + '">' + fields +
+        '<label>ពាក្យសម្ងាត់ហាងថ្មី (យ៉ាងតិច 12 តួអក្សរ)' + new_note +
+        '<input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128"' + required + '></label>'
+        '<label>វាយពាក្យសម្ងាត់ថ្មីម្តងទៀត<input name="confirm" type="password" autocomplete="new-password"' + required + '></label>'
+        '<button type="submit">បើកសិទ្ធិ Admin</button></form>'
     )
 
 
 @router.post("/admin-setup")
-def complete_admin_setup(request: Request, password: str = Form(...), confirm: str = Form(...)):
+def complete_admin_setup(request: Request, password: str = Form(""), confirm: str = Form(""),
+                         current_password: str = Form(""), csrf: str = Form("")):
     origin = urlsplit(_get_google_redirect_uri(request))
-    if request.headers.get("origin") != f"{origin.scheme}://{origin.netloc}":
+    if request.headers.get("origin") not in (None, "null", f"{origin.scheme}://{origin.netloc}"):
         return _admin_setup_closed()
     email = _admin_enrollment_email(request)
-    if not email:
+    if not email or not csrf.isascii() or not hmac.compare_digest(csrf, _admin_setup_csrf(request)):
         return _admin_setup_closed()
-    if not 12 <= len(password) <= 128 or password != confirm:
-        return _admin_setup_page('<p>ពាក្យសម្ងាត់មិនដូចគ្នា ឬខ្លីពេក។</p><a href="' + _ADMIN_SETUP_PATH + '">សាកម្ដងទៀត</a>', 400)
     db = get_db()
     user = db.users.find_one({"email": email})
     if not _admin_account_can_enroll(user):
         return _admin_setup_closed()
+    old_hash = str(user.get("password") or "") if user else ""
+    retry = '<p><a href="' + _ADMIN_SETUP_PATH + '">ត្រឡប់មកផ្ទាំងរៀបចំ Admin</a></p>'
+    if old_hash and (len(current_password) > 128 or not verify_password(current_password, old_hash)):
+        return _admin_setup_page('<p>ពាក្យសម្ងាត់ហាងដែលប្រើស្រាប់មិនត្រឹមត្រូវទេ។</p>' + retry, 400)
+    if not password and not confirm and old_hash and len(current_password) >= 12:
+        new_hash = old_hash
+    elif 12 <= len(password) <= 128 and password == confirm:
+        new_hash = hash_password(password)
+    else:
+        return _admin_setup_page('<p>សូមប្រើពាក្យសម្ងាត់ហាងយ៉ាងតិច 12 តួអក្សរ ហើយវាយបញ្ជាក់ឲ្យដូចគ្នា។</p>' + retry, 400)
     now = now_iso()
-    changes = {"password": hash_password(password), "role_name": "Admin", "updated_at": now,
+    changes = {"password": new_hash, "role_name": "Admin", "updated_at": now,
                "session_version": secrets.token_urlsafe(24)}
     if user:
         # Keep the existing customer identity and records if the verified owner adopts that account.
