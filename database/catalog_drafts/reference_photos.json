@@ -1748,5 +1748,19 @@
     "George W. Oliver / USDA (1911), photo of grafted seedling",
     "Public domain",
     "https://creativecommons.org/publicdomain/mark/1.0/"
+  ],
+  "DRAFT-SALAK": [
+    "/static/images/catalog-references/salak-kelapa.jpg",
+    "https://www.researchgate.net/publication/333949051_Distribution_of_Salacca_zalacca_%27Kelapa%27",
+    "Pudji Widodo (2019), Fig. 2c, cropped",
+    "CC BY",
+    "https://www.researchgate.net/publication/333949051_Distribution_of_Salacca_zalacca_%27Kelapa%27"
+  ],
+  "DRAFT-AMBARELLA": [
+    "/static/images/catalog-references/ambarella-seedling.jpg",
+    "https://ojs.ceres.ufv.br/ceres/article/view/7863",
+    "Pedro H. Magalhães de Souza et al., Fig. 1E, cropped",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/"
   ]
 }
