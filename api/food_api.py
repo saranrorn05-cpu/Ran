@@ -147,6 +147,27 @@ def delete_category(category_id: str) -> dict[str, Any]:
     return {"success": True}
 
 
+def _show_cashew_reference(row: dict[str, Any]) -> None:
+    """Show the credited seedling photo without changing the saved listing."""
+    if row.get("_id") != "AG-DRAFT-CASHEW-TREE" or row.get("status") != "Active":
+        return
+    placeholder = "/static/images/catalog/placeholder.svg"
+    if any(row.get(key) not in (None, "", placeholder) for key in ("image", "image_url")):
+        return
+    row["image"] = "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Cashew_newly_grafted_seedlings.jpg/250px-Cashew_newly_grafted_seedlings.jpg"
+    row["image_url"] = row["image"]
+    credit = (
+        "រូបយោងកូនស្វាយចន្ទី មិនមែនរូបស្តុកហាង។ "
+        "Cashew newly grafted seedlings.jpg — Porto Neto, CC BY-SA 4.0. "
+        "https://commons.wikimedia.org/wiki/File:Cashew_newly_grafted_seedlings.jpg "
+        "https://creativecommons.org/licenses/by-sa/4.0/"
+    )
+    for key in ("description", "detail"):
+        current = str(row.get(key) or "").strip()
+        if credit not in current:
+            row[key] = f"{current} {credit}".strip()
+
+
 @foods_router.get("")
 def list_foods(
     category_id: Optional[str] = None,
@@ -171,6 +192,7 @@ def list_foods(
         category = db.categories.find_one({"_id": row.get("category_id")}) if row.get("category_id") else None
         row["category_name"] = category["name"] if category else ""
         _food_with_default_options(row)
+        _show_cashew_reference(row)
 
     if user_id:
         past_orders = list(
