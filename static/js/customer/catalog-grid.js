@@ -14,7 +14,7 @@
         const photo = row.photo;
         const image = photo ? `<figure class="m-0">
             <img src="${escapeHtml(photo[0])}" alt="${escapeHtml(row.name)}" loading="lazy" referrerpolicy="no-referrer" class="w-full aspect-square object-cover">
-            <figcaption class="px-2 pt-1 text-[10px] text-slate-600">រូបពីប្រភពខាងក្រៅ · <a href="${escapeHtml(photo[1])}" target="_blank" rel="noopener noreferrer">${escapeHtml(photo[2])}</a> · <a href="${escapeHtml(photo[4])}" target="_blank" rel="noopener noreferrer">${escapeHtml(photo[3])}</a></figcaption></figure>` : "";
+            <figcaption class="px-2 pt-1 text-[10px] text-slate-600">រូបយោង · មិនមែនរូបស្តុកហាង · <a href="${escapeHtml(photo[1])}" target="_blank" rel="noopener noreferrer">${escapeHtml(photo[2])}</a> · <a href="${escapeHtml(photo[4])}" target="_blank" rel="noopener noreferrer">${escapeHtml(photo[3])}</a></figcaption></figure>` : "";
         return `<article class="product-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100" data-catalog-only>
             ${image}<div class="p-3"><h3 class="text-sm font-bold">${escapeHtml(row.name)}</h3>
             <p class="text-xs text-slate-600">${escapeHtml(row.subgroup)}</p>
