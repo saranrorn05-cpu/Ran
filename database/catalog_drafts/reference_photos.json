@@ -1916,5 +1916,19 @@
     "ILRI / Wondmeneh Esatu – Cambodian Skoeuy rooster, cropped from Fig. 1",
     "CC BY 4.0",
     "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "DRAFT-SUPPLY-DRIP-STAKE": [
+    "/static/images/catalog-references/drip-stake-izhamwong.jpg",
+    "https://commons.wikimedia.org/wiki/File:Polibeg_putih_fertigasi.JPG",
+    "Izhamwong – drip stake in a grow bag (cropped)",
+    "CC BY 3.0",
+    "https://creativecommons.org/licenses/by/3.0/"
+  ],
+  "DRAFT-SUPPLY-MICRO-TUBE": [
+    "/static/images/catalog-references/drip-microtube-izhamwong.jpg",
+    "https://commons.wikimedia.org/wiki/File:Polibeg_putih_fertigasi_2.JPG",
+    "Izhamwong – feeder microtubes attached to the main line (cropped)",
+    "CC BY 3.0",
+    "https://creativecommons.org/licenses/by/3.0/"
   ]
 }
