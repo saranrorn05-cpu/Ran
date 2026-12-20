@@ -509,5 +509,369 @@
     "Lance Cheung / U.S. Department of Agriculture",
     "Public domain",
     "https://creativecommons.org/publicdomain/mark/1.0/"
+  ],
+  "DRAFT-LANDRACE-PIG": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/American_Landrace_Boar.jpg/330px-American_Landrace_Boar.jpg",
+    "https://commons.wikimedia.org/wiki/File:American_Landrace_Boar.jpg",
+    "Dingar",
+    "Public domain (author release)",
+    "https://commons.wikimedia.org/wiki/File:American_Landrace_Boar.jpg"
+  ],
+  "DRAFT-LARGE-WHITE-PIG": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Large_white_pigs.jpg/330px-Large_white_pigs.jpg",
+    "https://commons.wikimedia.org/wiki/File:Large_white_pigs.jpg",
+    "Beatrice Kaseke",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-BOER-GOAT": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Boer_goat_Doe.jpg/330px-Boer_goat_Doe.jpg",
+    "https://commons.wikimedia.org/wiki/File:Boer_goat_Doe.jpg",
+    "Lazarus000",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-NUBIAN-GOAT": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Nubian_Goat_001.jpg/250px-Nubian_Goat_001.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nubian_Goat_001.jpg",
+    "Trisha M Shears (Ltshears)",
+    "Public domain (author release)",
+    "https://commons.wikimedia.org/wiki/File:Nubian_Goat_001.jpg"
+  ],
+  "DRAFT-KATAHDIN-SHEEP": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Katahdin_ewe_with_twin_lambs.jpg/330px-Katahdin_ewe_with_twin_lambs.jpg",
+    "https://commons.wikimedia.org/wiki/File:Katahdin_ewe_with_twin_lambs.jpg",
+    "Thesheepdog",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-NEW-ZEALAND-RABBIT": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/NewZealandWhiteRabbit.jpg/330px-NewZealandWhiteRabbit.jpg",
+    "https://commons.wikimedia.org/wiki/File:NewZealandWhiteRabbit.jpg",
+    "Greg Bulla (www.gregbulla.com)",
+    "CC BY-SA 3.0",
+    "https://creativecommons.org/licenses/by-sa/3.0/"
+  ],
+  "DRAFT-REX-RABBIT": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Rex_rabbit.jpg/500px-Rex_rabbit.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rex_rabbit.jpg",
+    "DestinationFearFan",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-ORPINGTON-CHICKEN": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Orpington_chicken_1.jpg/330px-Orpington_chicken_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Orpington_chicken_1.jpg",
+    "Rex",
+    "Public domain (author release)",
+    "https://commons.wikimedia.org/wiki/File:Orpington_chicken_1.jpg"
+  ],
+  "DRAFT-WYANDOTTE-CHICKEN": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Wyandotte_hen.jpg/330px-Wyandotte_hen.jpg",
+    "https://commons.wikimedia.org/wiki/File:Wyandotte_hen.jpg",
+    "Dqfn13",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-BRAHMA-CHICKEN": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Brahma_chicken.JPG/330px-Brahma_chicken.JPG",
+    "https://commons.wikimedia.org/wiki/File:Brahma_chicken.JPG",
+    "Inugami-bargho",
+    "CC BY-SA 3.0",
+    "https://creativecommons.org/licenses/by-sa/3.0/"
+  ],
+  "DRAFT-COCHIN-CHICKEN": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Cochin3.jpg/250px-Cochin3.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cochin3.jpg",
+    "Hagen Graebner",
+    "CC BY-SA 3.0",
+    "https://creativecommons.org/licenses/by-sa/3.0/"
+  ],
+  "DRAFT-NEW-HAMPSHIRE-CHICKEN": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/New_hampshire_hen_26_weken.jpg/330px-New_hampshire_hen_26_weken.jpg",
+    "https://commons.wikimedia.org/wiki/File:New_hampshire_hen_26_weken.jpg",
+    "Arie M. den Toom",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-WELSUMMER-CHICKEN": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Welsummer_cock_0329_18-6-2020.jpg/250px-Welsummer_cock_0329_18-6-2020.jpg",
+    "https://commons.wikimedia.org/wiki/File:Welsummer_cock_0329_18-6-2020.jpg",
+    "Fred Twisk",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-CAYUGA-DUCK": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Cayuga_Duck_in_Odense.jpg/330px-Cayuga_Duck_in_Odense.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cayuga_Duck_in_Odense.jpg",
+    "Emelie Graven",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-WELSH-HARLEQUIN-DUCK": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/PEO045_0%2C1_Welsh-Harlekin-Enten.jpg/330px-PEO045_0%2C1_Welsh-Harlekin-Enten.jpg",
+    "https://commons.wikimedia.org/wiki/File:PEO045_0%2C1_Welsh-Harlekin-Enten.jpg",
+    "Paul-Erwin Oswald",
+    "CC BY 3.0",
+    "https://creativecommons.org/licenses/by/3.0/"
+  ],
+  "DRAFT-BLUE-SWEDISH-DUCK": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/SwedishBlueDuck.jpg/250px-SwedishBlueDuck.jpg",
+    "https://commons.wikimedia.org/wiki/File:SwedishBlueDuck.jpg",
+    "Amos Oliver Doyle",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-SAXONY-DUCK": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Saxony_ducks.jpg/330px-Saxony_ducks.jpg",
+    "https://commons.wikimedia.org/wiki/File:Saxony_ducks.jpg",
+    "Dorkinglad",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-ANCONA-DUCK": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Ancona_duck_swimming_parallel_to_the_camera.jpg/330px-Ancona_duck_swimming_parallel_to_the_camera.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ancona_duck_swimming_parallel_to_the_camera.jpg",
+    "Balegilmong",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-DUROC-PIG": [
+    "https://upload.wikimedia.org/wikipedia/commons/f/f4/Duroc-Schwein.JPG",
+    "https://commons.wikimedia.org/wiki/File:Duroc-Schwein.JPG",
+    "Radosław Drożdżewski (Zwiadowca21)",
+    "CC BY-SA 3.0",
+    "https://creativecommons.org/licenses/by-sa/3.0/"
+  ],
+  "DRAFT-AUSTRALORP-CHICKEN": [
+    "https://upload.wikimedia.org/wikipedia/commons/9/9b/Australorp_Chicken.JPG",
+    "https://commons.wikimedia.org/wiki/File:Australorp_Chicken.JPG",
+    "gunthercox",
+    "CC0",
+    "https://creativecommons.org/publicdomain/zero/1.0/"
+  ],
+  "DRAFT-BUCKEYE-CHICKEN": [
+    "https://upload.wikimedia.org/wikipedia/commons/5/52/Walter%2C_Buckeye_Rooster.jpg",
+    "https://commons.wikimedia.org/wiki/File:Walter%2C_Buckeye_Rooster.jpg",
+    "Melinda Sayler",
+    "CC BY-SA 3.0",
+    "https://creativecommons.org/licenses/by-sa/3.0/"
+  ],
+  "DRAFT-MARANS-CHICKEN": [
+    "https://upload.wikimedia.org/wikipedia/commons/1/13/Marans_chickens.jpg",
+    "https://commons.wikimedia.org/wiki/File:Marans_chickens.jpg",
+    "Seiya123",
+    "CC BY-SA 3.0",
+    "https://creativecommons.org/licenses/by-sa/3.0/"
+  ],
+  "DRAFT-FAVEROLLES-CHICKEN": [
+    "https://upload.wikimedia.org/wikipedia/commons/5/5b/Faverolles_cock_and_hen_close-up.jpg",
+    "https://commons.wikimedia.org/wiki/File:Faverolles_cock_and_hen_close-up.jpg",
+    "stephen jones",
+    "CC BY 2.0",
+    "https://creativecommons.org/licenses/by/2.0/"
+  ],
+  "DRAFT-DELAWARE-CHICKEN": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Delaware_chick.jpg/330px-Delaware_chick.jpg",
+    "https://commons.wikimedia.org/wiki/File:Delaware_chick.jpg",
+    "Josh Larios",
+    "CC BY-SA 2.0",
+    "https://creativecommons.org/licenses/by-sa/2.0/"
+  ],
+  "DRAFT-DORPER-SHEEP": [
+    "https://upload.wikimedia.org/wikipedia/commons/1/18/Dorper_sheep.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dorper_sheep.jpg",
+    "VNGao",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-MURRAH": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Murrah_buffalo.JPG/330px-Murrah_buffalo.JPG",
+    "https://commons.wikimedia.org/wiki/File:Murrah_buffalo.JPG",
+    "Kleomarlo",
+    "CC BY-SA 3.0",
+    "https://creativecommons.org/licenses/by-sa/3.0/"
+  ],
+  "DRAFT-BARNEVELDER-CHICKEN": [
+    "https://upload.wikimedia.org/wikipedia/commons/2/20/Barnevelder_hen.jpg",
+    "https://commons.wikimedia.org/wiki/File:Barnevelder_hen.jpg",
+    "Morgan Leigh",
+    "CC BY-SA 2.5",
+    "https://creativecommons.org/licenses/by-sa/2.5/"
+  ],
+  "DRAFT-SILVER-APPLEYARD-DUCK": [
+    "https://upload.wikimedia.org/wikipedia/commons/a/a2/SILVER_APPLEYARD_DUCK_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:SILVER_APPLEYARD_DUCK_01.jpg",
+    "Barbieri Anna Maria",
+    "CC BY-SA 3.0",
+    "https://creativecommons.org/licenses/by-sa/3.0/"
+  ],
+  "DRAFT-PIETRAIN-PIG": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Sus_scrofa_domesticus_-_Pi%C3%A9train_pig_-_Hamburg%2C_Tierpark_Hagenbeck.jpg/330px-Sus_scrofa_domesticus_-_Pi%C3%A9train_pig_-_Hamburg%2C_Tierpark_Hagenbeck.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sus_scrofa_domesticus_-_Pi%C3%A9train_pig_-_Hamburg%2C_Tierpark_Hagenbeck.jpg",
+    "Ggonnell",
+    "CC BY-SA 3.0",
+    "https://creativecommons.org/licenses/by-sa/3.0/"
+  ],
+  "DRAFT-TAMWORTH-PIG": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Tamworth_sow_at_Knepp_Wildland.jpg/330px-Tamworth_sow_at_Knepp_Wildland.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tamworth_sow_at_Knepp_Wildland.jpg",
+    "tomline43",
+    "CC BY 2.0",
+    "https://creativecommons.org/licenses/by/2.0/"
+  ],
+  "DRAFT-GLOUCESTERSHIRE-OLD-SPOTS-PIG": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Gloucester_Old_Spot_Boar%2C_England.jpg/330px-Gloucester_Old_Spot_Boar%2C_England.jpg",
+    "https://commons.wikimedia.org/wiki/File:Gloucester_Old_Spot_Boar%2C_England.jpg",
+    "Amanda Slater",
+    "CC BY-SA 2.0",
+    "https://creativecommons.org/licenses/by-sa/2.0/"
+  ],
+  "DRAFT-HEREFORD-PIG": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Champion_Hereford_Boar_%2845074106462%29.jpg/330px-Champion_Hereford_Boar_%2845074106462%29.jpg",
+    "https://commons.wikimedia.org/wiki/File:Champion_Hereford_Boar_%2845074106462%29.jpg",
+    "Keystone International (photo metadata: Mapes livestock photos)",
+    "CC BY 2.0",
+    "https://creativecommons.org/licenses/by/2.0/"
+  ],
+  "DRAFT-BRITISH-SADDLEBACK-PIG": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Saddleback_pig%2C_Norfolk.jpg/250px-Saddleback_pig%2C_Norfolk.jpg",
+    "https://commons.wikimedia.org/wiki/File:Saddleback_pig%2C_Norfolk.jpg",
+    "jon smith ‘una nos lucror’",
+    "CC BY-SA 2.0",
+    "https://creativecommons.org/licenses/by-sa/2.0/"
+  ],
+  "DRAFT-CHAROLAIS-CATTLE": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Charolais_cattle%2C_G%C3%B6rsroth.jpg/330px-Charolais_cattle%2C_G%C3%B6rsroth.jpg",
+    "https://commons.wikimedia.org/wiki/File:Charolais_cattle%2C_G%C3%B6rsroth.jpg",
+    "Gerda Arendt",
+    "CC0",
+    "https://creativecommons.org/publicdomain/zero/1.0/"
+  ],
+  "DRAFT-LIMOUSIN-CATTLE": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Limousin_cattle_in_a_field_in_Magog%2C_Quebec.jpg/330px-Limousin_cattle_in_a_field_in_Magog%2C_Quebec.jpg",
+    "https://commons.wikimedia.org/wiki/File:Limousin_cattle_in_a_field_in_Magog%2C_Quebec.jpg",
+    "Hayden Soloviev",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "DRAFT-AYRSHIRE-CATTLE": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Ayrshire_cattle%2C_Costwolds%2C_UK_10.jpg/330px-Ayrshire_cattle%2C_Costwolds%2C_UK_10.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ayrshire_cattle%2C_Costwolds%2C_UK_10.jpg",
+    "ImagePerson",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-SHORTHORN-CATTLE": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Shorthorn_Cattle_in_Eastern_Ontario_Pasture_2005.jpg/330px-Shorthorn_Cattle_in_Eastern_Ontario_Pasture_2005.jpg",
+    "https://commons.wikimedia.org/wiki/File:Shorthorn_Cattle_in_Eastern_Ontario_Pasture_2005.jpg",
+    "ImagePerson",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "DRAFT-SANTA-GERTRUDIS-CATTLE": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Santa_Gertrudis.jpg/330px-Santa_Gertrudis.jpg",
+    "https://commons.wikimedia.org/wiki/File:Santa_Gertrudis.jpg",
+    "Cgoodwin",
+    "CC BY 3.0",
+    "https://creativecommons.org/licenses/by/3.0/"
+  ],
+  "DRAFT-BRANGUS-CATTLE": [
+    "https://upload.wikimedia.org/wikipedia/commons/0/00/Aus_Brangus.JPG",
+    "https://commons.wikimedia.org/wiki/File:Aus_Brangus.JPG",
+    "Cgoodwin",
+    "Public domain (author release)",
+    "https://commons.wikimedia.org/wiki/File:Aus_Brangus.JPG"
+  ],
+  "DRAFT-OBERHASLI-GOAT": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Oberhasli_Goats.jpg/250px-Oberhasli_Goats.jpg",
+    "https://commons.wikimedia.org/wiki/File:Oberhasli_Goats.jpg",
+    "Just chaos",
+    "CC BY 2.0",
+    "https://creativecommons.org/licenses/by/2.0/"
+  ],
+  "DRAFT-KIKO-GOAT": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Kiko_goat_with_kid_USA_2011_%28cropped%29.jpg/330px-Kiko_goat_with_kid_USA_2011_%28cropped%29.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kiko_goat_with_kid_USA_2011_%28cropped%29.jpg",
+    "AslanEntropy",
+    "CC BY-SA 3.0",
+    "https://creativecommons.org/licenses/by-sa/3.0/"
+  ],
+  "DRAFT-SUFFOLK-SHEEP": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Suffolk_Sheep.JPG/330px-Suffolk_Sheep.JPG",
+    "https://commons.wikimedia.org/wiki/File:Suffolk_Sheep.JPG",
+    "Jane Cooper Orkney",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-EMBDEN-GOOSE": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Anser_anser_domesticus_Emden_Goose_IMG_7733_cloppenburg_museumsdorf.JPG/330px-Anser_anser_domesticus_Emden_Goose_IMG_7733_cloppenburg_museumsdorf.JPG",
+    "https://commons.wikimedia.org/wiki/File:Anser_anser_domesticus_Emden_Goose_IMG_7733_cloppenburg_museumsdorf.JPG",
+    "Bjoertvedt",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-CALIFORNIAN-RABBIT": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Californian_Rabbit.JPG/330px-Californian_Rabbit.JPG",
+    "https://commons.wikimedia.org/wiki/File:Californian_Rabbit.JPG",
+    "Kathy Shea",
+    "Public domain (author release)",
+    "https://commons.wikimedia.org/wiki/File:Californian_Rabbit.JPG"
+  ],
+  "DRAFT-FLEMISH-GIANT-RABBIT": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Flemish_Giant_rabbit.jpg/330px-Flemish_Giant_rabbit.jpg",
+    "https://commons.wikimedia.org/wiki/File:Flemish_Giant_rabbit.jpg",
+    "DestinationFearFan",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-HEREFORD-CATTLE": [
+    "https://upload.wikimedia.org/wikipedia/commons/c/ca/Hereford_cattle.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hereford_cattle.jpg",
+    "Keith Weller / USDA Agricultural Research Service",
+    "Public domain (U.S. federal work)",
+    "https://commons.wikimedia.org/wiki/File:Hereford_cattle.jpg"
+  ],
+  "DRAFT-SIMMENTAL-CATTLE": [
+    "https://upload.wikimedia.org/wikipedia/commons/5/5b/Simmental_vaches101.JPG",
+    "https://commons.wikimedia.org/wiki/File:Simmental_vaches101.JPG",
+    "Eponimm",
+    "CC BY-SA 3.0",
+    "https://creativecommons.org/licenses/by-sa/3.0/"
+  ],
+  "DRAFT-LAMANCHA-GOAT": [
+    "https://upload.wikimedia.org/wikipedia/commons/1/16/La_Mancha_closeup.jpg",
+    "https://commons.wikimedia.org/wiki/File:La_Mancha_closeup.jpg",
+    "Just chaos",
+    "CC BY 2.0",
+    "https://creativecommons.org/licenses/by/2.0/"
+  ],
+  "DRAFT-DORSET-SHEEP": [
+    "https://upload.wikimedia.org/wikipedia/commons/c/ca/Dorset_sheep.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dorset_sheep.jpg",
+    "Sergei S. Scurfield",
+    "CC BY-SA 3.0",
+    "https://creativecommons.org/licenses/by-sa/3.0/"
+  ],
+  "DRAFT-MERINO-SHEEP": [
+    "https://upload.wikimedia.org/wikipedia/commons/f/fd/Merino_Sheep.jpg",
+    "https://commons.wikimedia.org/wiki/File:Merino_Sheep.jpg",
+    "Antony Trivet",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-ROMNEY-SHEEP": [
+    "https://upload.wikimedia.org/wikipedia/commons/6/6a/Romney_Ewe_and_Lamb.jpg",
+    "https://commons.wikimedia.org/wiki/File:Romney_Ewe_and_Lamb.jpg",
+    "Black Angus Girl",
+    "Public domain (author release)",
+    "https://commons.wikimedia.org/wiki/File:Romney_Ewe_and_Lamb.jpg"
+  ],
+  "DRAFT-BOURBON-RED-TURKEY": [
+    "https://upload.wikimedia.org/wikipedia/commons/0/04/Bourbon_Red_Turkey.JPG",
+    "https://commons.wikimedia.org/wiki/File:Bourbon_Red_Turkey.JPG",
+    "Justin Piper",
+    "Public domain (author release)",
+    "https://commons.wikimedia.org/wiki/File:Bourbon_Red_Turkey.JPG"
   ]
 }
