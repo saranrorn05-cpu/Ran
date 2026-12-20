@@ -2014,5 +2014,19 @@
     "Stubacca",
     "CC BY-SA 3.0",
     "https://creativecommons.org/licenses/by-sa/3.0/"
+  ],
+  "DRAFT-FERT-RICE-HUSK-MEDIA": [
+    "/static/images/catalog-references/carbonized-rice-husk-iita.jpg",
+    "https://mel.cgiar.org/reporting/download/hash/5bab3cb5d5a412a4e2e5a4ad56ea5407#page=16",
+    "Balogun et al. (IITA, 2021), Plate 2.15 (photo extracted)",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "DRAFT-WAX-APPLE": [
+    "/static/images/catalog-references/wax-apple-seedling-tajudin-et-al.jpg",
+    "https://researcherslinks.com/articles/impact-of-sargassum-polycystum-and-spirulina-11026",
+    "Tajudin et al. (2025), Fig. 3, control panel T0 (cropped)",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/"
   ]
 }
