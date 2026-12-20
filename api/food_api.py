@@ -168,6 +168,30 @@ def _show_cashew_reference(row: dict[str, Any]) -> None:
             row[key] = f"{current} {credit}".strip()
 
 
+def _show_brahman_reference(row: dict[str, Any]) -> None:
+    """Keep the credited reference photo available if its upload is gone."""
+    if row.get("_id") != "AG-DRAFT-BRAHMAN" or row.get("status") != "Active":
+        return
+    lost_name = "f4b81b46-afc6-48b9-8dcc-eb8da0527117.jpg"
+    replaceable = (None, "", "/static/images/catalog/placeholder.svg")
+    if not (UPLOADS_DIR / lost_name).is_file():
+        replaceable += (f"/uploads/{lost_name}",)
+    if any(row.get(key) not in replaceable for key in ("image", "image_url")):
+        return
+    row["image"] = "https://upload.wikimedia.org/wikipedia/commons/6/62/Brahman_Baby.jpg"
+    row["image_url"] = row["image"]
+    credit = (
+        "រូបយោង មិនមែនរូបស្តុកហាង។ "
+        "Brahman Baby.jpg — Lea Maimone, CC BY-SA 2.0. "
+        "https://commons.wikimedia.org/wiki/File:Brahman_Baby.jpg "
+        "https://creativecommons.org/licenses/by-sa/2.0/"
+    )
+    for key in ("description", "detail"):
+        current = str(row.get(key) or "").strip()
+        if "Lea Maimone" not in current:
+            row[key] = f"{current} {credit}".strip()
+
+
 @foods_router.get("")
 def list_foods(
     category_id: Optional[str] = None,
@@ -193,6 +217,7 @@ def list_foods(
         row["category_name"] = category["name"] if category else ""
         _food_with_default_options(row)
         _show_cashew_reference(row)
+        _show_brahman_reference(row)
 
     if user_id:
         past_orders = list(
