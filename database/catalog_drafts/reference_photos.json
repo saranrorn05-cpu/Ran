@@ -1727,5 +1727,26 @@
     "DouglasGoldman",
     "CC BY-SA 4.0",
     "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-RAMBUTAN-TREE": [
+    "/static/images/catalog-references/rambutan.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cultivation_of_neglected_tropical_fruits_with_promise_-_Part_6._The_Rambutan_(IA_CAT31356061).pdf#page=10",
+    "U.S. Department of Agriculture (1979), Fig. 7, cropped from page",
+    "Public domain",
+    "https://creativecommons.org/publicdomain/mark/1.0/"
+  ],
+  "DRAFT-NILI-RAVI": [
+    "/static/images/catalog-references/nili-ravi.jpg",
+    "https://doi.org/10.3390/ani13152543",
+    "Muhammad Anas et al. (2023), Figure 1b, cropped",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "DRAFT-MANGOSTEEN": [
+    "https://upload.wikimedia.org/wikipedia/commons/b/b6/The_seedling-inarch_and_nurse-plant_methods_of_propagation_%281911%29_%2814781275754%29.jpg",
+    "https://commons.wikimedia.org/wiki/File:The_seedling-inarch_and_nurse-plant_methods_of_propagation_(1911)_(14781275754).jpg",
+    "George W. Oliver / USDA (1911), photo of grafted seedling",
+    "Public domain",
+    "https://creativecommons.org/publicdomain/mark/1.0/"
   ]
 }
