@@ -1629,5 +1629,47 @@
     "Diego Delso (delso.photo)",
     "CC BY-SA 3.0",
     "https://creativecommons.org/licenses/by-sa/3.0/"
+  ],
+  "DRAFT-SEED-CARROT": [
+    "https://upload.wikimedia.org/wikipedia/commons/7/78/Carrot_seeds.jpg",
+    "https://commons.wikimedia.org/wiki/File:Carrot_seeds.jpg",
+    "John Alan Elson",
+    "CC BY-SA 3.0",
+    "https://creativecommons.org/licenses/by-sa/3.0/"
+  ],
+  "DRAFT-SEED-LABLAB": [
+    "https://upload.wikimedia.org/wikipedia/commons/3/3e/Lablab_purpureus_Steve_Hurst_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Lablab_purpureus_Steve_Hurst_1.jpg",
+    "Steve Hurst / USDA-NRCS PLANTS Database",
+    "Public domain",
+    "https://creativecommons.org/publicdomain/mark/1.0/"
+  ],
+  "DRAFT-SEED-WAX-GOURD": [
+    "https://upload.wikimedia.org/wikipedia/commons/e/e9/Winter_melon_seed.jpg",
+    "https://commons.wikimedia.org/wiki/File:Winter_melon_seed.jpg",
+    "WingkLEE",
+    "Public domain",
+    "https://creativecommons.org/publicdomain/mark/1.0/"
+  ],
+  "DRAFT-SUGAR-APPLE": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Young_sugar_apple_seedling.jpg/330px-Young_sugar_apple_seedling.jpg",
+    "https://commons.wikimedia.org/wiki/File:Young_sugar_apple_seedling.jpg",
+    "Davidals",
+    "CC BY-SA 3.0",
+    "https://creativecommons.org/licenses/by-sa/3.0/"
+  ],
+  "DRAFT-FERT-COCO-COIR": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Coir_fibre_medium.jpg/250px-Coir_fibre_medium.jpg",
+    "https://commons.wikimedia.org/wiki/File:Coir_fibre_medium.jpg",
+    "Vis M",
+    "CC BY-SA 4.0",
+    "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "DRAFT-COSMOS": [
+    "https://upload.wikimedia.org/wikipedia/commons/2/28/Cosmos-seedlings.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cosmos-seedlings.jpg",
+    "Lucis",
+    "CC BY-SA 3.0",
+    "https://creativecommons.org/licenses/by-sa/3.0/"
   ]
 }
