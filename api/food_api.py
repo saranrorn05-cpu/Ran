@@ -3,6 +3,8 @@ from __future__ import annotations
 import shutil
 import uuid
 import json
+from functools import lru_cache
+from pathlib import Path
 from typing import Any, Optional
 
 from bson import ObjectId
@@ -192,6 +194,40 @@ def _show_brahman_reference(row: dict[str, Any]) -> None:
             row[key] = f"{current} {credit}".strip()
 
 
+@lru_cache(maxsize=1)
+def _catalog_reference_photos() -> dict[str, Any]:
+    manifest = Path(__file__).resolve().parents[1] / "database" / "catalog_drafts" / "reference_photos.json"
+    try:
+        data = json.loads(manifest.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _show_catalog_reference(row: dict[str, Any]) -> None:
+    """Keep credited catalog references when drafts go live without a photo."""
+    sku = str(row.get("_id") or "")
+    if row.get("status") != "Active" or not sku.startswith("AG-DRAFT-"):
+        return
+    placeholder = "/static/images/catalog/placeholder.svg"
+    if any(row.get(key) not in (None, "", placeholder) for key in ("image", "image_url")):
+        return
+    record = _catalog_reference_photos().get(sku[3:])
+    if not isinstance(record, list) or len(record) != 5 or not all(isinstance(x, str) for x in record):
+        return
+    image, source, author, license_name, license_url = record
+    if not image.startswith(("https://", "/static/images/catalog-references/")):
+        return
+    if not source.startswith("https://") or not license_url.startswith("https://"):
+        return
+    row["image"] = row["image_url"] = image
+    credit = f"រូបយោង មិនមែនរូបស្តុកហាង។ {author} · {license_name}. {source} {license_url}"
+    for key in ("description", "detail"):
+        current = str(row.get(key) or "").strip()
+        if credit not in current:
+            row[key] = f"{current} {credit}".strip()
+
+
 @foods_router.get("")
 def list_foods(
     category_id: Optional[str] = None,
@@ -218,6 +254,7 @@ def list_foods(
         _food_with_default_options(row)
         _show_cashew_reference(row)
         _show_brahman_reference(row)
+        _show_catalog_reference(row)
 
     if user_id:
         past_orders = list(
