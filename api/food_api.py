@@ -72,9 +72,46 @@ def _parse_json_list(value: Any, fallback: list[dict[str, Any]]) -> list[dict[st
     return [item for item in parsed if isinstance(item, dict)]
 
 
+# This batch was explicitly sold as individual tools. The old insert form
+# did not send a unit; it populated kg and food defaults on these exact rows.
+_KC_INDIVIDUAL_EQUIPMENT_IDS = frozenset({
+    "66de5842958d41f6b106a89f1ad49611",
+    "0b41fabc77754729aa42cc8fe37f2016",
+    "a2057380dca4471faf6cd5815c34c51d",
+    "4fbbd9cdcce74f41b5fea1ed56621f09",
+    "99edf982bf9f4172bc7217d2455420d4",
+    "52a278e8b78546c79fef08233c8c7c4e",
+    "4bb05ae865ef4f79960affeeb56d6fbd",
+    "ecae09d212234e93b121e51889969008",
+    "a2924264ec0c4d1a92566679c1183c34",
+    "d94808ea1e3f4412a3b1d7c46185df45",
+    "edc2cda2b043494cbdf0fea6c40abbca",
+    "6f925bb830a7474bb7a21d72b3e72b9b",
+    "a2a6cb7ffb3242d8b407e0aaf2d9f19c",
+    "b5eb0e8f57f540f7b197f5e5964fca9e",
+    "04a2a3a355294ababfc085a3f7eea825",
+    "96ddc5947c0c4485802a7d94ef5d06d1",
+})
+_EQUIPMENT_CATEGORIES = {"cat_supplies", "5dd4673bc37b442e896650830963f88c"}
+
+
+def _is_equipment(category_id: Any) -> bool:
+    return str(category_id or "") in _EQUIPMENT_CATEGORIES
+
+
 def _food_with_default_options(row: dict[str, Any]) -> dict[str, Any]:
-    row.setdefault("variations", [dict(item) for item in DEFAULT_VARIATIONS])
-    row.setdefault("addons", [dict(item) for item in DEFAULT_ADDONS])
+    equipment = _is_equipment(row.get("category_id"))
+    if equipment and str(row.get("_id")) in _KC_INDIVIDUAL_EQUIPMENT_IDS:
+        if row.get("unit_type") in (None, "", "kg"):
+            row["unit_type"] = "គ្រឿង"
+        if row.get("variations") == DEFAULT_VARIATIONS:
+            row["variations"] = []
+        if row.get("addons") == DEFAULT_ADDONS:
+            row["addons"] = []
+        if row.get("review_count") == 0 and row.get("rating") == 5.0:
+            row["rating"] = 0.0
+    row.setdefault("variations", [] if equipment else [dict(item) for item in DEFAULT_VARIATIONS])
+    row.setdefault("addons", [] if equipment else [dict(item) for item in DEFAULT_ADDONS])
     return row
 
 
@@ -288,6 +325,7 @@ async def create_food(request: Request) -> dict[str, Any]:
     db = get_db()
 
     image_path = await _save_upload(image_file) or data.get("image_url") or data.get("image") or ""
+    equipment = _is_equipment(data.get("category_id"))
     doc = {
         "_id": generate_object_id(),
         "category_id": str(data.get("category_id", "")),
@@ -301,13 +339,13 @@ async def create_food(request: Request) -> dict[str, Any]:
         "image": image_path,
         "detail": str(data.get("detail", "")),
         "status": str(data.get("status") or "Active"),
-        "unit_type": str(data.get("unit_type") or "kg"),
+        "unit_type": str(data.get("unit_type") or ("គ្រឿង" if equipment else "kg")),
         "usage_instructions": str(data.get("usage_instructions") or ""),
         "safety_warnings": str(data.get("safety_warnings") or ""),
         "location": str(data.get("location") or "ភ្នំពេញ"),
-        "variations": _parse_json_list(data.get("variations_json") or data.get("variations"), DEFAULT_VARIATIONS),
-        "addons": _parse_json_list(data.get("addons_json") or data.get("addons"), DEFAULT_ADDONS),
-        "rating": 5.0,
+        "variations": _parse_json_list(data.get("variations_json", data.get("variations")), [] if equipment else DEFAULT_VARIATIONS),
+        "addons": _parse_json_list(data.get("addons_json", data.get("addons")), [] if equipment else DEFAULT_ADDONS),
+        "rating": 0.0 if equipment else 5.0,
         "review_count": 0,
         "created_at": now_iso(),
     }
@@ -349,10 +387,11 @@ async def update_food(food_id: str, request: Request) -> dict[str, Any]:
     uploaded_image = await _save_upload(image_file)
     if uploaded_image:
         updates["image"] = uploaded_image
+    equipment = _is_equipment(updates.get("category_id", food.get("category_id")))
     if "variations_json" in data or "variations" in data:
-        updates["variations"] = _parse_json_list(data.get("variations_json") or data.get("variations"), DEFAULT_VARIATIONS)
+        updates["variations"] = _parse_json_list(data.get("variations_json", data.get("variations")), [] if equipment else DEFAULT_VARIATIONS)
     if "addons_json" in data or "addons" in data:
-        updates["addons"] = _parse_json_list(data.get("addons_json") or data.get("addons"), DEFAULT_ADDONS)
+        updates["addons"] = _parse_json_list(data.get("addons_json", data.get("addons")), [] if equipment else DEFAULT_ADDONS)
 
     if updates:
         updates["updated_at"] = now_iso()

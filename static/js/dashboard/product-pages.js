@@ -59,6 +59,7 @@ function buildProductFormData(formNode) {
     // FastAPI expects numbers, not empty strings for optional number fields
     if (form.get("original_price") === "") form.set("original_price", "0");
     if (form.get("discount_percent") === "") form.set("discount_percent", "0");
+    if (!String(form.get("unit_type") || "").trim()) form.delete("unit_type");
     ["variations_json", "addons_json"].forEach((field) => {
         const value = String(form.get(field) || "").trim();
         if (!value) form.delete(field);
@@ -650,6 +651,7 @@ function showUpdateForm(foodId) {
     form.elements.original_price.value = food.original_price ?? "";
     form.elements.discount_percent.value = Number(food.discount_percent || 0);
     form.elements.stock.value = Number(food.stock || 0);
+    if (form.elements.unit_type) form.elements.unit_type.value = food.unit_type || "";
     form.elements.delivery_time.value = food.delivery_time || "5-20 min";
     form.elements.status.value = food.status || "Active";
     form.elements.image_url.value = food.image || "";

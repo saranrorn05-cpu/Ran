@@ -44,7 +44,11 @@
             (filter === "all" || filter === row.group || filter === row.category) &&
             `${row.name} ${row.subgroup}`.toLowerCase().includes(needle)) : [];
         const cards = current.map(row=>[row,false]).concat(remaining.map(row=>[row,true]));
-        count.textContent = cards.length ? `ទំនិញ ${cards.length} មុខ · អាចកម្មង់ ${current.length} · មិនទាន់បើកលក់ ${remaining.length}` : "";
+        const orderable = current.filter(row => Number(row.stock) > 0).length;
+        const soldOut = current.length - orderable;
+        count.textContent = cards.length
+            ? `ទំនិញ ${cards.length} មុខ · អាចកម្មង់ ${orderable} · អស់ស្តុក ${soldOut} · មិនទាន់បើកលក់ ${remaining.length}`
+            : "";
         if (!cards.length) return original();
         const page = paginateItems(cards, "foodPage", "#foodPagination");
         grid.innerHTML = page.map(([row,preview])=>preview ? previewCard(row) : foodCardTemplate(row)).join("");

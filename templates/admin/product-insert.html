@@ -81,6 +81,10 @@
                                 <input id="stock" name="stock" required type="number" min="0" step="1" placeholder="0">
                             </div>
                             <div class="form-group">
+                                <label for="unit_type">ឯកតាលក់</label>
+                                <input id="unit_type" name="unit_type" maxlength="32" placeholder="គ្រឿង, ម៉ែត្រ, គីឡូក្រាម">
+                            </div>
+                            <div class="form-group">
                                 <label for="delivery_time">Delivery Time</label>
                                 <input id="delivery_time" name="delivery_time" placeholder="5-20 min" value="5-20 min">
                             </div>
@@ -165,7 +169,7 @@
     </div>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <script src="/static/js/dashboard/shared.js?v=admin-nav-toggle-1"></script>
-    <script src="/static/js/dashboard/product-pages.js?v=settings-audit-1"></script>
+    <script src="/static/js/dashboard/product-pages.js?v=retail-units-1"></script>
     <script>
         if (window.lucide) lucide.createIcons();
     </script>
