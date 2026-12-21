@@ -2133,5 +2133,12 @@
     "fotoblend / Pixabay; cropped reference photograph of two garden-hose ends joined with brass connectors (not a stock photo)",
     "Pixabay Content License",
     "https://pixabay.com/service/license-summary/"
+  ],
+  "DRAFT-SEED-TURNIP": [
+    "/static/images/catalog-references/turnip-seed-usda-dawson.jpg",
+    "https://www.scribd.com/document/260164375/Visual-Identification-of-Seeds-of-Brassica-and-Sinapis-Arvensis",
+    "Sandy Dawson, USDA Agricultural Marketing Service (2007); actual turnip seed, Figure 1 of Items of Interest in Seed (October 2010), photographed at 20× and cropped",
+    "Public domain (U.S. government work)",
+    "https://www.usa.gov/government-copyright"
   ]
 }
