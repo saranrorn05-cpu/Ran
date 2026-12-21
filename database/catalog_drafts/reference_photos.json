@@ -2042,5 +2042,19 @@
     "Stan Durand et al., Agriculture (2023), Figure 1, sample 18 (cropped)",
     "CC BY 4.0",
     "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "DRAFT-WATER-LILY": [
+    "/static/images/catalog-references/water-lily-plantlet-chen-et-al.jpg",
+    "https://doi.org/10.1093/hr/uhag085",
+    "Chen et al., Horticulture Research (2026), Figure 1E, Nymphaea minuta plantlet (cropped)",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "DRAFT-SEED-KALE": [
+    "/static/images/catalog-references/kale-seed-sales-et-al.jpg",
+    "https://doi.org/10.1590/2317-1545v44261928",
+    "Thais Silva Sales et al., Journal of Seed Science (2022), Figure 1a, whole seed (cropped)",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/"
   ]
 }
