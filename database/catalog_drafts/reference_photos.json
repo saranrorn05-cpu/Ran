@@ -2224,5 +2224,12 @@
     "USDA via Wikimedia Commons. Unedited photo of dried dark red kidney beans, the confirmed bean type. Reference only; not K&C Store stock.",
     "Public Domain",
     "https://commons.wikimedia.org/wiki/Template:PD-USGov-USDA"
+  ],
+  "DRAFT-SEED-DILL": [
+    "/static/images/catalog-references/dill-seeds-alanenpaa.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dill_seed_tilli_siemen.jpg",
+    "Arto Alanenpää, Wikimedia Commons. Photograph of Anethum graveolens seeds, resized only. CC BY-SA 3.0. Reference only; not store inventory.",
+    "CC BY-SA 3.0",
+    "https://creativecommons.org/licenses/by-sa/3.0/"
   ]
 }
