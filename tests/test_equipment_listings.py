@@ -44,3 +44,25 @@ def test_admin_can_create_and_update_equipment_unit(mongo_db, monkeypatch):
     food = client.post("/api/foods", data={"category_id": "cat2", "name": "Restaurant item",
                                           "stock": 50, "price": 6}).json()["food"]
     assert (food["unit_type"], food["addons"]) == ("kg", food_api.DEFAULT_ADDONS)
+
+
+
+def test_equipment_photo_recovery_preserves_custom_photos_and_stock(tmp_path, monkeypatch):
+    monkeypatch.setattr(food_api, "UPLOADS_DIR", tmp_path)
+    stored_name = "379c245b-a148-4dd6-96c9-9a251cebf55d.jpg"
+    row = {"_id": "96ddc5947c0c4485802a7d94ef5d06d1", "status": "Active",
+           "image": f"/uploads/{stored_name}", "stock": 50, "price": 0.05}
+    restored = deepcopy(row)
+    food_api._show_equipment_reference(restored)
+    assert restored["image"].startswith("https://upload.wikimedia.org/")
+    assert "Ekartha" in restored["detail"] and "CC BY-SA 4.0" in restored["detail"]
+    assert (restored["stock"], restored["price"]) == (row["stock"], row["price"])
+    for untouched in ({**row, "image": "/uploads/shop-new.jpg"},
+                      {**row, "status": "Inactive"}, {**row, "_id": "another_item"}):
+        old = deepcopy(untouched)
+        food_api._show_equipment_reference(untouched)
+        assert untouched == old
+    (tmp_path / stored_name).touch()
+    existing = deepcopy(row)
+    food_api._show_equipment_reference(existing)
+    assert existing == row

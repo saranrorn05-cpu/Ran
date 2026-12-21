@@ -265,6 +265,45 @@ def _show_catalog_reference(row: dict[str, Any]) -> None:
             row[key] = f"{current} {credit}".strip()
 
 
+_EQUIPMENT_PHOTO_REFERENCES = {
+    "a2a6cb7ffb3242d8b407e0aaf2d9f19c": (
+        "0704c1af-48af-43b9-a03e-f08d20bbf468.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Yellow_sticker_trap.jpg/1280px-Yellow_sticker_trap.jpg",
+        "https://commons.wikimedia.org/wiki/File:Yellow_sticker_trap.jpg",
+        "Yellow sticker trap.jpg · Wee Hong",
+    ),
+    "96ddc5947c0c4485802a7d94ef5d06d1": (
+        "379c245b-a148-4dd6-96c9-9a251cebf55d.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Net_pot.jpg/500px-Net_pot.jpg",
+        "https://commons.wikimedia.org/wiki/File:Net_pot.jpg",
+        "Net pot.jpg · Ekartha",
+    ),
+}
+
+
+def _show_equipment_reference(row: dict[str, Any]) -> None:
+    """Recover only these credited uploads, without overriding a seller's replacement."""
+    ref = _EQUIPMENT_PHOTO_REFERENCES.get(str(row.get("_id")))
+    if not ref or row.get("status") != "Active":
+        return
+    upload, image, source, author = ref
+    path = f"/uploads/{upload}"
+    if path not in (row.get("image"), row.get("image_url")):
+        return
+    if any(row.get(field) not in (None, "", path) for field in ("image", "image_url")):
+        return
+    if (UPLOADS_DIR / upload).is_file():
+        return
+    row["image"] = row["image_url"] = image
+    if author not in str(row.get("detail") or ""):
+        credit = (
+            f"រូបយោង មិនមែនរូបស្តុកហាង។ {author} · CC BY-SA 4.0 · "
+            f"{source} · https://creativecommons.org/licenses/by-sa/4.0/ "
+            "(ប្ដូរតែទំហំរូប)"
+        )
+        row["detail"] = f"{str(row.get('detail') or '').strip()} {credit}".strip()
+
+
 @foods_router.get("")
 def list_foods(
     category_id: Optional[str] = None,
@@ -292,6 +331,7 @@ def list_foods(
         _show_cashew_reference(row)
         _show_brahman_reference(row)
         _show_catalog_reference(row)
+        _show_equipment_reference(row)
 
     if user_id:
         past_orders = list(
