@@ -304,6 +304,61 @@ def _show_equipment_reference(row: dict[str, Any]) -> None:
         row["detail"] = f"{str(row.get('detail') or '').strip()} {credit}".strip()
 
 
+def _keep_existing_water_ph_photo(row: dict[str, Any]) -> None:
+    """Keep the seller's already published public-domain reference after a redeploy."""
+    if str(row.get("_id")) != "4fbbd9cdcce74f41b5fea1ed56621f09" or row.get("status") != "Active":
+        return
+    filename = "2188de17-01b6-44e3-8053-60822c06ad6a.jpg"
+    path = "/uploads/" + filename
+    current = (row.get("image"), row.get("image_url"))
+    if path not in current or any(v not in (None, "", path) for v in current):
+        return
+    if not (UPLOADS_DIR / filename).is_file():
+        row["image"] = row["image_url"] = "https://upload.wikimedia.org/wikipedia/commons/6/69/PH-meter.jpg"
+
+
+_EQUIPMENT_ILLUSTRATION_IDS = {
+    "66de5842958d41f6b106a89f1ad49611": "pump",
+    "0b41fabc77754729aa42cc8fe37f2016": "spray",
+    "a2057380dca4471faf6cd5815c34c51d": "soil6",
+    "99edf982bf9f4172bc7217d2455420d4": "ec",
+    "52a278e8b78546c79fef08233c8c7c4e": "water7",
+    "4bb05ae865ef4f79960affeeb56d6fbd": "watertimer",
+    "ecae09d212234e93b121e51889969008": "timer",
+    "a2924264ec0c4d1a92566679c1183c34": "soil2",
+    "d94808ea1e3f4412a3b1d7c46185df45": "soil3",
+    "edc2cda2b043494cbdf0fea6c40abbca": "roller",
+    "6f925bb830a7474bb7a21d72b3e72b9b": "filmclip",
+    "b5eb0e8f57f540f7b197f5e5964fca9e": "sponge",
+    "04a2a3a355294ababfc085a3f7eea825": "tray",
+    "AG-DRAFT-SUPPLY-TRANSPLANT-MAT": "mat",
+    "AG-DRAFT-SUPPLY-TROUGH-SCRUB-BRUSH": "brush",
+    "AG-DRAFT-SUPPLY-HOSE-GUIDE": "guide",
+    "AG-DRAFT-SUPPLY-SEED-DISPENSER": "seeder",
+    "AG-DRAFT-SUPPLY-WEEDER": "weeder",
+}
+_EQUIPMENT_ILLUSTRATION_NOTE = (
+    "រូបគំនូរយោង មិនមែនរូបទំនិញពិត។ រូបរាងជាក់ស្តែងអាចខុសពីគំនូរ។"
+)
+
+
+def _show_equipment_illustration(row: dict[str, Any]) -> None:
+    """Render an explicitly labeled drawing only for an approved active SKU with no photo."""
+    illustration = _EQUIPMENT_ILLUSTRATION_IDS.get(str(row.get("_id")))
+    if not illustration or row.get("status") != "Active":
+        return
+    if any(
+        str(row.get(field) or "").strip() not in ("", "/static/images/catalog/placeholder.svg")
+        for field in ("image", "image_url")
+    ):
+        return
+    row["image"] = row["image_url"] = f"/static/images/equipment-illustrations/{illustration}.webp"
+    for field in ("description", "detail"):
+        current = str(row.get(field) or "").strip()
+        if _EQUIPMENT_ILLUSTRATION_NOTE not in current:
+            row[field] = f"{current} {_EQUIPMENT_ILLUSTRATION_NOTE}".strip()
+
+
 @foods_router.get("")
 def list_foods(
     category_id: Optional[str] = None,
@@ -332,6 +387,8 @@ def list_foods(
         _show_brahman_reference(row)
         _show_catalog_reference(row)
         _show_equipment_reference(row)
+        _keep_existing_water_ph_photo(row)
+        _show_equipment_illustration(row)
 
     if user_id:
         past_orders = list(
