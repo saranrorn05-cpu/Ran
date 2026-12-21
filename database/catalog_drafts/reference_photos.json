@@ -2196,5 +2196,12 @@
     "Sam Stukel / USFWS Mountain Prairie; digital pan scale weighing animal feed (fish pellets), cropped and resized as a reference",
     "CC BY 2.0",
     "https://creativecommons.org/licenses/by/2.0/"
+  ],
+  "DRAFT-SUPPLY-FEED-STORAGE-BIN": [
+    "/static/images/catalog-references/lidded-feed-storage-bin-cdc.jpg",
+    "https://stacks.cdc.gov/view/cdc/11878",
+    "Source: U.S. CDC, 2010, PDF p. 9. Cropped reference photo of animal feed in a tight-lid bin. The source is freely available from CDC; no CDC, HHS, or U.S. Government endorsement is implied.",
+    "Public Domain (U.S. CDC)",
+    "https://www.cdc.gov/other/imagereuse.html"
   ]
 }
