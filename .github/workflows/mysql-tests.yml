@@ -1,8 +1,9 @@
 name: MySQL integration
 on:
   pull_request:
+  workflow_dispatch:
   push:
-    branches: ["mysql-migration"]
+    branches: ["main", "mysql-migration"]
 jobs:
   test:
     runs-on: ubuntu-latest
