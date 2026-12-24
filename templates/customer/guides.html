@@ -410,57 +410,135 @@
         .guide-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; margin: 10px 0; }
         .guide-video a, .video-play-button { color: #1d4ed8; font-weight: 700; }
         .video-play-button { padding: 8px 12px; border: 1px solid #bfdbfe; border-radius: 8px; background: white; cursor: pointer; }
+
+        /* K&C learning center: isolated responsive header and lesson layout. */
+        html[lang=en] .guide-km,html:not([lang=en]) .guide-en {display:none!important;}
+        body.guides-page-body {margin:0;padding-bottom:0!important;min-width:0;background:#f5f7fb;color:#162339;overflow-x:hidden;}
+        .guides-page-body,.guides-page-body :is(h1,h2,h3,h4,p,span,small,strong,button,input,textarea,select,a,label):not(.fas):not(.far) {font-family:system-ui,-apple-system,"Noto Sans Khmer","Khmer OS System",sans-serif!important;}
+        .guides-page-body [hidden] {display:none!important;}
+        .guide-site-header {position:sticky;top:0;z-index:120;background:#fff;border-bottom:1px solid #e2e8f0;}
+        .guide-site-inner {width:min(1200px,calc(100% - 32px));min-height:60px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+        .guide-brand {display:inline-flex;align-items:center;flex:none;}
+        .guide-brand img {display:block;width:114px;height:40px;object-fit:contain;}
+        .guide-site-actions {display:flex;align-items:center;gap:8px;flex:none;}
+        .guide-site-icon {width:40px;height:40px;display:grid;place-items:center;background:#f0f4fa;color:#334155;border:0;border-radius:12px;text-decoration:none;cursor:pointer;font-size:16px;}
+        .guide-site-icon:hover {color:#2457dc;background:#eaf0ff;}
+        .guide-lang {font-size:13px;font-weight:800;color:#2457dc;}
+        .guide-store-search {display:flex;align-items:center;max-width:450px;width:100%;min-width:0;border:1px solid #dbe2ea;border-radius:999px;background:#f6f8fb;overflow:hidden;}
+        .guide-store-search input {min-width:0;flex:1;border:none;background:transparent;padding:8px 13px;font-size:14px;outline:none;}
+        .guide-store-search button {flex:0 0 42px;min-height:40px;border:0;background:transparent;color:#2457dc;}
+        .guides-page-body .guides-hero {width:min(1200px,calc(100% - 32px));max-width:none;margin:16px auto 14px;padding:24px;display:flex;align-items:center;gap:16px;text-align:left;border-radius:18px;background:linear-gradient(115deg,#12633d 0%,#167d4b 70%,#24965b);box-shadow:0 5px 18px #16653418;}
+        .guide-hero-icon {flex:0 0 62px;display:grid;place-items:center;width:62px;height:62px;background:#ffffff20;color:#fff;font-size:29px;border-radius:18px;}
+        .guide-hero-copy {min-width:0;flex:1;}
+        .guide-hero-kicker {font-size:10px;font-weight:800;letter-spacing:.13em;color:#d1fae5;}
+        .guides-page-body .guides-hero h1 {display:block;margin:4px 0 5px;font-size:clamp(20px,2.5vw,30px);line-height:1.5;color:#fff;overflow-wrap:anywhere;}
+        .guides-page-body .guides-hero p {margin:0;font-size:14px;line-height:1.65;letter-spacing:0;color:#f0fdf4;}
+        .guides-page-body .admin-add-guide-btn {flex:none;background:#fff;color:#12633d;border-radius:10px;min-height:44px;font-size:13px;max-width:100%;}
+        .guides-page-body .guides-filter-bar {width:min(1200px,calc(100% - 32px));max-width:none;margin:0 auto 14px;padding:0;display:flex;gap:12px;align-items:stretch;}
+        .guides-page-body .guides-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;flex:1;min-width:0;background:#e9eef5;padding:5px;border-radius:12px;}
+        .guides-page-body .guide-tab-btn {min-width:0;min-height:46px;padding:9px 10px;justify-content:center;gap:7px;border-radius:10px;line-height:1.45;font-size:13px;white-space:normal;overflow-wrap:anywhere;box-shadow:none;}
+        .guides-page-body .guide-tab-btn.active {color:#166534;background:white;box-shadow:0 2px 7px #33415513;}
+        .guides-page-body .guide-search-box {flex:0 1 380px;min-width:0;width:100%;}
+        .guides-page-body .guide-search-box input {min-height:53px;font-size:16px;border-radius:12px;background:#fff;border:1px solid #dce4ed;box-sizing:border-box;}
+        .guide-list-heading {width:min(1200px,calc(100% - 32px));margin:0 auto 10px;display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
+        .guide-list-heading h2 {margin:0;font-size:19px;color:#172033;font-weight:800;}
+        .guide-list-heading .guide-count {margin:0;font-size:13px;white-space:nowrap;color:#64748b;font-weight:600;}
+        .guides-page-body .guides-grid {width:min(1200px,calc(100% - 32px));max-width:none;margin:0 auto 32px;padding:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+        .guides-page-body .guide-card {min-width:0;border-radius:15px;border:1px solid #e1e7ee;box-shadow:0 3px 10px #0f172a08;overflow:hidden;}
+        .guides-page-body .guide-card-img {height:auto;width:100%;aspect-ratio:16/10;object-fit:cover;display:block;}
+        .guides-page-body .guide-card-body {min-width:0;padding:14px;gap:0;}
+        .guides-page-body .guide-badge {margin:0 0 8px;padding:4px 9px;font-size:11px;line-height:1.5;max-width:100%;}
+        .guides-page-body .guide-title {margin:0 0 7px;font-size:16px;line-height:1.55;overflow-wrap:anywhere;}
+        .guides-page-body .guide-summary {margin:0 0 10px;font-size:13px;line-height:1.65;overflow-wrap:anywhere;}
+        .guides-page-body .guide-tags {margin:0 0 8px;min-width:0;}
+        .guides-page-body .guide-tag {font-size:11px;overflow-wrap:anywhere;}
+        .guides-page-body .guide-card-footer {padding-top:9px;gap:6px;flex-wrap:wrap;font-size:11px;min-width:0;}
+        .guides-page-body .guide-card-footer>span {min-width:0;overflow-wrap:anywhere;}
+        .guides-page-body .read-btn {min-height:42px;border-radius:9px;font-size:12px;padding:7px 12px;white-space:normal;}
+        .guides-page-body .guide-modal-content {max-height:calc(100dvh - 28px);overscroll-behavior:contain;}
+        .guides-page-body .modal-actions-footer {flex-wrap:wrap;gap:12px;}
+        .guides-page-body .modal-inner {min-width:0;overflow-wrap:anywhere;}
+        .guides-page-body .modal-author-info {flex-wrap:wrap;}
+        @media(max-width:1050px) {
+            .guides-page-body .guides-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+            .guide-store-search {max-width:320px;}
+        }
+        @media(max-width:720px) {
+            .guide-site-inner {width:calc(100% - 24px);min-height:55px;gap:7px;}
+            .guide-brand img {width:100px;height:34px;}
+            .guide-site-actions {gap:6px;}
+            .guide-site-icon {width:36px;height:36px;font-size:14px;}
+            .guide-lang {font-size:12px;}
+            .guide-store-search {display:none;}
+            .guides-page-body .guides-hero {width:calc(100% - 24px);margin:12px auto 12px;padding:15px 13px;gap:11px;border-radius:14px;flex-wrap:wrap;}
+            .guide-hero-icon {flex:0 0 45px;width:45px;height:45px;border-radius:13px;font-size:22px;}
+            .guide-hero-kicker {font-size:9px;}
+            .guides-page-body .guides-hero h1 {font-size:19px;line-height:1.55;}
+            .guides-page-body .guides-hero p {font-size:12px;line-height:1.6;}
+            .guides-page-body .admin-add-guide-btn {width:100%;justify-content:center;}
+            .guides-page-body .guides-filter-bar {width:calc(100% - 24px);flex-direction:column;margin-bottom:12px;gap:9px;}
+            .guides-page-body .guides-tabs {grid-template-columns:repeat(3,minmax(0,1fr));width:100%;padding:4px;gap:4px;}
+            .guides-page-body .guide-tab-btn {font-size:12px;min-height:45px;gap:5px;padding:7px 3px;}
+            .guides-page-body .guide-search-box {flex:1;width:100%;}
+            .guides-page-body .guide-search-box input {min-height:46px;padding-left:36px;}
+            .guide-list-heading {width:calc(100% - 24px);margin-bottom:9px;}
+            .guide-list-heading h2 {font-size:16px;}
+            .guide-list-heading .guide-count {font-size:12px;}
+            .guides-page-body .guides-grid {width:calc(100% - 24px);grid-template-columns:1fr;gap:10px;}
+            .guides-page-body .guide-card {display:grid;grid-template-columns:minmax(94px,32%) minmax(0,1fr);align-items:stretch;}
+            .guides-page-body .guide-card-img {height:100%;aspect-ratio:auto;min-height:142px;object-fit:cover;}
+            .guides-page-body .guide-card-body {padding:10px;}
+            .guides-page-body .guide-title {font-size:14px;margin-bottom:4px;}
+            .guides-page-body .guide-badge {font-size:10px;margin-bottom:4px;padding:3px 7px;}
+            .guides-page-body .guide-summary {-webkit-line-clamp:2;font-size:12px;margin-bottom:6px;line-height:1.55;}
+            .guides-page-body .guide-card .guide-tags {display:none;}
+            .guides-page-body .guide-card-footer {padding-top:6px;}
+            .guides-page-body .read-btn {min-height:40px;padding:7px 9px;}
+            .guides-page-body .guide-modal {padding:0;align-items:flex-end;}
+            .guides-page-body .guide-modal-content {max-height:94dvh;border-radius:18px 18px 0 0;width:100%;}
+            .guides-page-body .modal-hero-img {height:180px;}
+            .guides-page-body .modal-inner {padding:16px;}
+            .guides-page-body .modal-title {font-size:20px;}
+            .guides-page-body .guidelines-box {padding:13px;}
+            .guides-page-body .modal-author-info {margin-bottom:14px;padding-bottom:10px;gap:6px;font-size:12px;}
+        }
+        @media(max-width:360px) {
+            .guide-site-inner {width:calc(100% - 16px);}
+            .guide-brand img {width:82px;}
+            .guide-site-actions {gap:4px;}
+            .guide-site-icon {width:32px;height:36px;}
+            .guides-page-body .guide-tab-btn {font-size:11px;}
+            .guides-page-body .guide-tab-btn i {display:none;}
+            .guides-page-body .guides-hero h1 {font-size:17px;}
+        }
+
     </style>
 </head>
-<body class="customer-body">
-    <!-- Top Promo Bar -->
-    <div class="promo-bar promo-bar--ticker" aria-label="ព័ត៌មានប្រូម៉ូសិន">
-        <div class="promo-announcement">
-            <span>សូមស្វាគមន៍មកកាន់ K&amp;C Store - ផ្គត់ផ្គង់ជី ពូជដំណាំ ថ្នាំកសិកម្ម និងពូជសត្វគុណភាពខ្ពស់ | មេរៀនកសិកម្មឥតគិតថ្លៃ | ដឹកជញ្ជូនរហ័សដល់កសិដ្ឋាន</span>
-            <span aria-hidden="true">សូមស្វាគមន៍មកកាន់ K&amp;C Store - ផ្គត់ផ្គង់ជី ពូជដំណាំ ថ្នាំកសិកម្ម និងពូជសត្វគុណភាពខ្ពស់ | មេរៀនកសិកម្មឥតគិតថ្លៃ | ដឹកជញ្ជូនរហ័សដល់កសិដ្ឋាន</span>
-        </div>
-    </div>
-
-    <!-- Main Header -->
-    <header class="store-header">
-        <div class="header-left">
-            <a class="store-logo" href="/" aria-label="K&amp;C Store home">
-                <img src="/static/images/ksc-wordmark.svg?v=kc-name-2" alt="K&amp;C Store" class="h-10 md:h-12 w-auto object-contain cursor-pointer" class="h-10 md:h-12 w-auto object-contain cursor-pointer" style="height: 40px; max-height: 48px; width: auto; object-fit: contain; cursor: pointer;">
-            </a>
-        </div>
-
-        <div class="header-center">
-            <div class="search-box">
-                <input id="headerSearch" type="search" placeholder="ស្វែងរកជី, ពូជដំណាំ, ថ្នាំកសិកម្ម..." onkeypress="if(event.key==='Enter') window.location.href='/?search='+encodeURIComponent(this.value)">
-                <button class="search-btn" onclick="window.location.href='/?search='+encodeURIComponent(document.getElementById('headerSearch').value)"><i class="fas fa-search"></i></button>
-            </div>
-        </div>
-
-        <div class="header-right">
-            <a class="icon-btn" href="/" title="ទៅកាន់ហាងកសិកម្ម" style="margin-right: 8px;">
-                <i class="fas fa-store"></i>
-            </a>
-            <div class="user-menu" id="userActions">
-                <i class="fas fa-user-circle"></i>
+<body class="customer-body guides-page-body">
+    <header class="guide-site-header">
+        <div class="guide-site-inner">
+            <a class="guide-brand" href="/" aria-label="K&amp;C Store"><img src="/static/images/ksc-wordmark.svg?v=kc-name-2" alt="K&amp;C Store"></a>
+            <form class="guide-store-search" action="/" method="get">
+                <input id="headerSearch" name="search" type="search" placeholder="ស្វែងរក ជី, ថ្នាំ, ពូជ, ម្ហូប..." aria-label="ស្វែងរកទំនិញ">
+                <button type="submit" aria-label="ស្វែងរក"><i class="fas fa-search"></i></button>
+            </form>
+            <div class="guide-site-actions">
+                <button type="button" class="guide-site-icon guide-lang" data-kc-language-toggle>EN</button>
+                <a class="guide-site-icon" href="/" aria-label="ទំព័រដើមហាង" title="ទំព័រដើមហាង"><i class="fas fa-store"></i></a>
+                <a class="guide-site-icon" href="/checkout.html" aria-label="កន្ត្រក" title="កន្ត្រក"><i class="fas fa-shopping-cart"></i></a>
+                <a id="guideAccount" class="guide-site-icon" href="/my-account.html" aria-label="គណនី" title="គណនី"><i class="fas fa-user"></i></a>
             </div>
         </div>
     </header>
 
-    <!-- Navigation Bar -->
-    <nav class="nav-bar">
-        <a href="/" class="nav-item"><i class="fas fa-home"></i> ទំព័រដើមហាង</a>
-        <a href="/guides.html" class="nav-item active" style="color: #16a34a; font-weight: 700;"><i class="fas fa-book-open"></i> មេរៀនកសិកម្ម</a>
-        <div class="nav-actions">
-            <a href="/#favorites" class="nav-item nav-action-item"><i class="fas fa-heart"></i> ចំណូលចិត្ត</a>
-            <a href="/checkout.html" class="nav-item nav-action-item"><i class="fas fa-shopping-cart"></i> កន្ត្រក</a>
-            <a href="/contact.html" class="nav-item nav-action-item"><i class="fas fa-phone"></i> ទាក់ទងយើងខ្ញុំ</a>
-        </div>
-    </nav>
-
     <!-- Hero Banner -->
     <div class="guides-hero">
-        <h1><i class="fas fa-graduation-cap"></i> មជ្ឈមណ្ឌលចំណេះដឹង & បច្ចេកទេសកសិកម្ម</h1>
-        <p>ប្រមូលផ្តុំមេរៀន បច្ចេកទេសដាំដុះដំណាំ វិធីសាស្រ្តចិញ្ចឹមសត្វ និងការប្រើប្រាស់ថ្នាំកសិកម្មប្រកបដោយសុវត្ថិភាពខ្ពស់ ពីអ្នកជំនាញកសិកម្មកម្ពុជា</p>
+        <div class="guide-hero-icon" aria-hidden="true"><i class="fas fa-graduation-cap"></i></div>
+        <div class="guide-hero-copy">
+            <span class="guide-hero-kicker">K&amp;C STORE · LEARNING</span>
+            <h1>មជ្ឈមណ្ឌលចំណេះដឹង &amp; បច្ចេកទេសកសិកម្ម</h1>
+            <p><span class="guide-km">រៀនពីបច្ចេកទេសដាំដុះ និងការចិញ្ចឹមសត្វ ដោយងាយស្រួល។</span><span class="guide-en">Learn practical techniques for crops and livestock.</span></p>
+        </div>
         <button id="adminAddGuideBtn" class="admin-add-guide-btn" onclick="openCreateGuideModal()">
             <i class="fas fa-plus-circle"></i> បង្ហោះមេរៀនថ្មី (Admin/Manager)
         </button>
@@ -468,26 +546,26 @@
 
     <!-- Filter & Search Bar -->
     <div class="guides-filter-bar">
-        <div class="guides-tabs">
-            <button class="guide-tab-btn active" data-category="all" onclick="filterCategory('all')">
+        <div class="guides-tabs" role="group" aria-label="ប្រភេទមេរៀន">
+            <button type="button" aria-pressed="true" class="guide-tab-btn active" data-category="all" onclick="filterCategory('all')">
                 <i class="fas fa-layer-group"></i> មេរៀនទាំងអស់
             </button>
-            <button class="guide-tab-btn" data-category="ដំណាំ" onclick="filterCategory('ដំណាំ')">
+            <button type="button" aria-pressed="false" class="guide-tab-btn" data-category="ដំណាំ" onclick="filterCategory('ដំណាំ')">
                 <i class="fas fa-wheat-awn"></i> បច្ចេកទេសដំណាំ
             </button>
-            <button class="guide-tab-btn" data-category="សត្វ" onclick="filterCategory('សត្វ')">
+            <button type="button" aria-pressed="false" class="guide-tab-btn" data-category="សត្វ" onclick="filterCategory('សត្វ')">
                 <i class="fas fa-paw"></i> ការចិញ្ចឹមសត្វ
             </button>
         </div>
 
         <div class="guide-search-box">
             <i class="fas fa-search"></i>
-            <input type="text" id="guideSearchInput" placeholder="ស្វែងរកតាមចំណងជើង មេរៀន ឬពាក្យគន្លឹះ..." oninput="handleSearch(this.value)">
+            <input type="text" id="guideSearchInput" aria-label="ស្វែងរក" placeholder="ស្វែងរកតាមចំណងជើង មេរៀន ឬពាក្យគន្លឹះ..." oninput="handleSearch(this.value)">
         </div>
     </div>
 
     <!-- Guides Grid -->
-    <p class="guide-count" id="guideCatalogCount" aria-live="polite"></p>
+    <div class="guide-list-heading"><h2>មេរៀនកសិកម្ម</h2><p class="guide-count" id="guideCatalogCount" aria-live="polite"></p></div>
         <div id="guidesGrid" class="guides-grid">
         <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: #64748b;">
             <i class="fas fa-spinner fa-spin fa-2x"></i>
@@ -496,9 +574,9 @@
     </div>
 
     <!-- Guide Reading Modal -->
-    <div id="guideModal" class="guide-modal" onclick="if(event.target===this) closeGuideModal()">
+    <div id="guideModal" class="guide-modal" role="dialog" aria-modal="true" aria-labelledby="modalGuideTitle" onclick="if(event.target===this) closeGuideModal()">
         <div class="guide-modal-content">
-            <button class="modal-close-btn" onclick="closeGuideModal()"><i class="fas fa-times"></i></button>
+            <button type="button" class="modal-close-btn" onclick="closeGuideModal()" aria-label="បិទ"><i class="fas fa-times"></i></button>
             <img id="modalGuideImage" class="modal-hero-img" src="" alt="">
             <div class="modal-inner">
                 <span id="modalGuideCategory" class="guide-badge crops"></span>
@@ -618,6 +696,10 @@
             presentGuides();
             fetchGuides();
             checkUserRole();
+            document.getElementById('guidesGrid').addEventListener('click', event => { const card = event.target.closest('[data-lesson-id]'); if (card) openGuideModal(card.dataset.lessonId); });
+            document.addEventListener('keydown', event => { if(event.key === 'Escape' && document.getElementById('guideModal').classList.contains('active')) closeGuideModal(); });
+            new MutationObserver(() => renderGuides()).observe(document.documentElement, {attributes:true,attributeFilter:['lang']});
+            try { if(!localStorage.getItem('of_user')) document.getElementById('guideAccount').href='/login'; } catch (_) {}
         });
 
         function checkUserRole() {
@@ -674,6 +756,7 @@
             currentCategory = cat;
             document.querySelectorAll('.guide-tab-btn').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.category === cat);
+                btn.setAttribute('aria-pressed', String(btn.dataset.category === cat));
             });
             renderGuides();
         }
@@ -694,6 +777,7 @@
                 return matchesCat && matchesSearch;
             });
 
+            document.getElementById('guideCatalogCount').textContent = filtered.length + (filtered.length !== allGuides.length ? ' / ' + allGuides.length : '') + (document.documentElement.lang === 'en' ? ' lessons' : ' មេរៀន');
             if (!filtered.length) {
                 grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 60px; color: #64748b;"><i class="fas fa-book-open fa-3x" style="opacity: 0.3; margin-bottom: 12px;"></i><p>មិនមានមេរៀនដែលត្រូវនឹងលក្ខខណ្ឌស្វែងរកនេះទេ។</p></div>';
                 return;
@@ -707,7 +791,7 @@
                 const tagsHtml = (g.tags || []).map(t => `<span class="guide-tag">#${escapeHtml(t)}</span>`).join('');
 
                 return `
-                    <div class="guide-card" onclick="openGuideModal('${escapeHtml(g.id || g._id)}')">
+                    <article class="guide-card" data-lesson-id="${escapeHtml(g.id || g._id)}">
                         <img class="guide-card-img" src="${escapeHtml(window.storeGuideCover(g))}" alt="${escapeHtml(g.title)}" loading="lazy" onerror="this.onerror=null;this.src='/static/images/catalog/placeholder.svg'">
                         <div class="guide-card-body">
                             <span class="guide-badge ${badgeClass}"><i class="fas ${badgeIcon}"></i> ${escapeHtml(g.category_type || 'ទូទៅ')}</span>
@@ -719,7 +803,7 @@
                                 <button class="read-btn" type="button"><i class="fas fa-book-reader"></i> អានមេរៀន</button>
                             </div>
                         </div>
-                    </div>
+                    </article>
                 `;
             }).join('');
         }
@@ -810,6 +894,7 @@
             document.getElementById('modalGuideTags').innerHTML = (guide.tags || []).map(t => `<span class="guide-tag">#${escapeHtml(t)}</span>`).join('');
 
             document.getElementById('guideModal').classList.add('active');
+            document.querySelector('#guideModal .modal-close-btn').focus();
             document.body.style.overflow = 'hidden';
         }
 
@@ -890,7 +975,7 @@
                 .replace(/'/g, '&#039;');
         }
     </script>
-    <script src="/static/js/customer/store-language.js?v=2" defer></script>
+    <script src="/static/js/customer/store-language.js?v=checkout-mobile-3" defer></script>
 </body>
 </html>
 
