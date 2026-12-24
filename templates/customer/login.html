@@ -8,374 +8,78 @@
     <link rel="icon" type="image/png" href="/static/images/ksc-wordmark.svg?v=kc-name-2">
     <link rel="apple-touch-icon" href="/static/images/ksc-wordmark.svg?v=kc-name-2">
     <link rel="stylesheet" href="/static/css/customer/styles.css?v=khmer-font-1">
-    <link rel="stylesheet" href="/static/css/customer/group3-style.css?v=banners-1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
-        body {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            background-color: #f2f5f3;
-            font-family: 'Battambang', sans-serif;
-            background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(240, 247, 243, 0.88)), url("https://images.unsplash.com/photo-1500651230702-0e2d8a49d4ad?auto=format&fit=crop&w=1400&q=80");
-            background-position: center;
-            background-size: cover;
-            background-attachment: fixed;
-        }
-
-        .form-container {
-            /* Start hidden for transition */
-            opacity: 0;
-            transform: translateY(10px);
-            transition: opacity 0.3s ease, transform 0.3s ease;
-            /* Ensure it doesn't take up space when hidden */
-            position: absolute;
-            width: 100%;
-            pointer-events: none;
-        }
-
-        .form-container.active {
-            opacity: 1;
-            transform: translateY(0);
-            position: static;
-            pointer-events: auto;
-        }
-
-        .brand-link {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-            color: var(--ink, #1d252c);
-            margin-bottom: 2rem;
-        }
-
-        .login-container {
-            background: rgba(255, 255, 255, 0.97);
-            padding: 2rem;
-            border-radius: 18px;
-            box-shadow: 0 20px 45px rgba(31, 42, 48, 0.16);
-            width: 100%;
-            max-width: 420px;
-            position: relative;
-            overflow: hidden;
-            text-align: center;
-            backdrop-filter: blur(8px);
-        }
-
-        .login-container h1 {
-            margin-bottom: 0.35rem;
-            color: var(--ink, #1d252c);
-        }
-
-        .login-subtitle {
-            margin: 0 0 1.25rem;
-            color: var(--muted, #62717d);
-            font-size: 0.95rem;
-        }
-
-        .form-group {
-            margin-bottom: 1rem;
-            text-align: left;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            color: var(--muted, #62717d);
-            font-weight: 500;
-        }
-
-        .form-group input {
-            width: 100%;
-            padding: 0.75rem;
-            border: 1px solid #ccc;
-            border-color: var(--line, #d9e0e4);
-            border-radius: 4px;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .form-group input:focus {
-            outline: none;
-            border-color: var(--green, #2f7d5a);
-            box-shadow: 0 0 0 3px rgba(47, 125, 90, 0.1);
-        }
-
-        .password-field {
-            position: relative;
-        }
-
-        .password-field input {
-            padding-right: 2.85rem;
-        }
-
-        .password-toggle {
-            position: absolute;
-            top: 50%;
-            right: 8px;
-            width: 34px;
-            height: 34px;
-            display: inline-grid;
-            place-items: center;
-            transform: translateY(-50%);
-            border: 0;
-            border-radius: 7px;
-            color: #62717d;
-            background: transparent;
-            cursor: pointer;
-        }
-
-        .password-toggle:hover,
-        .password-toggle:focus-visible {
-            color: #16a34a;
-            background: #f0fdf4;
-            outline: none;
-        }
-
-
-        .auth-step-copy {
-            margin: 0 0 1.25rem;
-            color: #62717d;
-            font-size: 0.95rem;
-            line-height: 1.55;
-        }
-
-        .auth-step-copy strong {
-            color: #171717;
-        }
-
-        .otp-input {
-            text-align: center;
-            font-size: 1.4rem;
-            font-weight: 900;
-            letter-spacing: 0.28rem;
-        }
-
-        .local-otp-hint {
-            min-height: 20px;
-            margin: 0.7rem 0 0;
-            color: #bd0f18;
-            font-size: 0.85rem;
-            font-weight: 900;
-        }
-
-        .local-otp-hint:empty {
-            display: none;
-        }
-
-        .otp-resend-link {
-            margin-top: 0.35rem;
-            border: 0;
-            padding: 0;
-            color: #e9151f;
-            background: transparent;
-            font: inherit;
-            font-size: 0.9rem;
-            font-weight: 900;
-            cursor: pointer;
-            text-decoration: underline;
-        }
-
-        .otp-resend-link:disabled {
-            color: #94a3b8;
-            cursor: wait;
-        }
-
-        .otp-mail-note {
-            margin: 0.4rem 0 0;
-            color: #62717d;
-            font-size: 0.82rem;
-            line-height: 1.45;
-        }
-
-        .btn {
-            width: 100%;
-            padding: 0.75rem;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 1rem;
-            font-weight: 500;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--green, #2f7d5a), #245e45);
-            color: white;
-            box-shadow: 0 10px 20px rgba(47, 125, 90, 0.18);
-        }
-
-        .btn-primary:hover {
-            background-color: var(--green-dark, #245e45);
-        }
-
-        .btn-google {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            background-color: #db4437;
-            color: white;
-            margin-top: 1rem;
-            text-decoration: none;
-        }
-
-        .btn-google:hover {
-            background-color: #c23327;
-        }
-
-        .divider {
-            margin: 1.5rem 0;
-            border-top: 1px solid #eee;
-        }
-
-        .demo-login-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 0.6rem;
-            margin-top: 1rem;
-        }
-
-        .demo-login-btn {
-            min-height: 42px;
-            border: 1px solid var(--line, #d9e0e4);
-            border-radius: 6px;
-            color: #244233;
-            background: #f7fbf8;
-            cursor: pointer;
-            font-weight: 700;
-        }
-
-        .demo-login-btn:hover {
-            border-color: var(--green, #2f7d5a);
-            background: #edf7f0;
-        }
-
-        .register-link {
-            margin-top: 1.5rem;
-            color: var(--muted, #62717d);
-        }
-
-        .register-link a {
-            color: var(--green, #2f7d5a);
-            font-weight: 500;
-            text-decoration: none;
-        }
-
-        .register-link a:hover {
-            text-decoration: underline;
-        }
-
-        .login-page-body {
-            display: block;
-            min-height: 100vh;
-            background: #f5f6f8;
-            font-family: 'Battambang', sans-serif;
-        }
-
-        .login-page-main {
-            width: min(100% - 36px, 480px);
-            display: grid;
-            place-items: center;
-            margin: 34px auto 44px;
-        }
-
-        .login-container {
-            max-width: 460px;
-            border: 1px solid #e5e7eb;
-            border-radius: 8px;
-            box-shadow: 0 14px 34px rgba(28, 35, 45, 0.12);
-        }
-
-        .login-container h1 {
-            color: #171717;
-            font-weight: 900;
-        }
-
-        .form-group input {
-            border-radius: 7px;
-        }
-
-        .form-group input:focus {
-            border-color: #16a34a;
-            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
-        }
-
-        .btn-primary {
-            border-radius: 7px;
-            background: #16a34a;
-            box-shadow: 0 10px 20px rgba(22, 163, 74, 0.18);
-            font-weight: 900;
-        }
-
-        .btn-primary:hover {
-            background: #15803d;
-        }
-
-        .demo-login-btn:hover {
-            border-color: #16a34a;
-            color: #16a34a;
-            background: #f0fdf4;
-        }
-
-        .register-link a {
-            color: #16a34a;
-            font-weight: 900;
-        }
+        .login-page-body{margin:0;background:#f4f6fb;color:#182334;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+        .login-page-body .auth-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:1120px;margin:0 auto;padding:16px 24px;background:transparent}
+        .auth-brand{display:flex;align-items:center;flex:0 1 auto;min-width:0;text-decoration:none}.auth-brand img{width:clamp(105px,25vw,145px);height:auto;display:block}
+        .auth-nav{display:flex;gap:8px;align-items:center;flex:none}.auth-nav a,.auth-nav button{min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #dfe6f2;border-radius:11px;background:white;color:#233e87;padding:8px 12px;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap;cursor:pointer}
+        .auth-nav a:hover,.auth-nav button:hover{background:#edf3ff}.auth-nav .auth-home{border-color:transparent;background:transparent}
+        .auth-nav .auth-home i{color:#2457df}
+        .login-page-main{width:min(calc(100% - 36px),980px);margin:26px auto 32px;flex:1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);align-items:center;gap:24px;min-width:0}
+        .auth-intro{position:relative;overflow:hidden;isolation:isolate;align-self:stretch;min-height:475px;border-radius:26px;background:linear-gradient(145deg,#1a3fcb,#244fd5 55%,#4b388f);color:white;display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,4vw,45px);box-shadow:0 18px 50px #2048a619}
+        .auth-intro:before,.auth-intro:after{content:"";position:absolute;border-radius:50%;z-index:-1;border:1px solid #ffffff25}.auth-intro:before{width:340px;height:340px;right:-140px;top:-95px;background:#ffffff0b}.auth-intro:after{width:400px;height:400px;left:-230px;bottom:-230px;background:#ffffff0e}
+        .auth-kicker{align-self:flex-start;background:#ffffff25;border:1px solid #ffffff30;border-radius:100px;padding:5px 12px;font-weight:700;font-size:12px;margin:0 0 15px;letter-spacing:.04em}
+        .auth-intro h2{font-size:clamp(25px,3.1vw,37px);line-height:1.5;margin:0 0 12px;color:white;font-weight:900;overflow-wrap:anywhere}
+        .auth-intro p{font-size:15px;line-height:1.75;color:#e6edff;margin:0 0 22px}
+        .auth-benefits{display:grid;gap:12px}.auth-benefit{display:flex;gap:12px;align-items:center;color:#f4f7ff;font-size:14px;font-weight:700}.auth-benefit i{width:38px;min-width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#ffffff25;color:white}
+        .login-container{width:100%;max-width:500px;min-width:0;background:#fff;border:1px solid #e4e8f1;border-radius:25px;box-shadow:0 14px 42px #1a2f5e0e;padding:clamp(24px,4vw,40px);text-align:left;position:relative;overflow:visible;margin:0 auto}
+        .form-container{display:none;min-width:0}.form-container.active{display:block}
+        .login-container h1{font-size:clamp(24px,3vw,30px);font-weight:900;line-height:1.45;color:#142039;margin:0 0 5px;overflow-wrap:anywhere}
+        .login-subtitle,.auth-step-copy{color:#66758a;font-size:14px;line-height:1.65;margin:0 0 22px;overflow-wrap:anywhere}
+        .auth-step-copy strong{color:#25344e;word-break:break-word}
+        .form-group{margin:0 0 15px;text-align:left;min-width:0}
+        .form-group label{display:block;color:#334155;font-size:13px;font-weight:700;margin:0 0 6px}
+        .login-container .form-group input:not([type=hidden]){display:block;width:100%;max-width:100%;min-width:0;border:1px solid #dce2ed;background:#fbfcff;border-radius:11px;padding:11px 13px;font-size:16px;min-height:48px;line-height:1.5;color:#172033;transition:border-color .15s,box-shadow .15s}
+        .login-container .form-group input:focus{outline:none;border-color:#3462ea;box-shadow:0 0 0 3px #2457df17;background:white}
+        .password-field{position:relative;min-width:0}.login-container .password-field input:not([type=hidden]){padding-right:48px}
+        .password-toggle{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:42px;height:42px;display:grid;place-items:center;border:0;border-radius:9px;color:#64748b;background:transparent;cursor:pointer;font-size:16px}
+        .password-toggle:hover,.password-toggle:focus-visible{color:#2457df;background:#edf3ff;outline:none}
+        .auth-forgot{display:flex;justify-content:flex-end;margin:-3px 0 13px}.auth-forgot a,.register-link a{color:#2457df;font-weight:700;text-decoration:none}.auth-forgot a:hover,.register-link a:hover{text-decoration:underline}.auth-forgot a{font-size:13px}
+        .login-container .btn{width:100%;min-height:49px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:11px;padding:10px 15px;cursor:pointer;font-weight:800;font-size:15px;line-height:1.5;text-align:center;text-decoration:none;border:0}
+        .login-container .btn-primary{background:#2457df;color:white;box-shadow:0 7px 18px #2457df25}.login-container .btn-primary:hover{background:#1745c2}
+        .login-container .btn-google{background:white;color:#273349;border:1px solid #dce2ed;box-shadow:none;margin:0}.login-container .btn-google:hover{background:#f7f9ff;border-color:#b7c6ef}.btn-google svg{flex:none}
+        .login-container .divider{position:relative;display:flex;align-items:center;gap:12px;margin:20px 0 15px;color:#8490a3;font-size:12px;text-align:center;border:0}.divider:before,.divider:after{content:"";height:1px;background:#e4e8ef;flex:1}
+        .register-link{margin:18px 0 0;color:#66758a;text-align:center;font-size:13px;line-height:1.65}
+        #account-role-note{font-size:12px;line-height:1.65;color:#748196;margin:12px 0 0;text-align:left}
+        .otp-input{text-align:center!important;font-weight:800;letter-spacing:.3em}.local-otp-hint{margin:8px 0 0;color:#bd0f18;font-size:13px}.local-otp-hint:empty{display:none}
+        .otp-resend-link{margin:10px 0 0;border:0;background:none;padding:4px 0;color:#2457df;font-size:13px;font-weight:700;cursor:pointer}.otp-resend-link:disabled{color:#94a3b8;cursor:wait}.otp-mail-note{color:#66758a;font-size:12px;margin:5px 0 0}
+        .auth-footer{text-align:center;color:#758297;font-size:12px;padding:10px 16px max(20px,env(safe-area-inset-bottom));line-height:1.7}.auth-footer a{color:#2457df;text-decoration:none;font-weight:700}
+        @media(max-width:760px){.login-page-body .auth-top{padding:12px 16px;background:#fff;border-bottom:1px solid #e6eaf1}.auth-nav{gap:5px}.auth-nav a,.auth-nav button{min-height:40px;padding:7px 9px}.login-page-main{width:min(calc(100% - 28px),470px);display:block;margin:22px auto;flex:1}.auth-intro{display:none}.login-container{padding:24px;border-radius:20px}.auth-footer{padding-top:6px}}
+        @media(max-width:360px){.login-page-main{width:calc(100% - 20px);margin-top:16px}.login-container{padding:18px}.auth-nav a,.auth-nav button{padding:6px 8px}.auth-nav .auth-home span{display:none}.auth-brand img{width:103px}}
+        @media(prefers-reduced-motion:reduce){.login-container input{transition:none}}
     </style>
 </head>
 
 <body class="login-page-body">
-    <div class="promo-bar">
-        <span><i class="fas fa-tractor"></i> ប្រព័ន្ធគ្រប់គ្រងកសិដ្ឋានទំនើប & ទីផ្សារកសិផលធម្មជាតិ</span>
-        <span>ស្វាគមន៍មកកាន់ K&amp;C Store <i class="fas fa-chevron-down"></i></span>
-        <span>ភាសា: ខ្មែរ | USD $ <i class="fas fa-chevron-down"></i></span>
-    </div>
-
-    <header class="store-header">
-        <div class="header-left">
-            <a class="store-logo" href="/" aria-label="K&amp;C Store home">
-                <img src="/static/images/ksc-wordmark.svg?v=kc-name-2" alt="K&amp;C Store" class="h-10 md:h-12 w-auto object-contain cursor-pointer" style="height: 40px; max-height: 48px; width: auto; object-fit: contain; cursor: pointer;" />
-            </a>
-        </div>
-
-        <div class="header-center">
-            <div class="search-box">
-                <input type="search" placeholder="ស្វែងរកផលិតផលកសិកម្ម, បន្លែ, ផ្លែឈើ...">
-                <button class="search-btn"><i class="fas fa-search"></i></button>
-            </div>
-        </div>
-
-        <div class="header-right">
-            <a href="/checkout.html" class="cart-btn">
-                <i class="fas fa-shopping-cart"></i>
-                <strong>កន្ត្រក</strong>
-                <span class="cart-count">0</span>
-            </a>
-            <a href="/" class="promo-back-btn"><i class="fas fa-house"></i> ទំព័រដើម</a>
-        </div>
+    <header class="auth-top">
+        <a class="auth-brand" href="/" aria-label="K&amp;C Store home"><img src="/static/images/ksc-wordmark.svg?v=kc-name-2" alt="K&amp;C Store"></a>
+        <nav class="auth-nav" aria-label="Navigation">
+            <button type="button" data-kc-language-toggle aria-label="Switch to English">EN</button>
+            <a href="/" class="auth-home"><i class="fas fa-house" aria-hidden="true"></i><span>Home</span></a>
+        </nav>
     </header>
 
-    <nav class="nav-bar">
-        <a href="/" class="nav-menu-btn"><i class="fas fa-bars"></i> ប្រភេទកសិផល</a>
-        <a href="/" class="nav-item"><i class="fas fa-home"></i> ដើម</a>
-        <a href="/staff/dashboard" class="nav-item"><i class="fas fa-tasks"></i> កិច្ចការបុគ្គលិក</a>
-        <a href="/contact.html" class="nav-item"><i class="fas fa-phone"></i> ទាក់ទងយើងខ្ញុំ</a>
-        <span class="nav-spacer"></span>
-        <span class="hot-deal"><i class="fas fa-user"></i> LOGIN</span>
-    </nav>
-
     <main class="login-page-main">
+        <aside class="auth-intro">
+            <span class="auth-kicker">K&amp;C STORE</span>
+            <h2>Shop smarter with K&amp;C Store</h2>
+            <p>Sign in to shop, manage your orders and view your invoices in one place.</p>
+            <div class="auth-benefits">
+                <div class="auth-benefit"><i class="fas fa-store" aria-hidden="true"></i><span>Explore products</span></div>
+                <div class="auth-benefit"><i class="fas fa-box" aria-hidden="true"></i><span>Track your orders</span></div>
+                <div class="auth-benefit"><i class="fas fa-receipt" aria-hidden="true"></i><span>View your invoices</span></div>
+            </div>
+        </aside>
     <div class="login-container">
         <!-- Login Form -->
         <div id="loginView" class="form-container active">
             <h1>Welcome back</h1>
-            <p class="login-subtitle">ចូលគណនី K&amp;C Store</p>
+            <p class="login-subtitle">Sign in to K&amp;C Store</p>
             <form id="loginForm">
                 <div class="form-group">
                     <label for="email">Email</label>
-                    <input type="email" id="email" name="email" autocomplete="username" required>
+                    <input type="email" id="email" name="email" autocomplete="username" inputmode="email" placeholder="name@example.com" required>
                 </div>
                 <div class="form-group">
                     <label for="password">Password</label>
@@ -386,10 +90,11 @@
                         </button>
                     </div>
                 </div>
+                <div class="auth-forgot"><a href="#" data-view-target="forgotView">Forgot password?</a></div>
                 <button type="submit" class="btn btn-primary">Login</button>
             </form>
             <p class="register-link" id="account-role-note">ចូលដោយអ៊ីមែល និងពាក្យសម្ងាត់គណនីរបស់អ្នក។ ប្រព័ន្ធនឹងបើកផ្ទាំងតាមតួនាទីគណនី។</p>
-            <div class="divider"></div>
+            <div class="divider"><span>or</span></div>
 
             <a href="/api/auth/google" class="btn btn-google">
                 <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="20" height="20" viewBox="0 0 48 48">
@@ -401,12 +106,12 @@
                 Login with Google
             </a>
             <p class="register-link">Don't have an account? <a href="#" data-view-target="registerView">Register</a></p>
-            <p class="register-link" style="margin-top: 0.5rem;"><a href="#" data-view-target="forgotView">Forgot Password?</a></p>
         </div>
 
         <!-- Register Form -->
         <div id="registerView" class="form-container">
             <h1>Register</h1>
+            <p class="login-subtitle">Create your K&amp;C Store account.</p>
             <form id="registerForm">
                 <div class="form-group">
                     <label for="registerName">Full Name</label>
@@ -516,13 +221,14 @@
         </div>
     </div>
     </main>
+    <footer class="auth-footer"><span>K&amp;C Store</span> · <a href="/contact.html">Contact us</a> · <a href="tel:087515222">087 515 222</a></footer>
 
     <div id="toast" class="toast"></div>
 
-    <script src="/static/js/customer/login.js?v=customer-storefront-4"></script>
+    <script src="/static/js/customer/login.js?v=auth-clean-5"></script>
     <script src="/static/js/customer/delivery-arrival-alert.js?v=arrival-tip-1"></script>
 
-    <script src="/static/js/customer/store-language.js?v=2" defer></script>
+    <script src="/static/js/customer/store-language.js?v=auth-clean-3" defer></script>
 </body>
 
 </html>

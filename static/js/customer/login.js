@@ -396,6 +396,7 @@ function wireEvents() {
         container.querySelectorAll('.form-container').forEach(view => {
             view.classList.toggle('active', view.id === viewId);
         });
+        window.scrollTo({top:0, behavior:"auto"});
     }
     showAuthView = showView;
 
