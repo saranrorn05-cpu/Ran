@@ -12,7 +12,7 @@
     <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.9.14/dist/dotlottie-wc.js" type="module"></script>
 <style>
 #liveDeliveryPanel[hidden],#liveDeliveryPanel [hidden]{display:none!important}.live-delivery-panel{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:17px;min-width:0;box-shadow:0 3px 12px #0f172a0a;color:#17243b}.live-delivery-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.live-delivery-head h2{margin:3px 0;font-size:18px;line-height:1.5;color:#17243b}.live-delivery-head h2 i{color:#2457dc}.live-delivery-kicker{font-size:10px;font-weight:800;letter-spacing:.1em;color:#64748b}.live-delivery-badge{border-radius:99px;padding:5px 10px;background:#f1f5f9;color:#64748b;font-size:11px;font-weight:700;white-space:nowrap}.live-delivery-badge.is-live{color:#147647;background:#dcfce7}.live-delivery-panel>p{margin:12px 0;font-weight:700;color:#334155;line-height:1.6}.live-delivery-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:#f4f7fb;border-radius:12px;margin:10px 0}.live-delivery-meta small{display:block;color:#64748b;font-size:12px;line-height:1.5}.live-delivery-meta strong{font-size:20px;color:#2457dc}.live-delivery-button,.live-delivery-secondary{min-height:44px;border:0;background:#2457dc;color:white;border-radius:11px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer}.live-delivery-secondary{background:#edf3ff;color:#2457dc}.live-delivery-note{display:block;color:#64748b;font-size:11px;line-height:1.55;margin-top:10px}.live-delivery-note a{color:#2457dc;text-decoration:underline}#liveDeliveryMapStage{position:relative;isolation:isolate;margin:10px 0;border-radius:13px;overflow:hidden;border:1px solid #dbe4ed;background:#e2e8f0}#liveDeliveryMap{height:350px;width:100%;z-index:0}#liveDeliveryMapNotice{position:absolute;inset:0;z-index:900;display:grid;place-items:center;text-align:center;padding:15px;background:#e8eef5e8;pointer-events:none;font-size:13px;color:#475569}#liveDeliveryLogin{display:inline-flex;color:#2457dc;font-weight:700;margin:8px 0} @media(max-width:600px){.live-delivery-panel{padding:13px}.live-delivery-head h2{font-size:16px}#liveDeliveryMap{height:clamp(230px,42dvh,340px)}.live-delivery-button,.live-delivery-secondary{width:100%}}
-</style></head>
+</style><style>#replayVoiceBtn[hidden],#orderConfirmationKhmer[hidden]{display:none!important;}</style></head>
 <body class="customer-body payment-success-body">
     <div class="promo-bar" style="background: #2563eb !important; color: #ffffff !important;">
         <span><i class="fas fa-truck"></i> ដឹកជញ្ជូនឥតគិតថ្លៃ ចាប់ពី 3 មុខឡើងទៅ | K&amp;C Store</span>
@@ -63,10 +63,11 @@
                     <span id="successKicker" class="success-kicker">Payment Successfully</span>
                     <h1 id="successTitle">Your order is paid.</h1>
                     <p id="successMessage">We are loading your purchase details.</p>
+                    <p id="orderConfirmationKhmer" lang="km" hidden style="font-size:15px;line-height:1.8;color:#166534;font-weight:700;margin:10px 0 0;"></p>
                     <div class="payment-success-actions">
                         <a class="primary-action" href="/">Home</a>
                         <a class="ghost-btn" href="/history.html">View history</a>
-                        <button id="replayVoiceBtn" class="ghost-btn" type="button" title="ស្តាប់សំឡេងបញ្ជាក់"><i class="fas fa-volume-high"></i> ស្តាប់សំឡេង</button>
+                        <button id="replayVoiceBtn" class="ghost-btn" type="button" hidden title="ស្តាប់សំឡេងបញ្ជាក់"><i class="fas fa-volume-high"></i> ស្តាប់សំឡេង</button>
                         <button id="cancelOrderBtn" class="ghost-btn danger-btn" type="button" hidden><i class="fas fa-ban"></i> Cancel order</button>
                         <a id="successReviewBtn" class="ghost-btn" href="#" hidden><i class="fas fa-star"></i> Rating</a>
                     </div>
@@ -209,72 +210,9 @@
     </footer>
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
-    <script src="/static/js/customer/payment-success.js?v=voice-km-2"></script>
+    <script src="/static/js/customer/payment-success.js?v=voice-km-exact-3"></script>
     <script src="/static/js/customer/delivery-arrival-alert.js?v=arrival-tip-1"></script>
-    <script>
-        function speakKhmerVoice() {
-            // Stop any pending speech synthesis right away
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-            }
 
-            // High-quality Khmer Voice (Local MP3 first, Google Translate TTS fallback)
-            const khmerText = encodeURIComponent("ការបញ្ជាទិញរបស់អ្នកទទួលបានជោគជ័យហើយ! សូមអរគុណសម្រាប់ការគាំទ្រ K&amp;C Store");
-            const localAudioUrl = "/static/audio/order-success-km.mp3?v=1";
-            const googleTtsUrl = `https://translate.google.com/translate_tts?ie=UTF-8&tl=km&client=tw-ob&q=${khmerText}`;
-
-            const audio = new Audio(localAudioUrl);
-            const playPromise = audio.play();
-            if (playPromise !== undefined) {
-                playPromise.catch(error => {
-                    console.warn("Autoplay blocked or local audio failed, trying Google TTS:", error);
-                    const streamAudio = new Audio(googleTtsUrl);
-                    streamAudio.play().catch(streamErr => {
-                        console.warn("Autoplay blocked, waiting for user gesture:", streamErr);
-                        // Fallback: If Web Speech API supports km-KH
-                        if ('speechSynthesis' in window) {
-                            const voices = window.speechSynthesis.getVoices?.() || [];
-                            const kmVoice = voices.find(v => v.lang === 'km-KH' || v.lang?.startsWith('km') || /khmer/i.test(v.name));
-                            if (kmVoice) {
-                                const utterance = new SpeechSynthesisUtterance("ការបញ្ជាទិញរបស់អ្នកទទួលបានជោគជ័យហើយ! សូមអរគុណ");
-                                utterance.voice = kmVoice;
-                                utterance.lang = 'km-KH';
-                                window.speechSynthesis.speak(utterance);
-                            }
-                        }
-                    });
-                });
-            }
-        }
-
-        // Trigger automatically on page load
-        document.addEventListener('DOMContentLoaded', () => {
-            // Stop any existing English speech synthesis right away
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-            }
-            speakKhmerVoice();
-
-            // Fallback for browser autoplay policy: trigger on first user gesture
-            const onFirstUserGesture = () => {
-                if (!window.hasSpokenKhmer) {
-                    speakKhmerVoice();
-                    window.hasSpokenKhmer = true;
-                }
-            };
-
-            ['click', 'touchstart', 'keydown'].forEach(evt => {
-                document.body.addEventListener(evt, onFirstUserGesture, { once: true, passive: true });
-            });
-
-            // Replay voice narration button ("ស្តាប់សំឡេង")
-            document.querySelector('#replayVoiceBtn')?.addEventListener('click', (e) => {
-                e.preventDefault();
-                window.hasSpokenKhmer = true;
-                speakKhmerVoice();
-            });
-        });
-    </script>
     <script src="/static/js/customer/store-language.js?v=2" defer></script>
 <script src="/static/js/customer/live-delivery-map.js?v=1"></script></body>
 </html>

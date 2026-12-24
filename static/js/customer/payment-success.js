@@ -417,6 +417,7 @@ function renderOrder(order) {
     if (pickupNode) pickupNode.textContent = order.pickup_time || "-";
     renderTracking(order);
     renderArrivalCountdown(order);
+    renderOrderConfirmation(order);
 
     const statusBadge = document.querySelector("#paymentStatusBadge");
     statusBadge.textContent = order.payment_status || (isPaid ? "Paid" : "Pending");
@@ -586,90 +587,80 @@ document.querySelector("#refreshTrackingBtn")?.addEventListener("click", () => {
 
 document.querySelector("#cancelOrderBtn")?.addEventListener("click", cancelCurrentOrder);
 
-// ==========================================
-// HIGH-QUALITY KHMER VOICE AUDIO PLAYER
-// ==========================================
-const KHMER_ORDER_CONFIRMATION_TEXT = "ការបញ្ជាទិញរបស់អ្នកទទួលបានជោគជ័យហើយ! សូមអរគុណសម្រាប់ការគាំទ្រ K&C Store";
-let currentKhmerAudio = null;
-
+// A single, verified Khmer recording. Never fall back to unrelated or truncated speech.
+const KHMER_ORDER_CONFIRMATION_TEXT = "សូមអរគុណ ការបញ្ជាទិញរបស់លោកអ្នកទទួលបានជោគជ័យហើយ។ សូមអរគុណសម្រាប់ការគាំទ្រ K&C Store។";
+const KHMER_ORDER_CONFIRMATION_AUDIO = "/static/audio/order-success-km-exact-v2.mp3";
+let confirmationAudio = null;
+let confirmationClipAvailable = false;
+let confirmationClipChecked = false;
+let validConfirmationOrder = "";
+let autoPlayedOrder = "";
+function updateConfirmationVoiceControl() {
+    const replay = document.querySelector("#replayVoiceBtn");
+    if (replay) replay.hidden = !(confirmationClipAvailable && validConfirmationOrder);
+}
+async function checkConfirmationClip() {
+    if (confirmationClipChecked) return;
+    confirmationClipChecked = true;
+    try {
+        const response = await fetch(KHMER_ORDER_CONFIRMATION_AUDIO, {method: "HEAD", cache: "no-store"});
+        confirmationClipAvailable = response.ok && String(response.headers.get("Content-Type") || "").startsWith("audio/");
+    } catch (_) { confirmationClipAvailable = false; }
+    updateConfirmationVoiceControl();
+    if (confirmationClipAvailable && validConfirmationOrder) tryPlayConfirmationOnce();
+}
 function speakKhmerVoice() {
-    // 1. Immediately cancel any speech synthesis to prevent English voice fallback
-    if ("speechSynthesis" in window) {
-        try {
-            window.speechSynthesis.cancel();
-        } catch (_) {}
+    if (!validConfirmationOrder || !confirmationClipAvailable) return Promise.resolve(false);
+    if (confirmationAudio) {
+        confirmationAudio.pause();
+        confirmationAudio.currentTime = 0;
     }
-
-    // 2. Stop any currently playing audio
-    if (currentKhmerAudio) {
-        try {
-            currentKhmerAudio.pause();
-            currentKhmerAudio.currentTime = 0;
-        } catch (_) {}
-    }
-
-    // 3. Play high-quality Khmer voice: local audio file first, Google Translate TTS fallback
-    const khmerText = encodeURIComponent(KHMER_ORDER_CONFIRMATION_TEXT);
-    const localAudioUrl = "/static/audio/order-success-km.mp3?v=1";
-    const googleTtsUrl = `https://translate.google.com/translate_tts?ie=UTF-8&tl=km&client=tw-ob&q=${khmerText}`;
-
-    const audio = new Audio(localAudioUrl);
-    currentKhmerAudio = audio;
-
-    const playPromise = audio.play();
-    if (playPromise !== undefined) {
-        playPromise.catch((error) => {
-            console.warn("Local audio autoplay prevented, trying Google TTS stream fallback:", error);
-            const streamAudio = new Audio(googleTtsUrl);
-            currentKhmerAudio = streamAudio;
-            streamAudio.play().catch((streamErr) => {
-                console.warn("Autoplay blocked by browser policy, waiting for user gesture:", streamErr);
-                if ("speechSynthesis" in window) {
-                    const voices = window.speechSynthesis.getVoices?.() || [];
-                    const kmVoice = voices.find((v) => v.lang === "km-KH" || v.lang?.startsWith("km") || /khmer/i.test(v.name));
-                    if (kmVoice) {
-                        const utterance = new SpeechSynthesisUtterance("ការបញ្ជាទិញរបស់អ្នកទទួលបានជោគជ័យហើយ! សូមអរគុណ");
-                        utterance.voice = kmVoice;
-                        utterance.lang = "km-KH";
-                        window.speechSynthesis.speak(utterance);
-                    }
-                }
-            });
-        });
+    confirmationAudio = new Audio(KHMER_ORDER_CONFIRMATION_AUDIO);
+    return Promise.resolve(confirmationAudio.play()).then(() => true).catch(() => false);
+}
+async function tryPlayConfirmationOnce() {
+    const id = validConfirmationOrder;
+    if (!id || !confirmationClipAvailable || autoPlayedOrder === id) return;
+    let lastOrder = "";
+    try { lastOrder = localStorage.getItem("of_last_success_order_id") || ""; if (sessionStorage.getItem("kc_order_voice_" + id)) return; } catch (_) {}
+    // A history view is not a new checkout confirmation.
+    if (lastOrder !== id) return;
+    autoPlayedOrder = id;
+    const played = await speakKhmerVoice();
+    if (played) {
+        try { sessionStorage.setItem("kc_order_voice_" + id, "1"); } catch (_) {}
+    } else {
+        autoPlayedOrder = ""; // Allow one genuine user gesture to retry on browsers blocking autoplay.
     }
 }
-
-function initVoiceNarration() {
-    window.hasSpokenKhmer = false;
-
-    // Stop any pending speech synthesis right away
-    if ("speechSynthesis" in window) {
-        try {
-            window.speechSynthesis.cancel();
-        } catch (_) {}
+function renderOrderConfirmation(order) {
+    const valid = order && order.order_code && !["cancelled", "delivery failed", "failed"].includes(String(order.status || "").toLowerCase());
+    validConfirmationOrder = valid ? String(order.id || order._id || currentOrderId || "") : "";
+    const caption = document.querySelector("#orderConfirmationKhmer");
+    if (caption) {
+        caption.hidden = !valid;
+        if (valid) caption.textContent = KHMER_ORDER_CONFIRMATION_TEXT;
     }
-
-    // Play on page load
-    speakKhmerVoice();
-
-    // Fallback for strict browser autoplay policies: trigger on first user interaction
-    const onFirstUserGesture = () => {
-        if (!window.hasSpokenKhmer) {
-            speakKhmerVoice();
-            window.hasSpokenKhmer = true;
+    updateConfirmationVoiceControl();
+    if (valid) {
+        checkConfirmationClip();
+    } else if (confirmationAudio) {
+        confirmationAudio.pause();
+    }
+}
+function initVoiceNarration() {
+    updateConfirmationVoiceControl();
+    document.querySelector("#replayVoiceBtn")?.addEventListener("click", (event) => {
+        event.preventDefault();
+        if (validConfirmationOrder) {
+            autoPlayedOrder = validConfirmationOrder;
+            try { sessionStorage.setItem("kc_order_voice_" + validConfirmationOrder, "1"); } catch (_) {}
         }
-    };
-
-    ["click", "touchstart", "keydown"].forEach((evt) => {
-        document.body.addEventListener(evt, onFirstUserGesture, { once: true, passive: true });
-    });
-
-    // Replay button listener ("ស្តាប់សំឡេង")
-    document.querySelector("#replayVoiceBtn")?.addEventListener("click", (e) => {
-        e.preventDefault();
-        window.hasSpokenKhmer = true;
         speakKhmerVoice();
     });
+    document.body.addEventListener("click", (event) => {
+        if (!event.target.closest("#replayVoiceBtn")) tryPlayConfirmationOnce();
+    }, { passive: true });
 }
 
 ensureNotificationBell();
