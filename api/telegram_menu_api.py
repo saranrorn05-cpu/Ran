@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hmac
+import html
 import json
 import logging
 import os
@@ -13,6 +14,7 @@ from urllib.parse import urlparse
 
 from fastapi import APIRouter, Header, HTTPException
 from utils.telegram_shop_assistant import answer as shop_answer
+from utils import telegram_voice as voice_service
 
 from config import (
     PUBLIC_BASE_URL, TELEGRAM_BOT_TOKEN, TELEGRAM_BOT_USERNAME, TELEGRAM_ENABLED,
@@ -67,6 +69,7 @@ COMMANDS = [
     {"command": "start", "description": "ម៉ឺនុយដើម · Main menu"},
     {"command": "menu", "description": "បង្ហាញម៉ឺនុយ · Show menu"},
     {"command": "shop", "description": "ទិញទំនិញ · Shop"},
+    {"command": "voice", "description": "សួរជាសំឡេង · Voice question"},
     {"command": "search", "description": "ស្វែងរកទំនិញ · Search stock"},
     {"command": "invoice", "description": "វិក្កយបត្រ · My invoices"},
     {"command": "orders", "description": "ការបញ្ជាទិញ · My orders"},
@@ -132,6 +135,15 @@ def menu_message(base: str, english: bool = False, command: str = "/start") -> t
     return text, keyboard(base, english)
 
 
+def voice_prompt(base: str) -> tuple[str, dict[str, Any]]:
+    if not voice_service.enabled():
+        return ("មុខងារសំណួរជាសំឡេងមិនទាន់បើកទេ។ សូមវាយឈ្មោះទំនិញជាអក្សរសិន។\nVoice is not enabled; please type your question.", keyboard(base))
+    return ("🎙 <b>សួរជាសំឡេង / Voice question</b>\n"
+            "សូមជ្រើសភាសា ហើយផ្ញើសារសំឡេងមិនលើស ៣០ វិនាទី។ សំឡេងនឹងផ្ញើទៅ Google Speech-to-Text ដើម្បីបម្លែងជាអក្សរ។ កុំផ្ញើព័ត៌មានសម្ងាត់។\n"
+            "Choose a language to allow one short voice note to be processed by Google Speech-to-Text. Do not send private account or payment details.",
+            {"inline_keyboard": [[{"text":"🇰🇭 ខ្មែរ", "callback_data":"voice_km"}, {"text":"🇬🇧 English", "callback_data":"voice_en"}]]})
+
+
 def handle_update(update: dict[str, Any]) -> None:
     """Respond privately or to explicitly addressed public menu commands in groups."""
     base = public_store_url()
@@ -141,11 +153,20 @@ def handle_update(update: dict[str, Any]) -> None:
         msg = callback.get("message") or {}
         chat = msg.get("chat") or {}
         data = callback.get("data")
-        if chat.get("type") != "private" or data not in {"menu_en", "menu_km"}:
+        if chat.get("type") != "private" or data not in {"menu_en", "menu_km", "voice_en", "voice_km"}:
             return
         chat_id = chat.get("id")
         callback_id = callback.get("id")
         if not isinstance(chat_id, int) or not isinstance(callback_id, str):
+            return
+        if data in {"voice_en", "voice_km"}:
+            telegram_call("answerCallbackQuery", {"callback_query_id": callback_id})
+            try:
+                voice_service.consent(chat_id, "en-US" if data == "voice_en" else "km-KH")
+                prompt = "🎙 Send one voice note of up to 30 seconds." if data == "voice_en" else "🎙 សូមផ្ញើសារសំឡេងមួយ មិនលើស ៣០ វិនាទី។"
+            except voice_service.VoiceError:
+                prompt = "Voice is not available. សូមវាយអក្សរសិន។"
+            telegram_call("sendMessage", {"chat_id":chat_id, "text":prompt})
             return
         text, keys = menu_message(base, english=data == "menu_en")
         telegram_call("answerCallbackQuery", {"callback_query_id": callback_id})
@@ -160,6 +181,19 @@ def handle_update(update: dict[str, Any]) -> None:
         return
     chat = message.get("chat") or {}
     if not isinstance(chat.get("id"), int):
+        return
+    if chat.get("type") == "private" and isinstance(message.get("voice"), dict):
+        voice = message["voice"]
+        try:
+            question = voice_service.transcribe(chat["id"], voice, TELEGRAM_BOT_TOKEN, telegram_call)
+            answer, keys = shop_answer(question, base)
+            text = "🎙 <b>សំឡេង / Transcript:</b> " + html.escape(question) + "\n\n" + answer
+        except voice_service.VoiceError:
+            text, keys = voice_prompt(base)
+        except Exception:
+            text, keys = "សូមអភ័យទោស មិនអាចស្គាល់សំឡេងបាន។ សូមវាយអក្សរសិន។", keyboard(base)
+        telegram_call("sendMessage", {"chat_id":chat["id"], "text":text, "parse_mode":"HTML",
+                                      "reply_markup":keys, "disable_web_page_preview":True})
         return
     raw = message.get("text")
     if not isinstance(raw, str) or not raw.strip():
@@ -189,7 +223,9 @@ def handle_update(update: dict[str, Any]) -> None:
         return
     if chat.get("type") != "private":
         return
-    if command == "/invoice":
+    if command == "/voice":
+        text, keys = voice_prompt(base)
+    elif command == "/invoice":
         text, keys = shop_answer("វិក្កយបត្រ", base)
     elif command == "/search":
         question = raw.strip().partition(" ")[2] or "សួស្តី"
