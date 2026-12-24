@@ -412,6 +412,43 @@
             .checkout-page-body .checkout-step-panel,.checkout-page-body .checkout-panel {padding:11px;}
             .checkout-page-body .checkout-mode-option strong {font-size:11px;}
         }
+
+    /* Mobile interactive delivery pin picker, isolated from checkout layout. */
+    html[lang="en"] .map-km, html:not([lang="en"]) .map-en { display:none !important; }
+    .checkout-page-body .checkout-open-map {width:100%;min-height:66px;display:grid;grid-template-columns:42px minmax(0,1fr) 16px;gap:10px;align-items:center;text-align:left;padding:9px 11px;border:1px solid #bfcef7;border-radius:12px;background:#fff;color:#2457dc;cursor:pointer;}
+    .checkout-open-map-icon,.delivery-map-selection-icon {display:grid;place-items:center;width:40px;height:40px;color:#2457dc;background:#edf3ff;border-radius:11px;}
+    .checkout-open-map-copy {display:grid;gap:3px;}
+    .checkout-open-map-copy strong {font-size:14px;font-weight:750;color:#172033;}
+    .checkout-open-map-copy small {font-size:12px;color:#64748b;font-weight:500;line-height:1.4;}
+    #deliveryMapDialog {border:0;padding:0;border-radius:20px;width:min(540px,calc(100% - 24px));max-height:min(780px,calc(100% - 24px));overflow:auto;box-sizing:border-box;background:#fff;color:#172033;box-shadow:0 15px 65px #0f172a40;font-family:system-ui,-apple-system,"Noto Sans Khmer",sans-serif;}
+    #deliveryMapDialog:not([open]) {display:none!important;}
+    #deliveryMapDialog::backdrop {background:#0b1326aa;backdrop-filter:blur(3px);}
+    #deliveryMapDialog :is(button,span,strong,p,small,a,h2,div):not(.leaflet-container):not(.leaflet-pane):not(.leaflet-control) {font-family:system-ui,-apple-system,"Noto Sans Khmer",sans-serif;}
+    #deliveryMapDialog .delivery-map-header {display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 17px 8px;}
+    #deliveryMapDialog .delivery-map-kicker {font-size:10px;letter-spacing:.12em;color:#64748b;font-weight:800;}
+    #deliveryMapDialog h2 {font-size:20px;color:#172033;margin:5px 0 0;line-height:1.4;}
+    #deliveryMapDialog .delivery-map-close {min-height:44px;width:44px;border:0;background:#f1f5f9;color:#334155;border-radius:50%;font-size:26px;display:grid;place-items:center;cursor:pointer;flex:none;}
+    #deliveryMapDialog .delivery-map-instruction {font-size:13px;line-height:1.55;padding:0 17px 10px;margin:0;color:#475569;}
+    #deliveryMapDialog .delivery-map-stage {isolation:isolate;position:relative;margin:0 12px;border-radius:15px;overflow:hidden;border:1px solid #dfe6ed;background:#e7edf3;}
+    #deliveryMapCanvas {height:clamp(230px,46dvh,420px);width:100%;z-index:0;}
+    #deliveryMapDialog .delivery-map-placeholder {position:absolute;inset:0;z-index:1000;display:grid;place-items:center;text-align:center;padding:22px;pointer-events:none;background:#e8eef5f0;color:#475569;font-size:13px;font-weight:650;}
+    #deliveryMapDialog [hidden] {display:none!important;}
+    #deliveryMapDialog .delivery-map-pin {position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);z-index:600;filter:drop-shadow(0 4px 4px #0f172a55);pointer-events:none;}
+    #deliveryMapDialog .delivery-map-locate {position:absolute;right:10px;top:10px;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid #e2e8f0;background:#fff;border-radius:11px;box-shadow:0 3px 12px #0f172a22;color:#2457dc;font-weight:700;font-size:12px;z-index:1100;cursor:pointer;}
+    #deliveryMapDialog .delivery-map-bottom {display:grid;gap:10px;padding:13px 17px max(15px,env(safe-area-inset-bottom));}
+    #deliveryMapDialog .delivery-map-selection {display:flex;gap:10px;align-items:center;min-width:0;}
+    #deliveryMapDialog .delivery-map-selection-icon {flex:none;}
+    #deliveryMapDialog .delivery-map-selection strong {font-size:14px;font-weight:750;}
+    #deliveryMapDialog .delivery-map-selection p {margin:2px 0 0;color:#64748b;font-size:12px;line-height:1.55;overflow-wrap:anywhere;}
+    #deliveryMapDialog .delivery-map-confirm {width:100%;min-height:49px;border:0;border-radius:12px;background:#2457dc;color:#fff;font-size:14px;font-weight:750;cursor:pointer;}
+    #deliveryMapDialog .delivery-map-confirm:disabled {opacity:.5;cursor:not-allowed;}
+    #deliveryMapDialog .delivery-map-privacy {font-size:11px;line-height:1.5;color:#64748b;}
+    #deliveryMapDialog .delivery-map-privacy a {color:#2457dc;text-decoration:underline;}
+    @media(max-width:600px) {
+        #deliveryMapDialog {width:100%;max-width:none;max-height:94dvh;margin:auto 0 0;border-radius:22px 22px 0 0;}
+        #deliveryMapCanvas {height:clamp(220px,44dvh,395px);}
+    }
+
     </style>
 </head>
 <body class="customer-body checkout-page-body">
@@ -628,8 +665,9 @@
                                 <div id="checkoutLocationPreview" class="checkout-location-preview">
                                     ប្រើ GPS ឬបិទភ្ជាប់កូអរដោនេពីផែនទី។
                                 </div>
+                                <button type="button" id="openDeliveryMap" class="checkout-open-map"><span class="checkout-open-map-icon"><i class="fas fa-map-location-dot" aria-hidden="true"></i></span><span class="checkout-open-map-copy"><strong><span class="map-km">ជ្រើសទីតាំងលើផែនទី</span><span class="map-en">Choose on map</span></strong><small><span class="map-km">អូសផែនទី ហើយបញ្ជាក់ចំណុចដឹកជូន</span><span class="map-en">Move the map and confirm your pin</span></small></span><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
                                 <details class="checkout-extra-location">
-                                <summary>ជ្រើសទីតាំងដោយខ្លួនឯង</summary>
+                                <summary><span class="map-km">បញ្ចូលកូអរដោនេ (ជម្រើសផ្សេង)</span><span class="map-en">Enter coordinates (alternative)</span></summary>
                                 <label for="manualDeliveryCoords">កូអរដោនេពីផែនទី (ជាជម្រើស)</label>
                                 <input id="manualDeliveryCoords" inputmode="text" placeholder="11.530000, 104.930000">
                                 <div class="checkout-location-actions">
@@ -779,10 +817,148 @@
         </div>
     </footer>
 
+    <dialog id="deliveryMapDialog" class="delivery-map-dialog" aria-labelledby="deliveryMapHeading">
+    <header class="delivery-map-header">
+        <div><div class="delivery-map-kicker">K&amp;C STORE · DELIVERY</div>
+        <h2 id="deliveryMapHeading"><span class="map-km">កំណត់ទីតាំងដឹកជូន</span><span class="map-en">Set delivery location</span></h2></div>
+        <button id="closeDeliveryMap" type="button" class="delivery-map-close" aria-label="Close map">×</button>
+    </header>
+    <p class="delivery-map-instruction"><span class="map-km">អូសផែនទីឱ្យម្ជុលកណ្ដាលត្រូវចំណុចទទួលទំនិញ។ អ្នកក៏អាចចុចទីតាំងដែលចង់បានផ្ទាល់។</span><span class="map-en">Move the map until the center pin is at your delivery point, or tap a place on the map.</span></p>
+    <div class="delivery-map-stage">
+        <div id="deliveryMapCanvas" aria-label="Interactive delivery map"></div>
+        <div id="deliveryMapPlaceholder" class="delivery-map-placeholder" role="status"><span class="map-km">កំពុងផ្ទុកផែនទី…</span><span class="map-en">Loading map…</span></div>
+        <div id="deliveryMapPin" class="delivery-map-pin" aria-hidden="true" hidden>
+            <svg viewBox="0 0 40 52" width="40" height="52"><path fill="#2457dc" stroke="white" stroke-width="2.6" d="M20 1A18.5 18.5 0 0 1 38.5 19.5C38.5 31 20 51 20 51S1.5 31 1.5 19.5A18.5 18.5 0 0 1 20 1Z"/><circle fill="white" cx="20" cy="19" r="7"/></svg>
+        </div>
+        <button id="locateOnDeliveryMap" type="button" class="delivery-map-locate" aria-label="Use GPS"><i class="fas fa-location-crosshairs" aria-hidden="true"></i> <span class="map-km">ទីតាំងខ្ញុំ</span><span class="map-en">My location</span></button>
+    </div>
+    <div class="delivery-map-bottom">
+        <div class="delivery-map-selection"><span class="delivery-map-selection-icon"><i class="fas fa-map-pin" aria-hidden="true"></i></span><div><strong><span class="map-km">ចំណុចទទួលទំនិញ</span><span class="map-en">Delivery pin</span></strong><p id="deliveryMapSelection" role="status" aria-live="polite"></p></div></div>
+        <button type="button" id="confirmDeliveryMap" class="delivery-map-confirm" disabled><i class="fas fa-check" aria-hidden="true"></i> <span class="map-km">បញ្ជាក់ទីតាំងនេះ</span><span class="map-en">Confirm this location</span></button>
+        <small class="delivery-map-privacy"><span class="map-km">ផែនទីពី OpenStreetMap។ ទីតាំងដែលបញ្ជាក់នឹងភ្ជាប់ជាមួយការបញ្ជាទិញ។</span><span class="map-en">Map by OpenStreetMap. Your confirmed pin is attached to the order.</span> <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener"><span class="map-km">រាយការណ៍បញ្ហាផែនទី</span><span class="map-en">Report a map issue</span></a></small>
+    </div>
+</dialog>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <script src="/static/js/customer/catalog-images.js?v=photo-review-2"></script>
     <script src="/static/js/customer/app.js?v=checkout-mobile-3"></script>
     <script src="/static/js/customer/delivery-arrival-alert.js?v=arrival-tip-1"></script>
     <script src="/static/js/customer/store-language.js?v=checkout-mobile-3" defer></script>
+    <script>
+(function () {
+    "use strict";
+    const byId = id => document.getElementById(id);
+    const dialog = byId("deliveryMapDialog"), canvas = byId("deliveryMapCanvas");
+    const trigger = byId("openDeliveryMap"), confirm = byId("confirmDeliveryMap");
+    const locate = byId("locateOnDeliveryMap"), notice = byId("deliveryMapSelection");
+    const placeholder = byId("deliveryMapPlaceholder"), pin = byId("deliveryMapPin");
+    if (!dialog || !trigger || !canvas || !confirm || !locate || !notice || !placeholder || !pin) return;
+    const lang = () => document.documentElement.lang === "en";
+    const wording = (km,en) => lang() ? en : km;
+    const DEFAULT_POINT = [11.5564, 104.9282]; // Initial Phnom Penh viewport only. Never an automatically saved location.
+    const provinces = {"ភ្នំពេញ":[11.5564,104.9282],"បន្ទាយមានជ័យ":[13.5859,102.9737],"បាត់ដំបង":[13.0957,103.2022],"កំពង់ចាម":[11.9934,105.4635],"កំពង់ឆ្នាំង":[12.2499,104.6693],"កំពង់ស្ពឺ":[11.4533,104.5208],"កំពង់ធំ":[12.7111,104.8886],"កំពត":[10.6104,104.1815],"កណ្ដាល":[11.4833,104.9467],"កែប":[10.4829,104.3167],"កោះកុង":[11.6153,102.9849],"ក្រចេះ":[12.4881,106.0188],"មណ្ឌលគិរី":[12.4558,107.1881],"ឧត្តរមានជ័យ":[14.1817,103.5176],"ប៉ៃលិន":[12.8500,102.6090],"ព្រះសីហនុ":[10.6253,103.5234],"ព្រះវិហារ":[13.8073,104.9805],"ព្រៃវែង":[11.4868,105.3253],"ពោធិ៍សាត់":[12.5388,103.9192],"រតនគិរី":[13.7391,106.9873],"សៀមរាប":[13.3633,103.8564],"ស្ទឹងត្រែង":[13.5259,105.9683],"ស្វាយរៀង":[11.0879,105.7994],"តាកែវ":[10.9908,104.7848],"ត្បូងឃ្មុំ":[11.9000,105.7500]};
+    let map = null, layer = null, loading = null, selected = null, tileReady = false, useToken = 0, timer = null, gpsPending = false;
+    function point(lat,lng) {
+        if (lat === "" || lng === "" || lat == null || lng == null) return null;
+        const a=Number(lat), b=Number(lng);
+        return Number.isFinite(a) && Number.isFinite(b) && Math.abs(a)<=85.051129 && Math.abs(b)<=180 ? [a,b] : null;
+    }
+    function savedPoint() {return point(byId("deliveryLatitude").value,byId("deliveryLongitude").value);}
+    function refresh() {
+        confirm.disabled = !selected || !tileReady || !dialog.open;
+        if (gpsPending) return;
+        notice.textContent = selected ? selected[0].toFixed(6)+", "+selected[1].toFixed(6) :
+            wording("អូស ឬចុចលើផែនទី ដើម្បីជ្រើសទីតាំង។","Move or tap the map to choose a location.");
+    }
+    function mapFailed() {
+        if(!dialog.open || tileReady)return;
+        placeholder.hidden=false;
+        placeholder.textContent=wording("មិនអាចផ្ទុកផែនទីបាន។ បិទផ្ទាំងនេះ រួចប្រើ GPS ឬបញ្ចូលកូអរដោនេ។","Map unavailable. Close this panel and use GPS or enter coordinates.");
+        pin.hidden=true;refresh();
+    }
+    function loadLeaflet() {
+        if(window.L && typeof window.L.map==="function")return Promise.resolve(window.L);
+        if(loading)return loading;
+        loading=new Promise((resolve,reject)=>{
+            const css=document.createElement("link"), js=document.createElement("script");
+            css.rel="stylesheet";css.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+            css.integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=";css.crossOrigin="anonymous";
+            js.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";js.integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=";js.crossOrigin="anonymous";
+            let cssOK=false,jsOK=false;
+            const done=()=>{if(cssOK&&jsOK&&window.L)resolve(window.L);};
+            css.onload=()=>{cssOK=true;done();};js.onload=()=>{jsOK=true;done();};
+            css.onerror=js.onerror=()=>{css.remove();js.remove();reject(new Error("map assets unavailable"));};
+            document.head.append(css,js);
+        }).catch(error=>{loading=null;throw error;});
+        return loading;
+    }
+    function useCenter() {
+        if(!map||!dialog.open)return;
+        const c=map.getCenter().wrap();selected=point(c.lat,c.lng);refresh();
+    }
+    function clean() {
+        ++useToken; gpsPending=false;locate.disabled=false;clearTimeout(timer);
+        if(map){map.remove();map=null;layer=null;}
+        tileReady=false;selected=null;pin.hidden=true;confirm.disabled=true;
+    }
+    trigger.addEventListener("click",async()=>{
+        if(dialog.open)return;
+        if(typeof dialog.showModal!=="function"){document.querySelector(".checkout-extra-location").open=true;return;}
+        dialog.showModal();
+        const token=++useToken;
+        selected=savedPoint();tileReady=false;gpsPending=false;locate.disabled=false;pin.hidden=true;placeholder.hidden=false;
+        placeholder.textContent=wording("កំពុងផ្ទុកផែនទី…","Loading map…");refresh();
+        timer=setTimeout(()=>{if(useToken===token)mapFailed();},12000);
+        try{
+            const L=await loadLeaflet();if(token!==useToken||!dialog.open)return;
+            const initial=selected||provinces[byId("deliveryProvince").value]||DEFAULT_POINT;
+            map=L.map(canvas,{zoomControl:true,scrollWheelZoom:false,attributionControl:true,minZoom:5,maxZoom:19}).setView(initial,selected?17:13);
+            map.attributionControl.setPrefix(false);
+            layer=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{
+                maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
+                referrerPolicy:"strict-origin-when-cross-origin",updateWhenIdle:true,keepBuffer:1
+            });
+            layer.on("tileload",()=>{if(token!==useToken||!dialog.open)return;tileReady=true;placeholder.hidden=true;pin.hidden=false;clearTimeout(timer);refresh();});
+            layer.on("tileerror",()=>{if(token===useToken&&!tileReady)mapFailed();});
+            layer.addTo(map);
+            map.on("moveend",()=>{if(selected)useCenter();});
+            map.on("dragend",useCenter);
+            map.on("click",ev=>{const p=ev.latlng.wrap();selected=point(p.lat,p.lng);map.panTo(p,{animate:false});useCenter();});
+            canvas.addEventListener("keydown",keyboardMove);
+            requestAnimationFrame(()=>{if(map&&token===useToken)map.invalidateSize({pan:false});});
+        }catch(_){if(token===useToken)mapFailed();}
+    });
+    function keyboardMove(event){
+        if(!map||!["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(event.key))return;
+        // Leaflet handles the keyboard pan; capture the center after it finishes.
+        selected=point(map.getCenter().lat,map.getCenter().lng);
+    }
+    byId("closeDeliveryMap").addEventListener("click",()=>dialog.close());
+    dialog.addEventListener("close",()=>{canvas.removeEventListener("keydown",keyboardMove);clean();trigger.focus();});
+    locate.addEventListener("click",()=>{
+        if(!map||!navigator.geolocation){notice.textContent=wording("មិនអាចប្រើ GPS ក្នុង Browser នេះ។","GPS is unavailable in this browser.");return;}
+        const token=useToken; gpsPending=true;locate.disabled=true;
+        notice.textContent=wording("កំពុងរកទីតាំង GPS…","Finding GPS location…");
+        navigator.geolocation.getCurrentPosition(pos=>{
+            if(token!==useToken||!dialog.open||!map)return;
+            gpsPending=false;locate.disabled=false;
+            const p=point(pos.coords.latitude,pos.coords.longitude);
+            if(!p){refresh();return;}
+            selected=p;map.setView(p,17,{animate:false});useCenter();
+        },err=>{
+            if(token!==useToken||!dialog.open)return;
+            gpsPending=false;locate.disabled=false;
+            notice.textContent=wording("មិនអាចយក GPS បាន។ សូមអូសផែនទីជំនួស។","GPS unavailable. Please choose a point on the map instead.");
+        },{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+    });
+    confirm.addEventListener("click",()=>{
+        if(!dialog.open||!selected||!tileReady||typeof setCheckoutLocation!=="function")return;
+        const previous=savedPoint(),address=byId("checkoutForm").querySelector('textarea[name="address"]');
+        const replacingAuto=previous&&address&&address.value.trim()==="ទីតាំង GPS: "+previous[0].toFixed(6)+", "+previous[1].toFixed(6);
+        if(replacingAuto)address.value="";
+        setCheckoutLocation(selected[0],selected[1]);
+        dialog.close();
+    });
+})();
+</script>
 </body>
 </html>
