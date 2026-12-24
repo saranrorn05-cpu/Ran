@@ -16,6 +16,7 @@ from urllib.parse import urlparse
 from fastapi import APIRouter, Header, HTTPException
 from utils.telegram_shop_assistant import answer as shop_answer
 from utils import telegram_voice as voice_service
+from api import telegram_admin_api as admin_reports
 
 from config import (
     PUBLIC_BASE_URL, TELEGRAM_BOT_TOKEN, TELEGRAM_BOT_USERNAME, TELEGRAM_ENABLED,
@@ -76,6 +77,10 @@ COMMANDS = [
     {"command": "invoice", "description": "វិក្កយបត្រ · My invoices"},
     {"command": "orders", "description": "ការបញ្ជាទិញ · My orders"},
     {"command": "contact", "description": "ទំនាក់ទំនង · Contact"},
+    {"command": "sales", "description": "លក់ថ្ងៃនេះ · Admin only"},
+    {"command": "stock", "description": "ស្តុកទំនិញ · Admin only"},
+    {"command": "expiry", "description": "ផុតកំណត់ និងខាតបង់ · Admin only"},
+    {"command": "analysis", "description": "វិភាគហាង · Admin only"},
     {"command": "help", "description": "ជំនួយ · Help"},
     {"command": "english", "description": "English menu"},
     {"command": "khmer", "description": "ភាសាខ្មែរ"},
@@ -173,6 +178,15 @@ def voice_prompt(base: str) -> tuple[str, dict[str, Any]]:
             {"inline_keyboard": [[{"text":"🇰🇭 ខ្មែរ", "callback_data":"voice_km"}, {"text":"🇬🇧 English", "callback_data":"voice_en"}]]})
 
 
+def send_admin_report(message: dict[str, Any], kind: str, base: str) -> None:
+    try:
+        text, keys = admin_reports.reply(message,kind,base)
+    except Exception:
+        logger.warning("Telegram admin report unavailable")
+        text,keys="មិនអាចទាញរបាយការណ៍បានឥឡូវនេះ។ សូមសាកម្ដងទៀត។",{"inline_keyboard":[[{"text":"Admin Reports","url":base+"/dashboard/reports"}]]}
+    telegram_call("sendMessage", {"chat_id":message["chat"]["id"],"text":text,"parse_mode":"HTML","reply_markup":keys,"disable_web_page_preview":True})
+
+
 def handle_update(update: dict[str, Any]) -> None:
     """Respond privately or to explicitly addressed public menu commands in groups."""
     base = public_store_url()
@@ -182,11 +196,15 @@ def handle_update(update: dict[str, Any]) -> None:
         msg = callback.get("message") or {}
         chat = msg.get("chat") or {}
         data = callback.get("data")
-        if chat.get("type") != "private" or data not in {"menu_en", "menu_km", "voice_en", "voice_km", "payment_en", "payment_km", "back_en", "back_km"}:
+        if chat.get("type") != "private" or data not in {"menu_en", "menu_km", "voice_en", "voice_km", "payment_en", "payment_km", "back_en", "back_km", "admin_sales", "admin_stock", "admin_expiry"}:
             return
         chat_id = chat.get("id")
         callback_id = callback.get("id")
         if not isinstance(chat_id, int) or not isinstance(callback_id, str):
+            return
+        if data in {"admin_sales", "admin_stock", "admin_expiry"}:
+            telegram_call("answerCallbackQuery", {"callback_query_id":callback_id})
+            send_admin_report({"chat":chat,"from":callback.get("from") or {}},data.removeprefix("admin_"),base)
             return
         if data in {"payment_en", "payment_km"}:
             telegram_call("answerCallbackQuery", {"callback_query_id":callback_id})
@@ -224,7 +242,8 @@ def handle_update(update: dict[str, Any]) -> None:
         voice = message["voice"]
         try:
             question = voice_service.transcribe(chat["id"], voice, TELEGRAM_BOT_TOKEN, telegram_call)
-            answer, keys = shop_answer(question, base)
+            report_kind = admin_reports.request_kind(question)
+            answer, keys = admin_reports.reply(message, report_kind, base) if report_kind else shop_answer(question, base)
             text = "🎙 <b>សំឡេង / Transcript:</b> " + html.escape(question) + "\n\n" + answer
         except voice_service.VoiceError:
             text, keys = voice_prompt(base)
@@ -260,6 +279,19 @@ def handle_update(update: dict[str, Any]) -> None:
         })
         return
     if chat.get("type") != "private":
+        return
+    if command == "/start" and raw.strip().partition(" ")[2].startswith("sales_"):
+        token = raw.strip().partition(" ")[2].removeprefix("sales_")
+        try:
+            linked = admin_reports.consume_link(message, token)
+        except Exception:
+            linked = False
+        link_text = "✅ បានភ្ជាប់ Telegram Admin រួច។ សូមប្រើ /sales, /stock, /expiry ឬ /analysis។" if linked else "🔐 តំណ Admin មិនត្រឹមត្រូវ ឬផុតកំណត់។ សូមបង្កើតតំណថ្មីពី Admin Reports។"
+        telegram_call("sendMessage", {"chat_id":chat["id"],"text":link_text,"reply_markup":{"inline_keyboard":[[{"text":"Admin Reports","url":base+"/dashboard/reports"}]]}})
+        return
+    report_kind = admin_reports.request_kind(raw)
+    if report_kind:
+        send_admin_report(message, report_kind, base)
         return
     if command == "/payment":
         send_payment_menu(chat["id"], base)

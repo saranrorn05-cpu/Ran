@@ -116,6 +116,32 @@
                         </div>
                     </div>
                 </div>
+                <section id="telegramAdminPanel" style="margin:16px 0;padding:15px;border:1px solid #dbe3ef;border-radius:14px;background:var(--surface,#fff);color:var(--ink,#172033);">
+                    <h2 style="margin:0 0 7px;font-size:18px">🤖 Telegram Admin · វិភាគហាង</h2>
+                    <p class="section-note">ភ្ជាប់តែគណនី Telegram របស់ Admin។ Bot អាចឆ្លើយ /sales, /stock, /expiry, /analysis ដោយផ្ទាល់តែមិនបង្ហាញទិន្នន័យទៅ Group។</p>
+                    <p id="tgAdminLinkStatus" role="status">កំពុងពិនិត្យ…</p>
+                    <div style="display:flex;flex-wrap:wrap;gap:8px">
+                        <button type="button" id="tgCreateAdminLink" class="status-btn">បង្កើតតំណភ្ជាប់ Telegram</button>
+                        <a id="tgOpenAdminLink" class="status-btn" target="_blank" rel="noopener noreferrer" hidden>បើក Telegram និងចុច Start</a>
+                        <button type="button" id="tgRevokeAdminLink" class="ghost-btn" hidden>ផ្ដាច់ Telegram</button>
+                    </div>
+                    <p id="tgAdminLinkNote" class="section-note" aria-live="polite"></p>
+                    <details style="margin-top:16px;border-top:1px solid #dbe3ef;padding-top:12px">
+                        <summary style="cursor:pointer;font-weight:700">📦 បញ្ចូលថ្ងៃផុតកំណត់ និងថ្លៃដើមតាម Lot</summary>
+                        <p class="section-note">កត់ត្រា Lot ពិតសម្រាប់វិភាគស្តុកផុតកំណត់ និងថ្លៃដើមបោះចោល។ មិនប្តូរស្តុកលក់ ឬកាត់ប្រាក់ដោយស្វ័យប្រវត្តិ។ សូមធ្វើបច្ចុប្បន្នភាពបរិមាណ Lot ពេលលក់ ឬបោះចោល។</p>
+                        <form id="tgLotForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;align-items:end">
+                            <label>ទំនិញ<select id="tgLotFood" required style="display:block;width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px"><option value="">ជ្រើសទំនិញ</option></select></label>
+                            <label>លេខ Lot<input id="tgLotCode" required maxlength="48" placeholder="LOT-001" style="display:block;width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px"></label>
+                            <label>ថ្ងៃផុតកំណត់<input id="tgLotExpiry" required type="date" style="display:block;width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px"></label>
+                            <label>ចំនួននៅសល់<input id="tgLotRemaining" required type="number" min="0" step="1" style="display:block;width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px"></label>
+                            <label>ចំនួនបោះចោលពិត<input id="tgLotDisposed" required type="number" min="0" step="1" value="0" style="display:block;width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px"></label>
+                            <label>ថ្លៃដើម $ / ឯកតា (បើដឹង)<input id="tgLotCost" type="number" min="0" step="0.01" style="display:block;width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px"></label>
+                            <button id="tgLotSave" type="submit" class="status-btn">រក្សាទុក Lot</button>
+                        </form>
+                        <p id="tgLotStatus" role="status" class="section-note"></p>
+                        <label>កែ Lot ដែលបានកត់ត្រា<select id="tgLotExisting" style="display:block;width:100%;max-width:520px;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin-top:6px"><option value="">ជ្រើស Lot</option></select></label>
+                    </details>
+                </section>
                 <div id="reportOverviewCards" class="report-kpi-grid"></div>
                 <div class="overview-analytics-grid report-insight-grid" style="margin-top:18px;">
                     <section class="overview-panel">
@@ -151,6 +177,7 @@
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <script src="/static/js/dashboard/shared.js?v=finance-sidebar-1"></script>
     <script src="/static/js/dashboard/modules.js?v=daily-finance-ledger-1"></script>
+    <script src="/static/js/dashboard/telegram-admin.js?v=1"></script>
 </body>
 </html>
 

@@ -31,6 +31,7 @@ from api.review_api import router as review_api_router
 from api.settings_api import router as settings_api_router
 from api.task_api import router as task_api_router
 from api.telegram_menu_api import router as telegram_menu_router, configure_menu, menu_configured
+from api.telegram_admin_api import router as telegram_admin_router
 from api.user_api import router as user_api_router
 from api.websocket_api import router as websocket_api_router
 from config import APP_DESCRIPTION, APP_TITLE, APP_VERSION, CORS_ALLOW_ALL, CORS_ORIGINS, STATIC_DIR, UPLOADS_DIR
@@ -188,6 +189,7 @@ app.include_router(settings_api_router)
 app.include_router(notification_api_router)
 app.include_router(task_api_router)
 app.include_router(telegram_menu_router)
+app.include_router(telegram_admin_router)
 app.include_router(guides_router)
 app.include_router(websocket_api_router)
 

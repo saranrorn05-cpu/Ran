@@ -51,10 +51,12 @@ COLUMNS = {
     "guides": {"title": STR, "status": STR, "created_at": TIME},
     "payout_requests": {"user_id": ID, "status": STR, "amount": MONEY, "created_at": TIME},
     "settings": {},
+    "telegram_sales_links": {"token_hash": STR, "expires_epoch": INT, "telegram_user_id": ID, "session_version": STR},
+    "telegram_inventory_lots": {"food_id": ID, "lot_code": STR, "expiry_date": TIME, "remaining_qty": INT, "disposed_qty": INT, "cost_per_unit": MONEY, "updated_epoch": INT},
     "delivery_live_locations": {"order_id": ID, "session_id": STR, "latitude": "DECIMAL(10,6)", "longitude": "DECIMAL(10,6)", "accuracy": "DECIMAL(10,1)", "updated_epoch": INT, "expires_epoch": INT},
 }
 UNIQUE = {"users":[("email",)],"coupons":[("code",)],"orders":[("order_code",)],"payment_webhooks":[("transaction_id",)],"carts":[("user_id",)],"favorites":[("user_id",)]}
-INDEX = {"delivery_live_locations":[("expires_epoch",),("order_id",)],"foods":[("category_id","status"),("restaurant_id",)],"orders":[("user_id","created_at"),("driver_id","created_at"),("status","created_at")],"order_items":[("order_id",),("food_id",)],"reviews":[("food_id",)],"notifications":[("user_id",)],"wallet_transactions":[("user_id","created_at")],"chat_messages":[("order_id","created_at")]}
+INDEX = {"telegram_sales_links":[("token_hash",),("telegram_user_id",)],"telegram_inventory_lots":[("food_id",),("expiry_date",)],"delivery_live_locations":[("expires_epoch",),("order_id",)],"foods":[("category_id","status"),("restaurant_id",)],"orders":[("user_id","created_at"),("driver_id","created_at"),("status","created_at")],"order_items":[("order_id",),("food_id",)],"reviews":[("food_id",)],"notifications":[("user_id",)],"wallet_transactions":[("user_id","created_at")],"chat_messages":[("order_id","created_at")]}
 # Enforce the most stable relationships; historical product/user references may
 # be orphaned by pre-existing deletion workflows and are retained for audit.
 FKS={"order_items":[("order_id","orders","CASCADE")],"carts":[("user_id","users","CASCADE")],"favorites":[("user_id","users","CASCADE")]}
