@@ -1,0 +1,192 @@
+"""Opt-in Telegram customer menu. No customer or payment data is exposed."""
+from __future__ import annotations
+
+import hmac
+import json
+import logging
+import os
+import re
+import urllib.request
+from typing import Any
+from urllib.parse import urlparse
+
+from fastapi import APIRouter, Header, HTTPException
+
+from config import (
+    PUBLIC_BASE_URL, TELEGRAM_BOT_TOKEN, TELEGRAM_BOT_USERNAME, TELEGRAM_ENABLED,
+)
+
+router = APIRouter(prefix="/api/telegram", tags=["telegram"])
+logger = logging.getLogger(__name__)
+WEBHOOK_SECRET = os.getenv("TELEGRAM_WEBHOOK_SECRET", "").strip()
+WEBHOOK_PATH = "/api/telegram/webhook"
+
+
+def public_store_url() -> str:
+    base = PUBLIC_BASE_URL.rstrip("/")
+    if urlparse(base).scheme != "https":
+        domain = os.getenv("RAILWAY_PUBLIC_DOMAIN", "").strip()
+        base = f"https://{domain}" if domain else ""
+    parsed = urlparse(base)
+    if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+        return ""
+    return base
+
+
+def menu_configured() -> bool:
+    return bool(
+        TELEGRAM_ENABLED and TELEGRAM_BOT_TOKEN and TELEGRAM_BOT_USERNAME
+        and re.fullmatch(r"[A-Za-z0-9_-]{16,256}", WEBHOOK_SECRET)
+        and public_store_url()
+    )
+
+
+def telegram_call(method: str, payload: dict[str, Any]) -> Any:
+    # Never put the bot token or raw API response in logs/errors.
+    request = urllib.request.Request(
+        f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/{method}",
+        data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=8) as response:
+            result = json.load(response)
+        if not result.get("ok"):
+            raise RuntimeError("Telegram API rejected request")
+        return result.get("result")
+    except Exception:
+        raise RuntimeError(f"Telegram API {method} failed") from None
+
+
+COMMANDS = [
+    {"command": "start", "description": "ម៉ឺនុយដើម · Main menu"},
+    {"command": "shop", "description": "ទិញទំនិញ · Shop"},
+    {"command": "orders", "description": "ការបញ្ជាទិញ · My orders"},
+    {"command": "contact", "description": "ទំនាក់ទំនង · Contact"},
+    {"command": "help", "description": "ជំនួយ · Help"},
+    {"command": "english", "description": "English menu"},
+    {"command": "khmer", "description": "ភាសាខ្មែរ"},
+]
+
+
+def keyboard(base: str, english: bool = False) -> dict[str, Any]:
+    labels = (
+        ["🛒 Shop now", "📦 My orders", "📚 Farming lessons", "☎️ Contact us"]
+        if english else
+        ["🛒 ទិញទំនិញ", "📦 ការបញ្ជាទិញរបស់ខ្ញុំ", "📚 មេរៀនកសិកម្ម", "☎️ ទំនាក់ទំនង"]
+    )
+    return {"inline_keyboard": [
+        [{"text": labels[0], "url": base + "/"}],
+        [{"text": labels[1], "url": base + "/my-account.html"}],
+        [{"text": labels[2], "url": base + "/guides.html"},
+         {"text": labels[3], "url": base + "/contact.html"}],
+        [{"text": "🇰🇭 ខ្មែរ", "callback_data": "menu_km"},
+         {"text": "🇬🇧 English", "callback_data": "menu_en"}],
+    ]}
+
+
+def menu_message(base: str, english: bool = False, command: str = "/start") -> tuple[str, dict[str, Any]]:
+    if english:
+        text = (
+            "🌱 <b>Welcome to K&amp;C Store!</b>\n\n"
+            "Explore food, agricultural supplies, seeds, plants and farming lessons.\n\n"
+            "Choose an option below to visit the store. Orders and account details remain on our website.\n"
+            "☎️ Support: 087 515 222"
+        )
+    else:
+        intro = "🌱 <b>សូមស្វាគមន៍មកកាន់ K&amp;C Store!</b>"
+        if command == "/orders":
+            intro = "📦 <b>ការបញ្ជាទិញរបស់ខ្ញុំ</b>"
+        elif command == "/contact":
+            intro = "☎️ <b>ទំនាក់ទំនង K&amp;C Store</b>"
+        elif command == "/help":
+            intro = "💬 <b>ជំនួយ K&amp;C Store</b>"
+        elif command == "/shop":
+            intro = "🛒 <b>ទិញទំនិញ K&amp;C Store</b>"
+        text = (
+            intro + "\n\n"
+            "ម្ហូបអាហារ គ្រាប់ពូជ ជី កូនដំណាំ ឧបករណ៍ និងមេរៀនកសិកម្ម។\n\n"
+            "សូមជ្រើសរើសប៊ូតុងខាងក្រោម។ ការបញ្ជាទិញ និងព័ត៌មានគណនីមាននៅលើគេហទំព័រហាង។\n"
+            "☎️ 087 515 222"
+        )
+    return text, keyboard(base, english)
+
+
+def handle_update(update: dict[str, Any]) -> None:
+    """Respond only to private customer chats; ignore all group posts."""
+    base = public_store_url()
+    message = update.get("message")
+    callback = update.get("callback_query")
+    if isinstance(callback, dict):
+        msg = callback.get("message") or {}
+        chat = msg.get("chat") or {}
+        data = callback.get("data")
+        if chat.get("type") != "private" or data not in {"menu_en", "menu_km"}:
+            return
+        chat_id = chat.get("id")
+        callback_id = callback.get("id")
+        if not isinstance(chat_id, int) or not isinstance(callback_id, str):
+            return
+        text, keys = menu_message(base, english=data == "menu_en")
+        telegram_call("answerCallbackQuery", {"callback_query_id": callback_id})
+        if msg.get("reply_markup") == keys:
+            return
+        telegram_call("editMessageText", {
+            "chat_id": chat_id, "message_id": msg.get("message_id"), "text": text,
+            "parse_mode": "HTML", "reply_markup": keys, "disable_web_page_preview": True,
+        })
+        return
+    if not isinstance(message, dict):
+        return
+    chat = message.get("chat") or {}
+    if chat.get("type") != "private" or not isinstance(chat.get("id"), int):
+        return
+    raw = message.get("text")
+    if not isinstance(raw, str) or not raw.strip():
+        return
+    command = raw.strip().split()[0].split("@")[0].lower()
+    text, keys = menu_message(base, english=command == "/english", command=command)
+    telegram_call("sendMessage", {
+        "chat_id": chat["id"], "text": text, "parse_mode": "HTML",
+        "reply_markup": keys, "disable_web_page_preview": True,
+    })
+
+
+@router.post("/webhook", include_in_schema=False)
+def receive_webhook(
+    update: dict[str, Any],
+    x_telegram_bot_api_secret_token: str = Header(default=""),
+) -> dict[str, bool]:
+    if not menu_configured():
+        raise HTTPException(status_code=503, detail="Telegram menu is not configured")
+    if not hmac.compare_digest(x_telegram_bot_api_secret_token.encode(), WEBHOOK_SECRET.encode()):
+        raise HTTPException(status_code=403, detail="Invalid webhook secret")
+    try:
+        handle_update(update)
+    except RuntimeError:
+        logger.warning("Telegram menu delivery failed")
+        raise HTTPException(status_code=502, detail="Telegram delivery unavailable") from None
+    return {"ok": True}
+
+
+def configure_menu() -> None:
+    """Register only the explicitly configured bot, after the server starts."""
+    if not menu_configured():
+        return
+    try:
+        info = telegram_call("getMe", {})
+        if not isinstance(info, dict) or str(info.get("username", "")).lower() != TELEGRAM_BOT_USERNAME.lstrip("@").lower():
+            logger.warning("Telegram menu skipped: bot username mismatch")
+            return
+        telegram_call("setMyCommands", {"commands": COMMANDS})
+        telegram_call("setMyDescription", {"description": "K&C Store | ហាងកសិកម្ម និងម្ហូបអាហារ។ ចុច Start ដើម្បីទិញទំនិញ មើលមេរៀន និងទាក់ទងហាង។"})
+        telegram_call("setMyShortDescription", {"short_description": "K&C Store · Agriculture & food marketplace"})
+        telegram_call("setWebhook", {
+            "url": public_store_url() + WEBHOOK_PATH,
+            "secret_token": WEBHOOK_SECRET,
+            "allowed_updates": ["message", "callback_query"],
+        })
+        logger.info("Telegram customer menu registered")
+    except RuntimeError:
+        logger.warning("Telegram menu registration failed; check BotFather token, username and webhook configuration")

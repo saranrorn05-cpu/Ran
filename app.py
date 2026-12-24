@@ -29,6 +29,7 @@ from api.report_api import router as report_api_router
 from api.review_api import router as review_api_router
 from api.settings_api import router as settings_api_router
 from api.task_api import router as task_api_router
+from api.telegram_menu_api import router as telegram_menu_router, configure_menu, menu_configured
 from api.user_api import router as user_api_router
 from api.websocket_api import router as websocket_api_router
 from config import APP_DESCRIPTION, APP_TITLE, APP_VERSION, CORS_ALLOW_ALL, CORS_ORIGINS, STATIC_DIR, UPLOADS_DIR
@@ -148,6 +149,14 @@ def initialize_database_indexes() -> None:
 
 
 
+@app.on_event("startup")
+def initialize_telegram_customer_menu() -> None:
+    # Bot setup is opt-in and must not delay or block storefront startup.
+    if menu_configured():
+        from threading import Thread
+        Thread(target=configure_menu, daemon=True, name="telegram-menu-setup").start()
+
+
 # API routers
 app.include_router(system_router)
 app.include_router(analytics_api_router)
@@ -170,6 +179,7 @@ app.include_router(banner_api_router)
 app.include_router(settings_api_router)
 app.include_router(notification_api_router)
 app.include_router(task_api_router)
+app.include_router(telegram_menu_router)
 app.include_router(guides_router)
 app.include_router(websocket_api_router)
 
