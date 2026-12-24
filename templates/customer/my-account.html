@@ -413,7 +413,7 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                    <span class="text-xs text-gray-600 font-semibold bg-gray-100 px-2 py-0.5 rounded">🇰🇭 ខ្មែរ ($)</span>
+                    <span data-kc-lang-badge class="text-xs text-gray-600 font-semibold bg-gray-100 px-2 py-0.5 rounded">🇰🇭 ខ្មែរ ($)</span>
                     <i class="fas fa-chevron-right text-gray-400 text-xs group-hover:translate-x-0.5 transition-transform" id="chevron-languageSection"></i>
                 </div>
             </div>
@@ -533,14 +533,14 @@
                         <span class="text-base">🇰🇭</span>
                         <span class="text-xs font-bold text-gray-800">ភាសាខ្មែរ (Khmer - USD $)</span>
                     </div>
-                    <input type="radio" name="app_lang" checked class="text-blue-600">
+                    <input type="radio" name="app_lang" value="km" checked class="text-blue-600">
                 </label>
                 <label class="flex items-center justify-between p-3 rounded-xl border border-gray-100 hover:bg-gray-50 cursor-pointer">
                     <div class="flex items-center gap-2">
                         <span class="text-base">🇬🇧</span>
                         <span class="text-xs font-semibold text-gray-700">English (USD $)</span>
                     </div>
-                    <input type="radio" name="app_lang" class="text-blue-600">
+                    <input type="radio" name="app_lang" value="en" class="text-blue-600">
                 </label>
             </div>
         </section>
@@ -1068,6 +1068,7 @@
             }
         });
     </script>
+    <script src="/static/js/customer/store-language.js?v=1" defer></script>
 </body>
 
 </html>
