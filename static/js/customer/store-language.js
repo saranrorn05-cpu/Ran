@@ -1291,12 +1291,12 @@
     "K&C Store - Order feedback"
   ],
   [
-    "K&C Store | ផ្គត់ផ្គង់ម្ហូបអាហារឆ្ងាញ់ៗ ជី ថ្នាំ ពូជកសិកម្ម និងបច្ចេកទេសដាំដុះ-ចិញ្ចឹមសត្វ | ដឹកជញ្ជូនរហ័សទាន់ចិត្ត ២៥ ខេត្ត/ក្រុង 📞 012 345 678",
-    "K&C Store | Food, fertilizers, crop care, seeds & farming techniques | Fast delivery across 25 provinces/cities 📞 012 345 678"
+    "K&C Store | ផ្គត់ផ្គង់ម្ហូបអាហារឆ្ងាញ់ៗ ជី ថ្នាំ ពូជកសិកម្ម និងបច្ចេកទេសដាំដុះ-ចិញ្ចឹមសត្វ | ដឹកជញ្ជូនរហ័សទាន់ចិត្ត ២៥ ខេត្ត/ក្រុង 📞 087 515 222",
+    "K&C Store | Food, fertilizers, crop care, seeds & farming techniques | Fast delivery across 25 provinces/cities 📞 087 515 222"
   ],
   [
-    "សូមស្វាគមន៍មកកាន់ K&C Store | ផ្គត់ផ្គង់ម្ហូបអាហារឆ្ងាញ់ៗ ជី ថ្នាំ ពូជកសិកម្ម និងបច្ចេកទេសដាំដុះ-ចិញ្ចឹមសត្វ | ដឹកជញ្ជូនរហ័សទាន់ចិត្ត ២៥ ខេត្ត/ក្រុង 📞 012 345 678",
-    "Welcome to K&C Store | Food, fertilizers, crop care, seeds & farming techniques | Fast delivery across 25 provinces/cities 📞 012 345 678"
+    "សូមស្វាគមន៍មកកាន់ K&C Store | ផ្គត់ផ្គង់ម្ហូបអាហារឆ្ងាញ់ៗ ជី ថ្នាំ ពូជកសិកម្ម និងបច្ចេកទេសដាំដុះ-ចិញ្ចឹមសត្វ | ដឹកជញ្ជូនរហ័សទាន់ចិត្ត ២៥ ខេត្ត/ក្រុង 📞 087 515 222",
+    "Welcome to K&C Store | Food, fertilizers, crop care, seeds & farming techniques | Fast delivery across 25 provinces/cities 📞 087 515 222"
   ],
   [
     "ដឹកជញ្ជូនឥតគិតថ្លៃ ចាប់ពី 3 មុខឡើងទៅ | K&C Store",
