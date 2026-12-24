@@ -1766,6 +1766,27 @@
             white-space: pre-line;
         }
         #desktopAccountNav[hidden], #desktopAccountNav [hidden], #homeBannerSlider[hidden] { display: none !important; }
+
+        #productSearchSuggestions[hidden] { display: none !important; }
+        .product-search-suggestions {
+            position: absolute; top: calc(100% - 2px); left: 16px; right: 16px;
+            z-index: 150; max-height: min(38vh, 320px); max-height: min(38dvh, 320px);
+            overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+            background: #fff; border: 1px solid #dbe4f1; border-radius: 14px;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, .18); padding: 6px 0;
+        }
+        .product-search-status { padding: 7px 14px; color: #64748b; font-size: 12px; }
+        .product-search-option {
+            display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 9px 14px;
+            text-decoration: none !important; color: #1e293b !important; font-size: 14px;
+            border-top: 1px solid #f1f5f9; cursor: pointer;
+        }
+        .product-search-option:hover, .product-search-option[aria-selected="true"] {
+            background: #eff6ff; color: #1d4ed8 !important;
+        }
+        .product-search-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+        .product-search-icon { color: #2563eb; font-size: 20px; line-height: 1; flex: 0 0 auto; }
+        .product-search-price { color: #2563eb; font-size: 12px; font-weight: 700; white-space: nowrap; }
     </style>
 </head>
 <body class="customer-body">
@@ -1811,7 +1832,7 @@
   </div>
 
   <!-- ROW 2: Dedicated Search Bar Container -->
-  <div class="px-4 pb-2 bg-white max-w-7xl mx-auto">
+  <div class="px-4 pb-2 bg-white max-w-7xl mx-auto" id="productSearchContainer" style="position: relative; z-index: 125;">
     <div class="w-full flex items-center bg-gray-100 rounded-full px-3.5 py-1.5 border border-gray-200 text-xs focus-within:ring-2 focus-within:ring-blue-600 focus-within:bg-white transition">
       <div class="flex items-center gap-1 text-xs text-gray-600 font-medium shrink-0 pr-2 border-r border-gray-300">
         <span>📍</span>
@@ -1827,10 +1848,14 @@
           <option value="ខេត្តផ្សេងៗ">ខេត្តផ្សេងៗ</option>
         </select>
       </div>
-      <input id="searchInput" type="text" placeholder="ស្វែងរក ជី, ថ្នាំ, ពូជ, ម្ហូប..." class="search-input bg-transparent text-xs w-full pl-2.5 focus:outline-none text-gray-800" autocomplete="off" />
+      <input id="searchInput" type="text" placeholder="ស្វែងរក ជី, ថ្នាំ, ពូជ, ម្ហូប..." class="search-input bg-transparent text-xs w-full pl-2.5 focus:outline-none text-gray-800" autocomplete="off" role="combobox" aria-label="ស្វែងរកទំនិញ" aria-autocomplete="list" aria-controls="productSearchOptions" aria-expanded="false" />
       <button id="searchSubmitBtn" class="search-submit-btn text-blue-600 p-1 flex items-center justify-center cursor-pointer" type="button" aria-label="ស្វែងរក">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
       </button>
+    </div>
+    <div id="productSearchSuggestions" class="product-search-suggestions" hidden>
+      <div id="productSearchStatus" class="product-search-status" role="status" aria-live="polite"></div>
+      <div id="productSearchOptions" role="listbox" aria-label="ទំនិញស្រដៀង"></div>
     </div>
   </div>
 </header>
@@ -2233,7 +2258,8 @@
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <script src="/static/js/customer/guide-lessons.js?v=video-access-1"></script>
     <script src="/static/js/customer/catalog-images.js?v=photo-review-2"></script>
-    <script src="/static/js/customer/app.js?v=lesson-visibility-1"></script>
+    <script src="/static/js/customer/catalog-search.js?v=1"></script>
+    <script src="/static/js/customer/app.js?v=product-search-1"></script>
     <script defer src="/static/js/customer/catalog-grid.js?v=2"></script>
     <script src="/static/js/customer/delivery-arrival-alert.js?v=arrival-tip-1"></script>
 </body>

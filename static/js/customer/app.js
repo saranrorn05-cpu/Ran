@@ -50,6 +50,7 @@ const state = {
     categories: [],
     foods: [],
     catalogError: false,
+    catalogLoaded: false,
     orders: [],
     cart: JSON.parse(localStorage.getItem("of_cart") || "[]"),
     favorites: JSON.parse(localStorage.getItem("of_favorites") || "[]").map(String).filter(Boolean),
@@ -88,6 +89,8 @@ const state = {
     notifications: [],
     notificationTimer: null,
 };
+
+let productSearchSuggestions = null;
 
 // A profile saved before Bearer authentication was introduced is not a valid
 // session. Clear it early so checkout cannot fail later with a hidden 401.
@@ -1500,6 +1503,8 @@ async function loadMenu() {
     state.catalogError = categories.status === "rejected" || foods.status === "rejected";
     state.categories = categories.value?.categories || [];
     state.foods = foods.value?.foods || [];
+    state.catalogLoaded = true;
+    productSearchSuggestions?.refresh();
     state.banners = banners.value?.banners || [];
     const lessonMap = new Map((window.storeGuideLessons || []).map(lesson => [lesson.id, lesson]));
     for (const lesson of guidesRes.value?.guides || []) {
@@ -3046,6 +3051,16 @@ function wireEvents() {
         if (inc) updateCartQty(inc.dataset.inc, 1);
         if (dec) updateCartQty(dec.dataset.dec, -1);
     });
+
+    productSearchSuggestions = window.KCCatalogSearch?.bind({
+        input: document.querySelector("#searchInput"),
+        panel: document.querySelector("#productSearchSuggestions"),
+        options: document.querySelector("#productSearchOptions"),
+        status: document.querySelector("#productSearchStatus"),
+        getProducts: () => state.foods,
+        isLoading: () => !state.catalogLoaded,
+        onSearch: () => document.querySelector("#searchSubmitBtn")?.click(),
+    }) || null;
 
     document.querySelectorAll(".search-input, #searchInput, #searchInputMobile").forEach(input => {
         input.addEventListener("input", (event) => {
