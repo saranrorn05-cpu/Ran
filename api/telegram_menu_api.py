@@ -7,6 +7,7 @@ import logging
 import os
 import re
 import urllib.request
+import urllib.error
 from typing import Any
 from urllib.parse import urlparse
 
@@ -55,8 +56,10 @@ def telegram_call(method: str, payload: dict[str, Any]) -> Any:
         if not result.get("ok"):
             raise RuntimeError("Telegram API rejected request")
         return result.get("result")
-    except Exception:
-        raise RuntimeError(f"Telegram API {method} failed") from None
+    except urllib.error.HTTPError as exc:
+        raise RuntimeError(f"Telegram API {method} failed (HTTP {exc.code})") from None
+    except Exception as exc:
+        raise RuntimeError(f"Telegram API {method} failed ({type(exc).__name__})") from None
 
 
 COMMANDS = [
@@ -188,5 +191,5 @@ def configure_menu() -> None:
             "allowed_updates": ["message", "callback_query"],
         })
         logger.info("Telegram customer menu registered")
-    except RuntimeError:
-        logger.warning("Telegram menu registration failed; check BotFather token, username and webhook configuration")
+    except RuntimeError as exc:
+        logger.warning("Telegram menu registration failed: %s", exc)
