@@ -23,7 +23,7 @@ def _image(url):
     return f'<img loading="lazy" referrerpolicy="no-referrer" src="{html.escape(url)}" alt="">'
 
 
-def render_catalog_preview(active_foods=(), *, include_reference_photos=False):
+def render_catalog_preview(active_foods=(), *, include_reference_photos=False, include_drafts=True):
     active = []
     for row in active_foods:
         if row.get("status") != "Active" or not row.get("_id") or not row.get("name"):
@@ -36,6 +36,10 @@ def render_catalog_preview(active_foods=(), *, include_reference_photos=False):
     count = len(active)
     live_ids = {str(row.get("_id")) for row in active_foods if row.get("status") == "Active"}
     blocks = [f'<details open><summary>ទំនិញកំពុងលក់ <span>{count} មុខ</span></summary><ul>{"".join(active)}</ul></details>'] if active else []
+    if not include_drafts:
+        page = (CUSTOMER_TEMPLATES_DIR / "catalog-preview.html").read_text(encoding="utf-8")
+        page = page.replace("{{ACTIVE_COUNT}} មុខក្នុងបញ្ជីលក់ និង {{DRAFT_COUNT}} មុខមិនទាន់បើកលក់។", "{{ACTIVE_COUNT}} មុខក្នុងបញ្ជីលក់។")
+        return page.replace("{{TOTAL}}", str(count)).replace("{{ACTIVE_COUNT}}", str(count)).replace("{{DRAFT_COUNT}}", "0").replace("{{GROUPS}}", "".join(blocks))
     photos = json.loads((DATA / "reference_photos.json").read_text(encoding="utf-8")) if include_reference_photos else {}
     total = 0
     for key, label in GROUPS:

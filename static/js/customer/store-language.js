@@ -3043,6 +3043,8 @@
             if (m) result = "Stock: " + m[1] + (m[2] ? " " + (unitPairs[m[2]] || m[2]) : "");
             m = key.match(/^ទំនិញ\s*(\d+)\s*មុខ\s*·\s*អាចកម្មង់\s*(\d+)\s*·\s*អស់ស្តុក\s*(\d+)\s*·\s*មិនទាន់បើកលក់\s*(\d+)$/);
             if (m) result = "Products " + m[1] + " · Orderable " + m[2] + " · Out of stock " + m[3] + " · Not yet for sale " + m[4];
+            m = key.match(/^ទំនិញ\s*(\d+)\s*មុខ\s*·\s*អាចកម្មង់\s*(\d+)\s*·\s*អស់ស្តុក\s*(\d+)$/);
+            if (m) result = "Products " + m[1] + " · Orderable " + m[2] + " · Out of stock " + m[3];
             m = key.match(/^(\d+)\s*មុខ$/); if (m) result = m[1] + " items";
             m = key.match(/^កន្ត្រក\s*(\d+)$/); if (m) result = "Cart " + m[1];
             m = key.match(/^បន្ថែមទៅកន្ត្រក\s+(.+)$/); if (m) result = "Add to cart: " + productName(m[1], "en");

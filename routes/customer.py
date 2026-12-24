@@ -4,7 +4,7 @@ from fastapi import APIRouter
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 
 from controllers.customer_controller import customer_page
-from controllers.catalog_preview import render_catalog_preview, preview_grid_products
+from controllers.catalog_preview import render_catalog_preview
 from database.database import get_db
 
 
@@ -19,13 +19,13 @@ def index():
 @router.get("/catalog-preview", response_class=HTMLResponse)
 def catalog_preview():
     active = list(get_db().foods.find({"status": "Active"}, {"_id": 1, "status": 1, "name": 1, "price": 1, "image": 1}).sort("created_at", -1))
-    return HTMLResponse(render_catalog_preview(active, include_reference_photos=True), headers={"Cache-Control": "public, max-age=60"})
+    return HTMLResponse(render_catalog_preview(active, include_reference_photos=True, include_drafts=False), headers={"Cache-Control": "public, max-age=60"})
 
 
 @router.get("/api/public/catalog-grid")
 def catalog_grid():
-    active_ids = {str(row["_id"]) for row in get_db().foods.find({"status": "Active"}, {"_id": 1})}
-    return JSONResponse({"products": preview_grid_products(active_ids)}, headers={"Cache-Control": "public, max-age=60"})
+    # Drafts remain in the catalog source for later publication, never in customer view.
+    return JSONResponse({"products": []}, headers={"Cache-Control": "no-store"})
 
 
 @router.get("/login", response_class=HTMLResponse)
