@@ -862,6 +862,8 @@ function renderCheckoutSummary() {
         walletNode.title = walletPointsUsed > 0 ? `${walletPointsUsed} points used` : "";
     }
     if (totalNode) totalNode.textContent = money(total);
+    const confirmTotal = document.querySelector("#checkoutConfirmTotal");
+    if (confirmTotal) confirmTotal.textContent = money(total);
     syncCheckoutModeFields();
     renderFreeDeliveryPassBox();
     renderWalletSummary();

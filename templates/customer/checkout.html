@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="km">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -321,6 +321,92 @@
             .checkout-page-body .cart-item { flex-wrap: wrap; }
             .checkout-page-body .cart-item-actions { margin-inline-start: auto; }
         }
+
+        /* Checkout-specific visual system: compact, consistent and touch-friendly. */
+        .checkout-page-body, .checkout-page-body button, .checkout-page-body input,
+        .checkout-page-body textarea, .checkout-page-body select {
+            font-family: system-ui, -apple-system, "Noto Sans Khmer", "Khmer OS System", sans-serif !important;
+        }
+        .checkout-page-body .checkout-page-shell {background:transparent;border:0;box-shadow:none; padding:0;}
+        .checkout-page-body .checkout-step-panel,.checkout-page-body .checkout-panel {border-radius:16px;box-shadow:0 3px 16px #0f172a08;}
+        .checkout-page-body .checkout-steps {background:#fff;border:1px solid #e2e8f0;box-shadow:none;}
+        .checkout-page-body .checkout-steps::before {background:#cbd5e1;}
+        .checkout-page-body .checkout-step.active,.checkout-page-body .checkout-step:hover {background:#2457dc;box-shadow:none;animation:none;}
+        .checkout-page-body .checkout-step.active span,.checkout-page-body .checkout-step:hover span {color:#2457dc;animation:none;}
+        .checkout-page-body .checkout-info-panel .section-head h2 {font-size:19px;line-height:1.45;color:#172033;}
+        .checkout-page-body .checkout-info-panel .section-head {margin:5px 0 12px;}
+        .checkout-page-body .checkout-form {gap:13px;}
+        .checkout-page-body .checkout-form label {font-size:13px;font-weight:600;color:#475569;}
+        .checkout-page-body .checkout-form input:not([type=radio]):not([type=hidden]),
+        .checkout-page-body .checkout-form select,.checkout-page-body .checkout-form textarea {
+            border:1px solid #dbe2ea;border-radius:10px;padding:11px 12px;min-height:44px;font-size:16px;color:#172033;background:#fff;box-sizing:border-box;
+        }
+        .checkout-page-body .checkout-form input:focus,.checkout-page-body .checkout-form textarea:focus,
+        .checkout-page-body .checkout-form select:focus {outline:2px solid #93b4ff;outline-offset:1px;}
+        .checkout-page-body .checkout-mode-options {grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+        .checkout-page-body .checkout-mode-option {
+            display:flex;flex-direction:column;justify-content:center;text-align:center;gap:6px;min-height:82px;padding:8px 4px;border-radius:12px;
+        }
+        .checkout-page-body .checkout-mode-option i {width:32px;height:32px;color:#2457dc;background:#edf3ff;font-size:15px;}
+        .checkout-page-body .checkout-mode-option strong {font-size:12px;font-weight:700;overflow:visible;white-space:normal;overflow-wrap:anywhere;}
+        .checkout-page-body .checkout-mode-option small {font-size:11px;font-weight:500;}
+        .checkout-page-body .checkout-mode-option.active,.checkout-page-body .checkout-mode-option:hover {border-color:#2457dc;background:#f1f5ff;box-shadow:0 0 0 1px #2457dc;}
+        .checkout-page-body .checkout-mode-option.active i {background:#2457dc;color:#fff;}
+        .checkout-page-body .checkout-mode-option.active strong {color:#1e40af;}
+        .checkout-page-body .checkout-location-picker {background:#f8fafc;border-radius:12px;gap:8px;}
+        .checkout-page-body .location-picker-head {grid-template-columns:minmax(0,1fr) auto;gap:8px;}
+        .checkout-page-body .location-picker-head strong i {color:#2457dc;}
+        .checkout-page-body .map-icon-btn {width:auto;min-height:44px;display:flex;align-items:center;gap:6px;padding:0 10px;background:#2457dc;box-shadow:none;font-size:12px;}
+        .checkout-page-body .checkout-location-preview {border:0;background:transparent;min-height:0;padding:0;font-weight:400;font-size:12px;overflow-wrap:anywhere;}
+        .checkout-page-body .checkout-extra-location summary,.checkout-page-body .checkout-coupon summary {cursor:pointer;font-size:13px;font-weight:700;color:#2457dc;min-height:40px;align-content:center;}
+        .checkout-page-body .checkout-extra-location[open] > label {margin:8px 0 6px;}
+        .checkout-page-body .checkout-location-actions {gap:8px;margin:8px 0;font-size:12px;}
+        .checkout-page-body .checkout-location-picker > small {font-size:11px;line-height:1.55;color:#64748b;}
+        .checkout-page-body .checkout-location-link[hidden] {display:none !important;}
+        .checkout-page-body .checkout-location-link {color:#2457dc;background:#edf3ff;}
+        .checkout-page-body .payment-choice {grid-template-columns:1fr;gap:7px;min-width:0;}
+        .checkout-page-body .payment-choice legend {font-weight:700;color:#172033;margin-bottom:7px;}
+        .checkout-page-body .payment-option > span {min-height:62px;display:grid;grid-template-columns:38px minmax(0,1fr) 18px;align-items:center;padding:9px 10px;gap:10px;background:#fff;border-radius:11px;}
+        .checkout-page-body .payment-option .checkout-payment-copy {display:grid;gap:3px;background:none;min-height:0;padding:0;border:0;box-shadow:none;}
+        .checkout-page-body .checkout-payment-icon {display:grid;place-items:center;width:36px;height:36px;border-radius:9px;color:#2457dc;background:#edf3ff;font-size:16px;}
+        .checkout-page-body .checkout-payment-check {border:1.5px solid #94a3b8;width:17px;height:17px;border-radius:50%;box-sizing:border-box;}
+        .checkout-page-body .payment-option input:checked + span {border-color:#2457dc;background:#f5f8ff;box-shadow:inset 0 0 0 1px #2457dc;}
+        .checkout-page-body .payment-option input:checked + span .checkout-payment-check {border:5px solid #2457dc;background:#fff;}
+        .checkout-page-body .payment-option strong {font-size:14px;font-weight:700;color:#172033;}
+        .checkout-page-body .payment-option small {font-size:12px;color:#64748b;line-height:1.4;}
+        .checkout-page-body .checkout-coupon {display:block;border-radius:12px;padding:4px 12px;}
+        .checkout-page-body .checkout-coupon[open] .checkout-coupon-row {margin-bottom:8px;}
+        .checkout-page-body .checkout-coupon[open] .coupon-status {display:block;padding-bottom:8px;}
+        .checkout-page-body .checkout-coupon-row {grid-template-columns:minmax(0,1fr) auto auto;}
+        .checkout-page-body .checkout-coupon-row button {min-height:44px;font-size:13px;}
+        .checkout-page-body .checkout-coupon-row button[hidden] {display:none !important;}
+        .checkout-page-body .checkout-visually-hidden {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+        .checkout-page-body .checkout-final-total {display:flex;justify-content:space-between;align-items:center;border-top:1px solid #e2e8f0;padding:12px 0 0;color:#334155;font-weight:700;font-size:14px;}
+        .checkout-page-body .checkout-final-total strong {color:#1e40af;font-size:22px;}
+        .checkout-page-body .checkout-actions-row .buy-now-btn,.checkout-page-body .summary-next-btn {background:#2457dc;border:0;border-radius:12px;min-height:48px;}
+        .checkout-page-body .checkout-actions-row .buy-now-btn:hover,.checkout-page-body .summary-next-btn:hover {background:#1e40af;}
+        .checkout-page-body .checkout-actions-row .ghost-btn {border-radius:12px;min-height:48px;}
+        @media(max-width:980px) {
+            .checkout-page-body .checkout-sticky-header {position:relative;top:auto;box-shadow:none;}
+            .checkout-page-body .checkout-header .checkout-search-wrapper {display:none !important;}
+            .checkout-page-body .checkout-sticky-header .nav-bar {display:none !important;}
+            .checkout-page-body .checkout-page-main.store-main {width:calc(100% - 20px) !important;margin:12px auto 28px !important;gap:10px;}
+            .checkout-page-body .checkout-page-shell {padding:0;gap:0;}
+            .checkout-page-body .checkout-flow-grid {gap:10px;}
+            .checkout-page-body .checkout-step-panel,.checkout-page-body .checkout-panel {padding:14px;}
+            .checkout-page-body .checkout-steps {margin:0 0 10px;min-width:0;}
+            .checkout-page-body .checkout-flow-grid:has(#infoStepPanel:not([hidden])) .delivery-promo {display:none;}
+            .checkout-page-body .checkout-flow-grid:has(#infoStepPanel:not([hidden])) .checkout-panel {padding:12px 14px;}
+            .checkout-page-body .checkout-flow-grid:has(#infoStepPanel:not([hidden])) .summary-head {margin-bottom:6px;}
+            .checkout-page-body .checkout-flow-grid:has(#infoStepPanel:not([hidden])) .summary-head h2 {font-size:16px;}
+            .checkout-page-body .checkout-info-panel .checkout-mode-switch-top {margin-bottom:14px;}
+            .checkout-page-body .checkout-mode-option small {display:none;}
+            .checkout-page-body .checkout-actions-row {grid-template-columns:minmax(74px,.35fr) minmax(0,1fr);gap:8px;}
+        }
+        @media(max-width:360px) {
+            .checkout-page-body .checkout-step-panel,.checkout-page-body .checkout-panel {padding:11px;}
+            .checkout-page-body .checkout-mode-option strong {font-size:11px;}
+        }
     </style>
 </head>
 <body class="customer-body checkout-page-body">
@@ -416,11 +502,11 @@
                         </div>
                         <div class="summary-lines">
                             <div>
-                                <span>តម្លៃម្ហូប</span>
+                                <span>ចំនួនទំនិញ</span>
                                 <strong id="summaryItemCount">0</strong>
                             </div>
                             <div>
-                                <span>បញ្ចុះតម្លៃ</span>
+                                <span>តម្លៃទំនិញ</span>
                                 <strong id="summarySubtotal">$0.00</strong>
                             </div>
                             <div>
@@ -450,22 +536,22 @@
                                 <button class="checkout-mode-option active" type="button" data-order-type="Delivery" aria-pressed="true">
                                     <i class="fas fa-motorcycle" aria-hidden="true"></i>
                                     <span>
-                                        <strong>ដឹកតាម Delivery</strong>
-                                        <small>បង្ហាញអាសយដ្ឋាន និងទីតាំង Map</small>
+                                        <strong>ដឹកជញ្ជូន</strong>
+                                        <small>ដឹកដល់ទីតាំង</small>
                                     </span>
                                 </button>
                                 <button class="checkout-mode-option" type="button" data-order-type="Dine In" aria-pressed="false">
                                     <i class="fas fa-utensils" aria-hidden="true"></i>
                                     <span>
                                         <strong>ហូបផ្ទាល់</strong>
-                                        <small>បង្ហាញលេខតុសម្រាប់ហាង</small>
+                                        <small>លេខតុ</small>
                                     </span>
                                 </button>
                                 <button class="checkout-mode-option" type="button" data-order-type="Pickup" aria-pressed="false">
                                     <i class="fas fa-bag-shopping" aria-hidden="true"></i>
                                     <span>
                                         <strong>មកយកផ្ទាល់</strong>
-                                        <small>បង្ហាញម៉ោងមកយកម្ហូប</small>
+                                        <small>ម៉ោងមកយក</small>
                                     </span>
                                 </button>
                             </div>
@@ -473,55 +559,54 @@
                         <div class="section-head">
                             <div>
                                 <h2>ព័ត៌មាន និងការទូទាត់</h2>
-                                <p class="section-note">បញ្ចូលព័ត៌មានទំនាក់ទំនង និងវិធីទទួលម្ហូប។</p>
                             </div>
                         </div>
                         <form id="checkoutForm" class="checkout-form">
                             <label class="checkout-contact-field">
                                 ឈ្មោះអតិថិជន
-                                <input name="customer_name" required placeholder="ឈ្មោះអតិថិជន">
+                                <input name="customer_name" autocomplete="name" required placeholder="ឈ្មោះអតិថិជន">
                             </label>
                             <label class="checkout-contact-field">
                                 Gmail / Email
-                                <input name="email" type="email" placeholder="example@gmail.com">
+                                <input name="email" type="email" autocomplete="email" placeholder="example@gmail.com">
                             </label>
                             <label class="checkout-contact-field">
                                 លេខទូរស័ព្ទ
-                                <input name="phone" required placeholder="លេខទូរស័ព្ទ">
+                                <input name="phone" type="tel" autocomplete="tel" required placeholder="លេខទូរស័ព្ទ">
                             </label>
                             <label class="checkout-contact-field checkout-delivery-address-field">
                                 អាសយដ្ឋាន
-                                <textarea name="address" rows="3" placeholder="ខណ្ឌ/ស្រុក ឃុំ/សង្កាត់ ផ្លូវ លេខផ្ទះ ឬទីសម្គាល់"></textarea>
+                                <textarea name="address" rows="2" autocomplete="street-address" placeholder="ខណ្ឌ/ស្រុក ឃុំ/សង្កាត់ ផ្លូវ លេខផ្ទះ ឬទីសម្គាល់"></textarea>
                             </label>
                             <label class="checkout-contact-field checkout-province-field">
                                 រាជធានី/ខេត្ត
                                 <select name="delivery_province" id="deliveryProvince">
                                     <option value="">ជ្រើសរាជធានី ឬខេត្ត</option>
-                                    <option>ភ្នំពេញ</option>
-                                    <option>បន្ទាយមានជ័យ</option>
-                                    <option>បាត់ដំបង</option>
-                                    <option>កំពង់ចាម</option>
-                                    <option>កំពង់ឆ្នាំង</option>
-                                    <option>កំពង់ស្ពឺ</option>
-                                    <option>កំពង់ធំ</option>
-                                    <option>កំពត</option>
-                                    <option>កណ្ដាល</option>
-                                    <option>កែប</option>
-                                    <option>កោះកុង</option>
-                                    <option>ក្រចេះ</option>
-                                    <option>មណ្ឌលគិរី</option>
-                                    <option>ឧត្តរមានជ័យ</option>
-                                    <option>ប៉ៃលិន</option>
-                                    <option>ព្រះសីហនុ</option>
-                                    <option>ព្រះវិហារ</option>
-                                    <option>ព្រៃវែង</option>
-                                    <option>ពោធិ៍សាត់</option>
-                                    <option>រតនគិរី</option>
-                                    <option>សៀមរាប</option>
-                                    <option>ស្ទឹងត្រែង</option>
-                                    <option>ស្វាយរៀង</option>
-                                    <option>តាកែវ</option>
-                                    <option>ត្បូងឃ្មុំ</option>
+                                    <option value="ភ្នំពេញ">ភ្នំពេញ</option>
+                                    <option value="បន្ទាយមានជ័យ">បន្ទាយមានជ័យ</option>
+                                    <option value="បាត់ដំបង">បាត់ដំបង</option>
+                                    <option value="កំពង់ចាម">កំពង់ចាម</option>
+                                    <option value="កំពង់ឆ្នាំង">កំពង់ឆ្នាំង</option>
+                                    <option value="កំពង់ស្ពឺ">កំពង់ស្ពឺ</option>
+                                    <option value="កំពង់ធំ">កំពង់ធំ</option>
+                                    <option value="កំពត">កំពត</option>
+                                    <option value="កណ្ដាល">កណ្ដាល</option>
+                                    <option value="កែប">កែប</option>
+                                    <option value="កោះកុង">កោះកុង</option>
+                                    <option value="ក្រចេះ">ក្រចេះ</option>
+                                    <option value="មណ្ឌលគិរី">មណ្ឌលគិរី</option>
+                                    <option value="ឧត្តរមានជ័យ">ឧត្តរមានជ័យ</option>
+                                    <option value="ប៉ៃលិន">ប៉ៃលិន</option>
+                                    <option value="ព្រះសីហនុ">ព្រះសីហនុ</option>
+                                    <option value="ព្រះវិហារ">ព្រះវិហារ</option>
+                                    <option value="ព្រៃវែង">ព្រៃវែង</option>
+                                    <option value="ពោធិ៍សាត់">ពោធិ៍សាត់</option>
+                                    <option value="រតនគិរី">រតនគិរី</option>
+                                    <option value="សៀមរាប">សៀមរាប</option>
+                                    <option value="ស្ទឹងត្រែង">ស្ទឹងត្រែង</option>
+                                    <option value="ស្វាយរៀង">ស្វាយរៀង</option>
+                                    <option value="តាកែវ">តាកែវ</option>
+                                    <option value="ត្បូងឃ្មុំ">ត្បូងឃ្មុំ</option>
                                 </select>
                             </label>
                             <div class="checkout-location-picker">
@@ -532,17 +617,21 @@
                                     </div>
                                     <button id="useCurrentLocationBtn" class="map-icon-btn" type="button" aria-label="កំណត់ទីតាំងបច្ចុប្បន្ន">
                                         <i class="fas fa-location-crosshairs" aria-hidden="true"></i>
+                                        <span>ប្រើ GPS</span>
                                     </button>
                                 </div>
                                 <div id="checkoutLocationPreview" class="checkout-location-preview">
                                     ប្រើ GPS ឬបិទភ្ជាប់កូអរដោនេពីផែនទី។
                                 </div>
+                                <details class="checkout-extra-location">
+                                <summary>ជ្រើសទីតាំងដោយខ្លួនឯង</summary>
                                 <label for="manualDeliveryCoords">កូអរដោនេពីផែនទី (ជាជម្រើស)</label>
                                 <input id="manualDeliveryCoords" inputmode="text" placeholder="11.530000, 104.930000">
                                 <div class="checkout-location-actions">
                                     <button id="applyDeliveryCoords" class="ghost-btn" type="button">ប្រើកូអរដោនេនេះ</button>
                                     <a href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">បើកផែនទីរកទីតាំង</a>
                                 </div>
+                                </details>
                                 <small>សូមបញ្ជាក់តំបន់ដឹកជាមួយហាង។ ការជ្រើសខេត្តមិនបញ្ជាក់ថាហាងដឹកដល់ទេ។</small>
                                 <a id="checkoutLocationMapLink" class="checkout-location-link" href="#" target="_blank" rel="noopener" hidden>
                                     <i class="fas fa-map"></i> មើលលើ Map
@@ -594,39 +683,38 @@
                                 <legend>ជម្រើសទូទាត់</legend>
                                 <label class="payment-option">
                                     <input type="radio" name="payment_timing" value="delivery" checked>
-                                    <span>
+                                    <span><i class="fas fa-truck-fast checkout-payment-icon" aria-hidden="true"></i><span class="checkout-payment-copy">
                                         <strong id="payOnReceiveTitle">បង់ពេលម្ហូបដល់</strong>
-                                        <small id="payOnReceiveText">អ្នកដឹកបង្ហាញ QR ពេលម្ហូបដល់</small>
-                                    </span>
+                                        <small id="payOnReceiveText">អ្នកដឹកបង្ហាញ QR ពេលម្ហូបដល់</small></span><i class="checkout-payment-check" aria-hidden="true"></i></span>
                                 </label>
                                 <label class="payment-option">
                                     <input type="radio" name="payment_timing" value="now">
-                                    <span>
+                                    <span><i class="fas fa-qrcode checkout-payment-icon" aria-hidden="true"></i><span class="checkout-payment-copy">
                                         <strong>QR Payment</strong>
-                                        <small>Bakong KHQR</small>
-                                    </span>
+                                        <small>Bakong KHQR</small></span><i class="checkout-payment-check" aria-hidden="true"></i></span>
                                 </label>
                                 <label class="payment-option">
                                     <input type="radio" name="payment_timing" value="wallet">
-                                    <span>
+                                    <span><i class="fas fa-wallet checkout-payment-icon" aria-hidden="true"></i><span class="checkout-payment-copy">
                                         <strong>Wallet</strong>
                                         <small id="walletChoiceText">Balance $0.00 / 0 points</small>
-                                        <small>ទិញម្តងបាន +5 points, 100 points = $1</small>
-                                    </span>
+                                        <small>ទិញម្តងបាន +5 points, 100 points = $1</small></span><i class="checkout-payment-check" aria-hidden="true"></i></span>
                                 </label>
                             </fieldset>
                             <small id="deliveryFailurePolicyStatus" class="coupon-status" hidden></small>
                             <input type="hidden" name="payment_method" id="checkoutPaymentMethod" value="Pay on Delivery QR">
                             <input type="hidden" name="coupon_code" id="checkoutCouponCode">
-                            <div class="checkout-coupon checkout-coupon-confirm">
-                                <label for="checkoutCouponInput">Promo Code / Coupon</label>
+                            <details class="checkout-coupon checkout-coupon-confirm">
+                                <summary>លេខកូដបញ្ចុះតម្លៃ</summary>
+                                <label for="checkoutCouponInput" class="checkout-visually-hidden">លេខកូដបញ្ចុះតម្លៃ</label>
                                 <div class="checkout-coupon-row">
-                                    <input id="checkoutCouponInput" type="text" placeholder="?. DISCOUNT50">
+                                    <input id="checkoutCouponInput" type="text" placeholder="DISCOUNT50">
                                     <button id="applyCheckoutCouponBtn" class="delivery-add-btn" type="button">ប្រើ</button>
                                     <button id="clearCheckoutCouponBtn" class="ghost-btn" type="button" hidden>សម្អាត</button>
                                 </div>
                                 <small id="couponStatus" class="coupon-status">បញ្ចូល Promo Code ដើម្បីពិនិត្យការបញ្ចុះតម្លៃ។</small>
-                            </div>
+                            </details>
+                            <div class="checkout-final-total"><span>សរុបត្រូវបង់</span><strong id="checkoutConfirmTotal" aria-live="polite">$0.00</strong></div>
                             <div class="checkout-actions-row">
                                 <button id="backToCartStepBtn" class="ghost-btn" type="button">ត្រឡប់</button>
                                 <button id="buyCartNowBtn" class="buy-now-btn" type="submit">បញ្ជាទិញ</button>
@@ -688,8 +776,8 @@
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <script src="/static/js/customer/catalog-images.js?v=photo-review-2"></script>
-    <script src="/static/js/customer/app.js?v=photo-review-2"></script>
+    <script src="/static/js/customer/app.js?v=checkout-mobile-3"></script>
     <script src="/static/js/customer/delivery-arrival-alert.js?v=arrival-tip-1"></script>
-    <script src="/static/js/customer/store-language.js?v=2" defer></script>
+    <script src="/static/js/customer/store-language.js?v=checkout-mobile-3" defer></script>
 </body>
 </html>
