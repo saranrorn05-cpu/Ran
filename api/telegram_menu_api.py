@@ -10,6 +10,7 @@ import re
 import urllib.request
 import urllib.error
 from typing import Any
+from pathlib import Path
 from urllib.parse import urlparse
 
 from fastapi import APIRouter, Header, HTTPException
@@ -265,6 +266,43 @@ def receive_webhook(
     return {"ok": True}
 
 
+def install_profile_logo(bot_info: dict[str, Any]) -> None:
+    """Add the owner's existing K&C Store mark if the verified bot has no photo.
+    Never overwrite an owner-selected photo on subsequent restarts.
+    """
+    bot_id = bot_info.get("id")
+    if TELEGRAM_BOT_USERNAME.lstrip("@").lower() != "kcstore_orderbot" or not isinstance(bot_id, int):
+        return
+    try:
+        photos = telegram_call("getUserProfilePhotos", {"user_id": bot_id, "limit": 1})
+        if not isinstance(photos, dict) or not isinstance(photos.get("total_count"), int):
+            logger.warning("Telegram profile logo check unavailable")
+            return
+        if photos["total_count"] > 0:
+            logger.info("Telegram profile photo already present")
+            return
+        logo = Path(__file__).resolve().parents[1] / "static/images/kc-telegram-profile.jpg"
+        import requests
+        with logo.open("rb") as image:
+            reply = requests.post(
+                f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/setMyProfilePhoto",
+                data={"photo": json.dumps({"type":"static","photo":"attach://logo"})},
+                files={"logo": ("kc-store.jpg", image, "image/jpeg")},
+                timeout=(5, 15), allow_redirects=False,
+            )
+        if reply.status_code != 200 or reply.json().get("result") is not True:
+            logger.warning("Telegram profile logo upload rejected")
+            return
+        updated = telegram_call("getUserProfilePhotos", {"user_id":bot_id, "limit":1})
+        if isinstance(updated, dict) and updated.get("total_count", 0) > 0:
+            logger.warning("Telegram K&C Store profile logo verified")
+        else:
+            logger.warning("Telegram profile logo accepted; verification pending")
+    except Exception:
+        # The token, response, and request URL never appear in diagnostics.
+        logger.warning("Telegram profile logo update unavailable")
+
+
 def configure_menu() -> None:
     """Register only the explicitly configured bot, after the server starts."""
     if not menu_configured():
@@ -284,5 +322,6 @@ def configure_menu() -> None:
             "allowed_updates": ["message", "callback_query"],
         })
         logger.info("Telegram customer menu registered")
+        install_profile_logo(info)
     except RuntimeError as exc:
         logger.warning("Telegram menu registration failed: %s", exc)
