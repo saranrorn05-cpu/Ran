@@ -11,7 +11,16 @@
     <link rel="stylesheet" href="/static/css/dashboard/role-dashboard.css?v=delivery-darkmode-1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.9.4/dist/dotlottie-wc.js" type="module"></script>
-</head>
+<style>
+.delivery-navigation-card{display:grid;gap:8px;min-width:172px;max-width:285px}
+.delivery-navigation-guide{display:flex;align-items:center;gap:8px;padding:10px;background:#eef4ff;border:1px solid #dbe6ff;color:#244fc7;border-radius:11px}
+.delivery-navigation-guide>i{font-size:22px;flex:none}.delivery-navigation-guide span{display:grid;gap:3px;min-width:0}
+.delivery-navigation-guide b{font-size:12px;line-height:1.5}.delivery-navigation-guide small{font-size:11px;color:#475569;line-height:1.5}
+.delivery-navigation-card .delivery-map-actions{display:grid;grid-template-columns:1fr;gap:6px}
+.delivery-navigation-card .delivery-map-actions a{min-height:44px;display:flex;align-items:center;justify-content:center;gap:7px;padding:8px;border-radius:10px;text-align:center;font-size:13px;font-weight:700}
+.delivery-navigation-card .delivery-map-actions a.delivery-start-route{border:1px solid #2457dc;color:#fff;background:#2457dc}
+.delivery-navigation-card .delivery-map-actions a.delivery-view-pin{border:1px solid #d1dcf6;color:#2457dc;background:#fff}
+</style></head>
 <body class="role-dashboard-body" data-role-dashboard="Delivery">
     <div id="deliveryInitialLoader" class="delivery-initial-loader" role="status" aria-live="polite" aria-label="កំពុងទាញយកទិន្នន័យ" aria-busy="true">
         <div class="delivery-initial-loader-card">
@@ -78,6 +87,6 @@
         </main>
     </div>
 
-    <script src="/static/js/dashboard/role-dashboard.js?v=delivery-loader-1"></script>
+    <script src="/static/js/dashboard/role-dashboard.js?v=kc-delivery-navigation-2"></script>
 </body>
 </html>

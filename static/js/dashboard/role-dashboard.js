@@ -1175,49 +1175,59 @@ function orderEmail(order) {
 function orderCoordinates(order) {
     const rawLat = order.delivery_latitude;
     const rawLng = order.delivery_longitude;
-    const lat = Number(rawLat);
-    const lng = Number(rawLng);
-    const hasLat = rawLat !== undefined && rawLat !== null && rawLat !== "";
-    const hasLng = rawLng !== undefined && rawLng !== null && rawLng !== "";
-    if (!hasLat || !hasLng || !Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+    const lat = Number(rawLat), lng = Number(rawLng);
+    if (rawLat === undefined || rawLat === null || rawLat === "" ||
+        rawLng === undefined || rawLng === null || rawLng === "" ||
+        !Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return null;
     return { lat, lng, label: `${lat.toFixed(6)}, ${lng.toFixed(6)}` };
 }
 
-function deliveryMapUrl(order, route = false) {
-    const coords = orderCoordinates(order);
-    if (coords) {
-        const destination = `${coords.lat.toFixed(6)},${coords.lng.toFixed(6)}`;
-        return route
-            ? `https://www.google.com/maps/dir/?api=1&destination=${destination}`
-            : `https://www.google.com/maps?q=${destination}`;
+function deliveryMapDestination(order) {
+    let coords = orderCoordinates(order);
+    if (!coords && order.delivery_map_url) {
+        // Accept coordinates only from legacy links on the known Google Maps host; do not follow arbitrary URLs.
+        try {
+            const parsed = new URL(order.delivery_map_url);
+            if (parsed.protocol === "https:" && ["www.google.com", "maps.google.com"].includes(parsed.hostname)) {
+                const value = parsed.searchParams.get("q") || parsed.searchParams.get("query") || parsed.searchParams.get("destination") || "";
+                const match = value.match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
+                if (match) coords = orderCoordinates({ delivery_latitude: match[1], delivery_longitude: match[2] });
+            }
+        } catch (_) {}
     }
-    if (order.delivery_map_url) return order.delivery_map_url;
-    if (order.address) return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(order.address)}`;
-    return "";
+    return coords ? `${coords.lat.toFixed(6)},${coords.lng.toFixed(6)}` : String(order.address || "").trim().slice(0, 350);
+}
+
+function deliveryMapUrl(order, route = false) {
+    const dest = deliveryMapDestination(order);
+    if (!dest) return "";
+    if (route) {
+        // Leaving origin absent lets Maps start from the driver's current GPS or show a preview.
+        return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dest)}&travelmode=two-wheeler&dir_action=navigate`;
+    }
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(dest)}`;
 }
 
 function deliveryLocationText(order) {
     const coords = orderCoordinates(order);
-    if (coords) return `GPS: ${coords.label}`;
-    return order.address || "មិនទាន់មានអាសយដ្ឋាន";
+    return coords ? `GPS: ${coords.label}` : (order.address || "មិនទាន់មានអាសយដ្ឋាន");
 }
 
-function deliveryLocationHtml(order) {
+function deliveryLocationHtml(order, allowNavigation = true) {
     const coords = orderCoordinates(order);
-    const mapUrl = deliveryMapUrl(order);
-    const routeUrl = deliveryMapUrl(order, true);
+    const mapUrl = allowNavigation ? deliveryMapUrl(order) : "";
+    const routeUrl = allowNavigation ? deliveryMapUrl(order, true) : "";
+    if (!allowNavigation) return `<div class="delivery-location-card"><strong><i class="fas fa-map-pin"></i> ទីតាំងដឹកជូន</strong><small>ទទួល Order មុន ដើម្បីបើកទីតាំង និងផ្លូវ។</small></div>`;
     return `
-        <div class="delivery-location-card">
+        <div class="delivery-location-card delivery-navigation-card">
             <strong><i class="fas fa-location-dot" aria-hidden="true"></i> ${escapeHtml(order.address || "ទីតាំងអតិថិជន")}</strong>
-            <span>${coords ? `GPS: ${escapeHtml(coords.label)}` : "ប្រើអាសយដ្ឋានសម្រាប់ស្វែងរក"}</span>
-            <div class="delivery-mini-map" aria-hidden="true">
-                <span class="delivery-map-pin"></span>
-                <span class="delivery-map-route"></span>
-            </div>
+            <span>${coords ? `GPS: ${escapeHtml(coords.label)}` : "ផ្ទៀងផ្ទាត់អាសយដ្ឋានមុនចេញដំណើរ"}</span>
+            ${routeUrl ? `<div class="delivery-navigation-guide"><i class="fas fa-route" aria-hidden="true"></i><span><b>នាំផ្លូវពិតតាម Google Maps</b><small>បង្ហាញផ្លូវ ម៉ោង និងចម្ងាយពីទីតាំងអ្នកដឹក។</small></span></div>` : ""}
             <div class="delivery-map-actions">
-                ${mapUrl ? `<a href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener"><i class="fas fa-map"></i> Map</a>` : ""}
-                ${routeUrl ? `<a href="${escapeHtml(routeUrl)}" target="_blank" rel="noopener"><i class="fas fa-route"></i> Route</a>` : ""}
+                ${routeUrl ? `<a class="delivery-start-route" href="${escapeHtml(routeUrl)}" target="_blank" rel="noopener noreferrer"><i class="fas fa-motorcycle"></i> នាំផ្លូវម៉ូតូ</a>` : ""}
+                ${mapUrl ? `<a class="delivery-view-pin" href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener noreferrer"><i class="fas fa-map-marker-alt"></i> មើលទីតាំង</a>` : ""}
             </div>
+            ${!routeUrl ? "<small>មិនទាន់មានទីតាំងដែលអាចនាំផ្លូវបាន។</small>" : ""}
         </div>
     `;
 }
@@ -1917,7 +1927,7 @@ function deliveryAvailableRows(orders) {
         <tr>
             <td><strong>${escapeHtml(order.order_code || order.id)}</strong><br><span>${formatDate(order.created_at)}</span></td>
             <td>${escapeHtml(restaurant.name || "ភោជនីយដ្ឋាន")}<br><span>${escapeHtml(restaurant.address || "យកម្ហូបនៅហាង")}</span></td>
-            <td>${deliveryLocationHtml(order)}</td>
+            <td>${deliveryLocationHtml(order, false)}</td>
             <td>${deliveryContactHtml(order)}</td>
             <td>${deliveryPaymentHtml(order)}</td>
             <td><span class="role-badge ${statusClass(order.status)}">${escapeHtml(statusLabel(order.status))}</span></td>
@@ -1984,7 +1994,7 @@ function renderDeliveryDetailPage(pageKey = deliveryPageKey()) {
         setDeliveryPanels(
             "ទីតាំងយកម្ហូប",
             table(["ហាង", "អាសយដ្ឋាន", "ទូរសព្ទ"], [
-                `<tr><td><strong>${escapeHtml(restaurant.name || "ភោជនីយដ្ឋាន")}</strong></td><td>${escapeHtml(restaurant.address || "យកម្ហូបនៅហាង")}</td><td>${escapeHtml(restaurant.phone || "-")}</td></tr>`,
+                `<tr><td><strong>${escapeHtml(restaurant.name || "ភោជនីយដ្ឋាន")}</strong></td><td>${escapeHtml(restaurant.address || "យកម្ហូបនៅហាង")}${restaurant.address ? `<div class="delivery-map-actions"><a class="delivery-start-route" href="${escapeHtml(deliveryMapUrl({ address: restaurant.address }, true))}" target="_blank" rel="noopener noreferrer"><i class="fas fa-motorcycle"></i> នាំផ្លូវទៅហាង</a></div>` : ""}</td><td>${escapeHtml(restaurant.phone || "-")}</td></tr>`,
             ]),
             "Order ត្រូវទៅយក",
             table(DELIVERY_ORDER_HEADERS, deliveryOrderRows(assigned)),
