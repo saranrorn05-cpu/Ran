@@ -27,6 +27,7 @@ def test_start_private_chat(configured):
     assert "K&amp;C Store" in payload["text"]
     links = [b["url"] for row in payload["reply_markup"]["inline_keyboard"] for b in row if "url" in b]
     assert payload["reply_markup"]["inline_keyboard"][0][0]["style"] == "success"
+    assert payload["reply_markup"]["inline_keyboard"][0][0]["web_app"]["url"] == "https://kc-stor.up.railway.app/"
     assert payload["reply_markup"]["inline_keyboard"][1][0]["style"] == "primary"
     assert "ប្រភេទទំនិញ" in payload["text"]
     assert links == [
@@ -70,7 +71,7 @@ def test_register_only_matching_bot(configured):
     configured.reset_mock()
     configured.return_value = {"username": "KCStore_OrderBot"}
     bot.configure_menu()
-    method, payload = configured.call_args.args
+    method, payload = next(c.args for c in configured.call_args_list if c.args[0] == "setWebhook")
     assert method == "setWebhook"
     assert payload["secret_token"] == bot.WEBHOOK_SECRET
     assert payload["url"] == "https://kc-stor.up.railway.app/api/telegram/webhook"
@@ -88,3 +89,21 @@ def test_group_only_explicit_public_menu(configured):
     group["message"]["text"] = "/orders@KCStore_OrderBot"
     bot.receive_webhook(group, bot.WEBHOOK_SECRET)
     configured.assert_not_called()
+
+def test_payment_menu_private_only(configured):
+    update={"message":{"chat":{"type":"private","id":42},"text":"/payment"}}
+    bot.receive_webhook(update,bot.WEBHOOK_SECRET)
+    method,payload=configured.call_args.args
+    assert method=="sendPhoto" and "kc-telegram-payment.jpg" in payload["photo"]
+    keys=payload["reply_markup"]["inline_keyboard"]
+    assert keys[0][0]["web_app"]["url"].endswith("/telegram-payment.html")
+    assert "Binance" not in str(payload) and "USDT" not in str(payload)
+    configured.reset_mock()
+    update["message"]["chat"]={"type":"group","id":-42}
+    bot.receive_webhook(update,bot.WEBHOOK_SECRET)
+    configured.assert_not_called()
+
+def test_mini_app_menu_registration(configured):
+    configured.return_value={"type":"web_app","web_app":{"url":"https://kc-stor.up.railway.app/"}}
+    bot.configure_mini_app()
+    assert configured.call_args_list[0].args == ("setChatMenuButton",{"menu_button":{"type":"web_app","text":"🛍 Store","web_app":{"url":"https://kc-stor.up.railway.app/"}}})

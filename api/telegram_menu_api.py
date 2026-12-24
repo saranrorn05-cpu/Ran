@@ -71,6 +71,7 @@ COMMANDS = [
     {"command": "menu", "description": "បង្ហាញម៉ឺនុយ · Show menu"},
     {"command": "shop", "description": "ទិញទំនិញ · Shop"},
     {"command": "voice", "description": "សួរជាសំឡេង · Voice question"},
+    {"command": "payment", "description": "ការទូទាត់ · Payments"},
     {"command": "search", "description": "ស្វែងរកទំនិញ · Search stock"},
     {"command": "invoice", "description": "វិក្កយបត្រ · My invoices"},
     {"command": "orders", "description": "ការបញ្ជាទិញ · My orders"},
@@ -88,7 +89,9 @@ def keyboard(base: str, english: bool = False) -> dict[str, Any]:
         ["🛒 ទិញទំនិញ", "📦 ការបញ្ជាទិញរបស់ខ្ញុំ", "📚 មេរៀនកសិកម្ម", "☎️ ទំនាក់ទំនង"]
     )
     return {"inline_keyboard": [
-        [{"text": labels[0], "url": base + "/", "style": "success"}],
+        [{"text": "🛍 Open Store" if english else "🛍 បើកហាង", "web_app": {"url": base + "/"}, "style": "success"}],
+        [{"text": "💳 Payment" if english else "💳 ការទូទាត់", "callback_data": "payment_en" if english else "payment_km", "style": "primary"}],
+        [{"text": labels[0], "url": base + "/"}],
         [{"text": labels[1], "url": base + "/my-account.html", "style": "primary"}],
         [{"text": "🧾 My invoices" if english else "🧾 វិក្កយបត្ររបស់ខ្ញុំ", "url": base + "/history.html"}],
         [{"text": labels[2], "url": base + "/guides.html"},
@@ -136,6 +139,30 @@ def menu_message(base: str, english: bool = False, command: str = "/start") -> t
     return text, keyboard(base, english)
 
 
+def payment_menu(base: str, english: bool) -> tuple[str, dict[str, Any]]:
+    caption = ("💳 <b>Payment center</b>\n\n"
+               "Choose a payment option in K&amp;C Store. The precise amount and available QR are confirmed in Checkout."
+               if english else
+               "💳 <b>មជ្ឈមណ្ឌលទូទាត់ប្រាក់</b>\n\n"
+               "ជ្រើសរើសវិធីទូទាត់ក្នុង K&amp;C Store។ តម្លៃ និង QR ត្រូវផ្ទៀងនៅទំព័របញ្ជាទិញ។")
+    return caption, {"inline_keyboard":[
+        [{"text":"💳 Open Payment" if english else "💳 បើកការទូទាត់", "web_app":{"url":base + "/telegram-payment.html" + ("?lang=en" if english else "")}, "style":"primary"}],
+        [{"text":"🛒 Checkout" if english else "🛒 បញ្ជាទិញ", "url":base + "/checkout.html", "style":"success"}],
+        [{"text":"🧾 Invoices" if english else "🧾 វិក្កយបត្រ", "url":base + "/history.html"}],
+        [{"text":"« Back to menu" if english else "« ត្រឡប់ម៉ឺនុយ", "callback_data":"back_en" if english else "back_km"}],
+    ]}
+
+
+def send_payment_menu(chat_id: int, base: str, english: bool = False) -> None:
+    caption, keys = payment_menu(base, english)
+    try:
+        telegram_call("sendPhoto", {"chat_id":chat_id, "photo":base + "/static/images/kc-telegram-payment.jpg", "caption":caption,
+                                    "parse_mode":"HTML", "reply_markup":keys})
+    except RuntimeError:
+        telegram_call("sendMessage", {"chat_id":chat_id, "text":caption, "parse_mode":"HTML", "reply_markup":keys,
+                                      "disable_web_page_preview":True})
+
+
 def voice_prompt(base: str) -> tuple[str, dict[str, Any]]:
     if not voice_service.enabled():
         return ("មុខងារសំណួរជាសំឡេងមិនទាន់បើកទេ។ សូមវាយឈ្មោះទំនិញជាអក្សរសិន។\nVoice is not enabled; please type your question.", keyboard(base))
@@ -154,11 +181,20 @@ def handle_update(update: dict[str, Any]) -> None:
         msg = callback.get("message") or {}
         chat = msg.get("chat") or {}
         data = callback.get("data")
-        if chat.get("type") != "private" or data not in {"menu_en", "menu_km", "voice_en", "voice_km"}:
+        if chat.get("type") != "private" or data not in {"menu_en", "menu_km", "voice_en", "voice_km", "payment_en", "payment_km", "back_en", "back_km"}:
             return
         chat_id = chat.get("id")
         callback_id = callback.get("id")
         if not isinstance(chat_id, int) or not isinstance(callback_id, str):
+            return
+        if data in {"payment_en", "payment_km"}:
+            telegram_call("answerCallbackQuery", {"callback_query_id":callback_id})
+            send_payment_menu(chat_id, base, data == "payment_en")
+            return
+        if data in {"back_en", "back_km"}:
+            telegram_call("answerCallbackQuery", {"callback_query_id":callback_id})
+            text, keys = menu_message(base, english=data == "back_en")
+            telegram_call("sendMessage", {"chat_id":chat_id,"text":text,"parse_mode":"HTML","reply_markup":keys,"disable_web_page_preview":True})
             return
         if data in {"voice_en", "voice_km"}:
             telegram_call("answerCallbackQuery", {"callback_query_id": callback_id})
@@ -224,6 +260,9 @@ def handle_update(update: dict[str, Any]) -> None:
         return
     if chat.get("type") != "private":
         return
+    if command == "/payment":
+        send_payment_menu(chat["id"], base)
+        return
     if command == "/voice":
         text, keys = voice_prompt(base)
     elif command == "/invoice":
@@ -264,6 +303,20 @@ def receive_webhook(
         logger.warning("Telegram menu delivery failed")
         raise HTTPException(status_code=502, detail="Telegram delivery unavailable") from None
     return {"ok": True}
+
+
+def configure_mini_app() -> None:
+    """Expose the existing HTTPS storefront as the private chat menu button."""
+    try:
+        web_app = {"type":"web_app","text":"🛍 Store","web_app":{"url":public_store_url() + "/"}}
+        telegram_call("setChatMenuButton", {"menu_button":web_app})
+        actual = telegram_call("getChatMenuButton", {})
+        if isinstance(actual, dict) and actual.get("type") == "web_app" and (actual.get("web_app") or {}).get("url") == public_store_url() + "/":
+            logger.warning("Telegram Store Mini App menu button verified")
+        else:
+            logger.warning("Telegram Store Mini App menu verification pending")
+    except RuntimeError:
+        logger.warning("Telegram Store Mini App menu unavailable")
 
 
 def install_profile_logo(bot_info: dict[str, Any]) -> None:
@@ -323,5 +376,6 @@ def configure_menu() -> None:
         })
         logger.info("Telegram customer menu registered")
         install_profile_logo(info)
+        configure_mini_app()
     except RuntimeError as exc:
         logger.warning("Telegram menu registration failed: %s", exc)

@@ -53,6 +53,11 @@ def free_delivery():
     return customer_page("free-delivery.html")
 
 
+@router.get("/telegram-payment.html", response_class=HTMLResponse)
+def telegram_payment():
+    return customer_page("telegram-payment.html")
+
+
 @router.get("/payment-success.html", response_class=HTMLResponse)
 def payment_success():
     return customer_page("payment-success.html")
