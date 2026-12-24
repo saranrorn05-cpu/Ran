@@ -1,99 +1,76 @@
 <!doctype html>
-<html lang="km">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>K&amp;C Store - ប្រូម៉ូសិនដឹកជញ្ជូនឥតគិតថ្លៃ</title>
-    <link rel="icon" type="image/png" href="/static/images/ksc-wordmark.svg?v=kc-name-2">
-    <link rel="apple-touch-icon" href="/static/images/ksc-wordmark.svg?v=kc-name-2">
-    <link rel="stylesheet" href="/static/css/customer/group3-style.css?v=banners-1">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-</head>
-<body class="customer-body promo-detail-body">
-    <div class="promo-bar" style="background: #2563eb !important; color: #ffffff !important;">
-        <span><i class="fas fa-truck"></i> ដឹកជញ្ជូនឥតគិតថ្លៃ ចាប់ពី 3 មុខឡើងទៅ | K&amp;C Store</span>
-        <span>ស្វាគមន៍មកកាន់ K&amp;C Store <i class="fas fa-chevron-down"></i></span>
-        <span>ភាសា: ខ្មែរ | USD $ <i class="fas fa-chevron-down"></i></span>
-    </div>
-
-    <header class="store-header">
-        <div class="header-left">
-            <a class="store-logo" href="/" aria-label="K&amp;C Store home">
-                <img src="/static/images/ksc-wordmark.svg?v=kc-name-2" alt="K&amp;C Store" class="h-10 md:h-12 w-auto object-contain cursor-pointer" style="height: 40px; max-height: 48px; width: auto; object-fit: contain; cursor: pointer;" />
-            </a>
-        </div>
-
-        <div class="header-center">
-            <div class="search-box">
-                <input type="search" placeholder="ស្វាគមន៍ផលិតផល, ម៉ាក, ប្រភេទ...">
-                <button class="search-btn"><i class="fas fa-search"></i></button>
-            </div>
-        </div>
-
-        <div class="header-right">
-            <a href="/checkout.html" class="cart-btn">
-                <i class="fas fa-shopping-cart"></i>
-                <strong>កន្ត្រក</strong>
-                <span class="cart-count" id="cartCount">0</span>
-            </a>
-            <a href="/" class="promo-back-btn"><i class="fas fa-arrow-left"></i> ត្រឡប់</a>
-        </div>
-    </header>
-
-    <nav class="nav-bar">
-        <a href="/" class="nav-menu-btn"><i class="fas fa-bars"></i> ប្រភេទផលិតផល</a>
-        <a href="/" class="nav-item"><i class="fas fa-home"></i> ដើម</a>
-        <a href="/checkout.html" class="nav-item"><i class="fas fa-cart-shopping"></i> Checkout</a>
-        <a href="/contact.html" class="nav-item"><i class="fas fa-phone"></i> ទាក់ទងយើងខ្ញុំ</a>
-        <span class="nav-spacer"></span>
-        <span class="hot-deal"><i class="fas fa-fire"></i> FREE DELIVERY</span>
-    </nav>
-
-    <main class="promo-detail-main">
-        <section class="promo-detail-hero">
-            <div class="promo-hero-icon" aria-hidden="true">
-                <i class="fas fa-truck-fast"></i>
-            </div>
-            <div class="promo-hero-copy">
-                <span class="promo-kicker">🚚 FREE DELIVERY PROMOTION</span>
-                <h1>🎉 Special Offer</h1>
-                <p>ទិញផលិតផលចាប់ពី 3 មុខឡើងទៅ ទទួលបានសេវាដឹកជញ្ជូនឥតគិតថ្លៃ (FREE Delivery)។</p>
-                <div class="promo-hero-actions">
-                    <a href="/" class="promo-primary-link"><i class="fas fa-basket-shopping"></i> ទិញឥឡូវនេះ</a>
-                    <a href="/checkout.html" class="promo-secondary-link"><i class="fas fa-receipt"></i> មើល Checkout</a>
-                </div>
-            </div>
-        </section>
-
-        <section class="promo-detail-grid">
-            <article class="promo-detail-card promo-detail-card-main">
-                <h2>📌 Promotion Details</h2>
-                <ul class="promo-check-list">
-                    <li>✅ ទិញផលិតផល 3 មុខឡើងទៅ ក្នុងការបញ្ជាទិញតែមួយ។</li>
-                    <li>✅ ប្រព័ន្ធនឹងគណនាថ្លៃដឹកជញ្ជូនជា $0.00 ដោយស្វ័យប្រវត្តិ។</li>
-                    <li>✅ មិនចាំបាច់បញ្ចូល Promo Code ទេ។</li>
-                    <li>✅ អនុវត្តចំពោះផលិតផលទាំងអស់ដែលចូលរួមក្នុងកម្មវិធី។</li>
-                    <li>✅ Promotion មានសុពលភាពសម្រាប់ការបញ្ជាទិញតាម Online ប៉ុណ្ណោះ។</li>
-                </ul>
-            </article>
-
-            <aside class="promo-detail-card promo-checkout-note">
-                <h2>Checkout</h2>
-                <div class="promo-mini-summary">
-                    <span>ថ្លៃដឹកជញ្ជូនធម្មតា</span>
-                    <strong>$0.01</strong>
-                </div>
-                <div class="promo-mini-summary free">
-                    <span>បន្ទាប់ពីទិញ 3 មុខឡើងទៅ</span>
-                    <strong>$0.00 FREE</strong>
-                </div>
-                <p>✅ អតិថិជនអាចមើលឃើញថ្លៃដឹកជញ្ជូនមុន និងក្រោយបញ្ចុះតម្លៃនៅ Checkout។</p>
-                <p>✅ Free Delivery នឹងបង្ហាញដោយស្វ័យប្រវត្តិពេលបំពេញលក្ខខណ្ឌ។</p>
-            </aside>
-        </section>
-    </main>
-    <script src="/static/js/customer/delivery-arrival-alert.js?v=arrival-tip-1"></script>
-    <script src="/static/js/customer/store-language.js?v=1" defer></script>
-</body>
-</html>
-
+<html lang="km"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K&amp;C Store - ដឹកជញ្ជូនឥតគិតថ្លៃ</title><link rel="icon" href="/static/images/ksc-wordmark.svg?v=kc-name-2"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{color-scheme:light;--blue:#2457dc;--ink:#17243b;--muted:#64748b;--line:#e2e8f0;--green:#147647}*{box-sizing:border-box}html,body{margin:0;min-width:0;background:#f5f7fb;color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Noto Sans Khmer","Khmer OS System",sans-serif}button,input{font:inherit}a{color:inherit;text-decoration:none}button{cursor:pointer}button:disabled{opacity:.48;cursor:not-allowed}[hidden]{display:none!important}html[lang=en] .fd-km,html:not([lang=en]) .fd-en{display:none!important}
+.fd-header{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);background:#fff}.fd-header-inner{width:min(1160px,calc(100% - 28px));min-height:58px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}.fd-brand img{width:108px;height:38px;object-fit:contain;display:block}.fd-head-actions{display:flex;gap:7px;align-items:center}.fd-head-icon{position:relative;width:40px;height:40px;border:0;border-radius:12px;background:#f0f4fa;color:#334155;display:grid;place-items:center;font-size:16px}.fd-lang{font-size:13px;color:var(--blue);font-weight:800}.fd-badge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:100px;background:#e11d48;color:white;padding:0 4px;font:700 10px/18px system-ui;text-align:center;border:1px solid white}
+.fd-main{width:min(1160px,calc(100% - 28px));margin:14px auto 32px;display:grid;gap:14px}.fd-back{color:var(--muted);font-size:13px;font-weight:650;display:inline-flex;gap:7px;align-items:center;width:fit-content}
+.fd-hero{display:flex;align-items:center;gap:16px;padding:20px 22px;border-radius:18px;background:linear-gradient(120deg,#125b3b,#16834e);color:#fff}.fd-hero-icon{width:56px;height:56px;flex:0 0 56px;display:grid;place-items:center;border-radius:15px;background:#fff3;font-size:26px}.fd-hero p{margin:0;color:#dcfce7;font-size:14px}.fd-hero h1{font-size:clamp(20px,3vw,29px);line-height:1.45;margin:0 0 4px;font-weight:850}.fd-kicker{font-size:10px;letter-spacing:.12em;font-weight:800;color:#dcfce7}
+.fd-card{border:1px solid var(--line);background:#fff;border-radius:16px;min-width:0;box-shadow:0 3px 12px #0f172a08;padding:17px}.fd-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:14px}.fd-card h2{font-size:17px;margin:0 0 12px;line-height:1.45}.fd-progress-head{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:8px}.fd-progress-head h2{margin:0}.fd-progress-count{font-size:23px;font-weight:850;color:var(--green);white-space:nowrap}.fd-progress-track{width:100%;height:12px;border-radius:99px;background:#e8edf4;overflow:hidden}.fd-progress-fill{height:100%;width:0;background:linear-gradient(90deg,#16a34a,#22c55e);border-radius:99px;transition:width .2s}.fd-progress-status{background:#f0f7ff;border-radius:11px;margin:12px 0 0;padding:11px 13px;color:#2457dc;font-size:14px;font-weight:700}.fd-progress-status.met{background:#e8f8ef;color:#147647}.fd-progress-status.warn{background:#fff7ed;color:#9a3412}.fd-muted{font-size:12px;color:var(--muted);margin:8px 0 0}.fd-cost-line{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #eef2f7;padding:8px 0;font-size:13px;color:#475569}.fd-cost-line strong{color:var(--ink);white-space:nowrap}.fd-cost-line strong.green{color:var(--green);font-size:18px}.fd-checkout{background:var(--blue);color:white;min-height:48px;border-radius:12px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:9px;margin-top:13px;font-size:14px}.fd-checkout[aria-disabled=true]{opacity:.55;pointer-events:none}.fd-note{font-size:12px;color:#475569;line-height:1.6;margin:10px 0 0}
+.fd-section-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px}.fd-section-head h2{margin:0}.fd-section-head a{color:var(--blue);font-size:13px;font-weight:700}.fd-search-wrap{display:flex;align-items:center;gap:8px;padding:0 12px;background:#f6f8fb;border:1px solid #dbe2ea;color:#64748b;border-radius:11px;width:100%;margin-bottom:13px}.fd-search-wrap input{width:100%;min-height:44px;min-width:0;border:none;background:transparent;outline:none;font-size:16px}.fd-catalog-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.fd-product{min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}.fd-product img{width:100%;display:block;aspect-ratio:1.2;object-fit:cover;background:#eef2f7}.fd-product-info{padding:10px;display:grid;gap:6px;min-width:0;align-content:space-between}.fd-name{font-size:13px;line-height:1.55;font-weight:750;overflow-wrap:anywhere}.fd-stock{font-size:11px;color:#64748b}.fd-product-bottom{display:flex;align-items:center;justify-content:space-between;gap:4px}.fd-price{color:var(--blue);font-size:15px;font-weight:850}.fd-add{width:42px;height:42px;flex:none;background:var(--blue);color:#fff;display:grid;place-items:center;border:0;border-radius:11px;font-size:20px}.fd-more{display:block;margin:12px auto 0;min-height:44px;padding:8px 16px;border:1px solid #dbe4f7;background:white;color:#2457dc;border-radius:10px;font-size:13px;font-weight:700}.fd-empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:20px 8px}.fd-toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);padding:10px 15px;max-width:calc(100% - 20px);color:#fff;background:#172033;border-radius:12px;z-index:50;font-size:13px;opacity:0;pointer-events:none}.fd-toast.show{opacity:1}
+@media(max-width:1000px){.fd-catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(max-width:680px){.fd-header-inner{width:calc(100% - 22px);min-height:54px}.fd-brand img{width:98px;height:33px}.fd-head-actions{gap:5px}.fd-head-icon{width:36px;height:36px;font-size:14px}.fd-main{width:calc(100% - 22px);margin:10px auto 22px;gap:10px}.fd-hero{padding:15px 13px;gap:11px;border-radius:14px}.fd-hero-icon{width:44px;height:44px;flex-basis:44px;font-size:21px;border-radius:12px}.fd-hero h1{font-size:19px}.fd-hero p{font-size:12px}.fd-kicker{font-size:9px}.fd-grid{grid-template-columns:1fr;gap:10px}.fd-card{padding:13px;border-radius:14px}.fd-progress-count{font-size:20px}.fd-catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fd-product-info{padding:8px}.fd-product img{aspect-ratio:1.1}.fd-checkout{min-height:46px}.fd-section-head h2{font-size:16px}}
+</style></head><body>
+<header class="fd-header"><div class="fd-header-inner"><a class="fd-brand" href="/" aria-label="K&amp;C Store"><img src="/static/images/ksc-wordmark.svg?v=kc-name-2" alt="K&amp;C Store"></a><div class="fd-head-actions"><button class="fd-head-icon fd-lang" type="button" data-kc-language-toggle>EN</button><a class="fd-head-icon" href="/" aria-label="ទំព័រដើម"><i class="fas fa-store"></i></a><a class="fd-head-icon" href="/checkout.html" aria-label="កន្ត្រក"><i class="fas fa-shopping-cart"></i><span class="fd-badge" id="cartCount">0</span></a><a class="fd-head-icon" id="fdAccount" href="/my-account.html" aria-label="គណនី"><i class="fas fa-user"></i></a></div></div></header>
+<main class="fd-main">
+<a class="fd-back" href="/"><i class="fas fa-arrow-left"></i> <span>ទំព័រដើមហាង</span></a>
+<section class="fd-hero"><span class="fd-hero-icon" aria-hidden="true"><i class="fas fa-truck-fast"></i></span><div><span class="fd-kicker">K&amp;C STORE · DELIVERY</span><h1><span class="fd-km">ដឹកជញ្ជូនឥតគិតថ្លៃ</span><span class="fd-en">Free delivery</span></h1><p id="fdHeroText" aria-live="polite"></p></div></section>
+<div class="fd-grid">
+<section class="fd-card"><div class="fd-progress-head"><h2><span class="fd-km">ស្ថានភាពប្រូម៉ូសិន</span><span class="fd-en">Promotion progress</span></h2><strong id="fdProgressCount" class="fd-progress-count">—</strong></div><div class="fd-progress-track" id="fdProgressTrack" role="progressbar" aria-label="Free delivery progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fdProgressFill" class="fd-progress-fill"></div></div>
+<div id="fdProgressStatus" class="fd-progress-status" role="status"></div><p id="fdCartIssue" class="fd-muted" hidden></p><p class="fd-muted"><span class="fd-km">ជ្រើសតែទំនិញដែលអ្នកត្រូវការ។ ការបន្ថែមទំនិញមិនតែងតែមានន័យថាសន្សំប្រាក់បានច្រើនជាងថ្លៃដឹកទេ។</span><span class="fd-en">Add only what you need. Extra purchases may cost more than the delivery fee saved.</span></p></section>
+<aside class="fd-card"><h2>សរុបការបញ្ជាទិញ</h2><div class="fd-cost-line"><span class="fd-km">ទំនិញក្នុងកន្ត្រក</span><span class="fd-en">Cart items</span><strong id="fdCartItems">0</strong></div><div class="fd-cost-line"><span class="fd-km">ថ្លៃដឹកធម្មតា</span><span class="fd-en">Standard delivery</span><strong id="fdStandardFee">—</strong></div><div class="fd-cost-line"><span class="fd-km">ថ្លៃដឹកប៉ាន់ស្មាន</span><span class="fd-en">Estimated delivery</span><strong id="fdEstimatedFee" class="green">—</strong></div><a class="fd-checkout" href="/checkout.html" id="fdCheckout"><i class="fas fa-shopping-cart"></i> <span class="fd-km">មើលកន្ត្រក និងទូទាត់</span><span class="fd-en">View cart &amp; checkout</span></a><p class="fd-note"><span class="fd-km">ថ្លៃចុងក្រោយអាស្រ័យលើការបញ្ជាទិញ និងតំបន់ដឹកជញ្ជូន។ មិនត្រូវការកូដបញ្ចុះតម្លៃសម្រាប់ប្រូម៉ូសិននេះទេ។</span><span class="fd-en">Final fees depend on checkout and delivery coverage. No coupon is needed for this item-count promotion.</span></p></aside></div>
+<section class="fd-card"><div class="fd-section-head"><h2><span class="fd-km">ជ្រើសទំនិញបន្ថែម</span><span class="fd-en">Add products</span></h2><a href="/">ទំនិញទាំងអស់ <i class="fas fa-chevron-right"></i></a></div><label class="fd-search-wrap"><i class="fas fa-search"></i><input id="fdSearch" type="search" placeholder="ស្វែងរកទំនិញ" aria-label="ស្វែងរកទំនិញ"></label><div id="fdProducts" class="fd-catalog-grid"></div><button type="button" id="fdMore" class="fd-more" hidden><span class="fd-km">មើលបន្ថែម</span><span class="fd-en">Show more</span></button></section>
+</main><div id="fdToast" class="fd-toast" role="status" aria-live="polite"></div>
+<script src="/static/js/customer/catalog-images.js?v=photo-review-2"></script>
+<script src="/static/js/customer/store-language.js?v=checkout-mobile-3" defer></script>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const tr=(km,en)=>document.documentElement.lang==="en"?en:km;
+const cash=n=>"$"+Number(n||0).toFixed(2);
+const safeRead=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)||"null")??fallback;}catch(_){return fallback;}};
+const cleanQty=v=>Math.max(0,Math.floor(Number(v)||0));
+function normalized(row){return {...row,food_id:String(row.food_id||""),qty:cleanQty(row.qty),variation:String(row.variation||""),options:row.options&&typeof row.options==="object"?row.options:{},addons:Array.isArray(row.addons)?row.addons:[]};}
+function key(row){const opts=Object.fromEntries(Object.entries(row.options||{}).sort(([a],[b])=>a.localeCompare(b)));return JSON.stringify([row.food_id,row.variation||"",opts,(row.addons||[]).map(x=>[String(x.name||""),Number(x.price)||0])]);}
+function mergeCart(remote,local){const merged=new Map();for(const value of [...(Array.isArray(remote)?remote:[]),...(Array.isArray(local)?local:[])]){if(!value||typeof value!=="object")continue;const r=normalized(value);if(!r.food_id||!r.qty)continue;const k=key(r),prev=merged.get(k);merged.set(k,prev?{...prev,...r,qty:Math.max(prev.qty,r.qty)}:r);}return [...merged.values()];}
+let cart=mergeCart([],safeRead("of_cart",[])),settings=null,foods=null,catalogError=false,settingsError=false,cartReady=true,serverOK=false,limit=8,query="",timer,saveTimer,syncChain=Promise.resolve();
+let user=safeRead("of_user",null),token="";try{token=localStorage.getItem("of_access_token")||"";}catch(_){}
+const userId=String(user?.id||user?._id||"");
+if(!token||!userId)$("fdAccount").href="/login"; else cartReady=false;
+function active(f){return f&&String(f.status||"").toLowerCase()==="active"&&cleanQty(f.stock)>0&&Number.isFinite(Number(f.price))&&Number(f.price)>=0;}
+function counts(rows=cart){const grouped=new Map();let total=0,eligible=0,invalid=0;for(const x of rows){total+=x.qty;grouped.set(x.food_id,(grouped.get(x.food_id)||0)+x.qty);}if(foods){const byId=new Map(foods.map(f=>[String(f.id),f]));for(const [id,qty] of grouped){const f=byId.get(id);const valid=active(f)?Math.min(qty,cleanQty(f.stock)):0;eligible+=valid;invalid+=qty-valid;}}return {total,eligible,invalid,grouped};}
+function progress(n){const threshold=settings?Number(settings.free_delivery_item_count):null,fee=settings?Number(settings.delivery_fee):null;if(threshold===null||!Number.isFinite(threshold)||!Number.isFinite(fee))return null;const enabled=threshold>0;const met=enabled&&n>=threshold;const free=fee===0||met;return{threshold,fee,enabled,met,free,remaining:enabled?Math.max(0,threshold-n):0,percent:enabled?Math.min(100,n/threshold*100):(fee===0?100:0)};}
+function text(id,value){$(id).textContent=String(value);}
+function toast(s){text("fdToast",s);$("fdToast").classList.add("show");clearTimeout(timer);timer=setTimeout(()=>$("fdToast").classList.remove("show"),2200);}
+function renderProgress(){const c=counts();text("cartCount",c.total);text("fdCartItems",c.total);const p=progress(c.eligible),status=$("fdProgressStatus");status.className="fd-progress-status";$("fdCheckout").setAttribute("aria-disabled",String(!c.total));
+ if(!settings||!p){text("fdHeroText",settingsError?tr("មិនអាចផ្ទៀងផ្ទាត់ប្រូម៉ូសិនបាន។","Promotion settings unavailable."):tr("កំពុងពិនិត្យលក្ខខណ្ឌ...","Checking promotion..."));text("fdProgressStatus",settingsError?tr("សូមពិនិត្យថ្លៃដឹកនៅ Checkout។","Check delivery at checkout."):tr("កំពុងទាញលក្ខខណ្ឌ...","Loading promotion settings..."));text("fdProgressCount","—");text("fdStandardFee","—");text("fdEstimatedFee","—");$("fdProgressFill").style.width="0%";$("fdProgressTrack").setAttribute("aria-valuenow","0");return;}
+ text("fdStandardFee",cash(p.fee));text("fdHeroText",p.enabled?tr("កម្មង់ចាប់ពី "+p.threshold+" មុខឡើងទៅ ដឹកឥតគិតថ្លៃ។","Order "+p.threshold+" items or more for free delivery."):p.fee===0?tr("បច្ចុប្បន្នមិនគិតថ្លៃដឹកធម្មតាទេ។","Standard delivery is currently free."):tr("ប្រូម៉ូសិនចំនួនទំនិញមិនទាន់បើកទេ។","Item-count promotion is currently inactive."));
+ if(!foods||!cartReady){text("fdProgressStatus",catalogError?tr("មិនអាចផ្ទៀងផ្ទាត់ស្តុកបាន។ ពិនិត្យក្នុង Checkout។","Stock unavailable; verify at checkout."):tr("កំពុងផ្ទៀងផ្ទាត់កន្ត្រក...","Checking your cart..."));text("fdProgressCount","—");text("fdEstimatedFee","—");return;}
+ text("fdProgressCount",p.enabled?Math.min(c.eligible,p.threshold)+" / "+p.threshold:c.eligible);$("fdProgressFill").style.width=p.percent+"%";$("fdProgressTrack").setAttribute("aria-valuenow",String(Math.round(p.percent)));
+ if(!c.total){text("fdEstimatedFee","—");text("fdProgressStatus",p.enabled?tr("ចាប់ផ្ដើមបន្ថែម "+p.threshold+" មុខ ដើម្បីទទួលបានដឹកឥតគិតថ្លៃ។","Add "+p.threshold+" items to qualify."):tr("កន្ត្រកនៅទទេ","Your cart is empty"));}
+ else if(p.free&&c.eligible>0){text("fdEstimatedFee",cash(0));status.classList.add("met");text("fdProgressStatus",tr("ទទួលបានដឹកឥតគិតថ្លៃ!","Free delivery unlocked!"));}
+ else if(p.enabled){text("fdEstimatedFee",cash(p.fee));status.classList.add("warn");text("fdProgressStatus",tr("នៅខ្វះ "+p.remaining+" មុខទៀត។","Add "+p.remaining+" more item"+(p.remaining===1?"":"s")+" to qualify."));}
+ else{text("fdEstimatedFee",cash(p.fee));text("fdProgressStatus",tr("ថ្លៃដឹកធម្មតា","Standard delivery applies."));}
+ $("fdCartIssue").hidden=!c.invalid;if(c.invalid)text("fdCartIssue",tr("មាន "+c.invalid+" មុខដែលស្តុកមិនគ្រប់ ឬមិនបើកលក់។ សូមពិនិត្យកន្ត្រក។",c.invalid+" cart items are unavailable or exceed stock. Check your cart."));}
+function name(f){return window.KCStoreLanguage?.productName(f.name,document.documentElement.lang==="en"?"en":"km")||f.name||"";}
+function visibleProducts(){if(!foods)return[];const q=query.trim().toLowerCase();const ids=counts().grouped;const categories=new Set(foods.filter(f=>ids.has(String(f.id))).map(f=>String(f.category_id)));return foods.filter(f=>active(f)&&cleanQty(f.stock)>(ids.get(String(f.id))||0)&&(!q||[f.name,name(f),f.category_name].join(" ").toLowerCase().includes(q))).sort((a,b)=>Number(categories.has(String(b.category_id)))-Number(categories.has(String(a.category_id))));}
+function renderProducts(){const node=$("fdProducts");node.replaceChildren();$("fdMore").hidden=true;if(!foods){const p=document.createElement("p");p.className="fd-empty";p.textContent=catalogError?tr("មិនអាចទាញទំនិញបាន សូម Refresh។","Could not load products. Please refresh."):tr("កំពុងទាញបញ្ជីទំនិញ...","Loading products...");node.append(p);return;}
+ const rows=visibleProducts();if(!rows.length){const p=document.createElement("p");p.className="fd-empty";p.textContent=tr("រកមិនឃើញទំនិញដែលអាចកម្មង់បាន។","No orderable matching products.");node.append(p);return;}
+ for(const f of rows.slice(0,limit)){const a=document.createElement("article");a.className="fd-product";const link=document.createElement("a"),img=document.createElement("img");link.href="/food-detail.html?id="+encodeURIComponent(f.id);img.src=window.storeCatalogImages?.source(f)||f.image||window.storeCatalogImages?.empty||"";img.alt=name(f);img.loading="lazy";img.onerror=()=>{img.onerror=null;if(window.storeCatalogImages?.empty)img.src=window.storeCatalogImages.empty;};link.append(img);const body=document.createElement("div");body.className="fd-product-info";const t=document.createElement("a");t.href=link.href;t.className="fd-name";t.textContent=name(f);const st=document.createElement("span");st.className="fd-stock";st.textContent=tr("មានក្នុងស្តុក","In stock");const bottom=document.createElement("div");bottom.className="fd-product-bottom";const price=document.createElement("strong");price.className="fd-price";price.textContent=cash(f.price);const btn=document.createElement("button");btn.type="button";btn.className="fd-add";btn.textContent="+";btn.disabled=!cartReady;btn.setAttribute("aria-label",tr("ដាក់កន្ត្រក ","Add to cart ")+name(f));btn.onclick=()=>add(f);bottom.append(price,btn);body.append(t,st,bottom);a.append(link,body);node.append(a);}
+ $("fdMore").hidden=rows.length<=limit;}
+function render(){renderProgress();renderProducts();}
+function persist(){try{localStorage.setItem("of_cart",JSON.stringify(cart));}catch(_){toast(tr("មិនអាចរក្សាទុកកន្ត្រកបាន។ សូមបើក Store ក្នុង Browser។","Cannot save cart in this browser."));return false;}if(serverOK&&token&&userId){clearTimeout(saveTimer);saveTimer=setTimeout(()=>{const items=cart.map(({food_id,qty,variation,options,addons})=>({food_id,qty,variation,options,addons}));syncChain=syncChain.catch(()=>{}).then(()=>fetch("/api/customer-state/"+encodeURIComponent(userId)+"/cart",{method:"PUT",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({items})})).catch(()=>{});},250);}return true;}
+function add(f){if(!cartReady||!active(f))return;cart=mergeCart(cart,safeRead("of_cart",[]));const inCart=counts().grouped.get(String(f.id))||0;if(inCart>=cleanQty(f.stock)){toast(tr("ស្តុកមិនគ្រប់","Stock limit reached"));render();return;}const item=normalized({food_id:String(f.id),food_name:f.name,qty:1,price:Number(f.price),base_price:Number(f.price),option_total:0,variation:"",options:{},addons:[],image:f.image,stock:f.stock});const match=cart.find(x=>key(x)===key(item));if(match)match.qty+=1;else cart.push(item);if(!persist())return;toast(tr("បានបន្ថែមទៅកន្ត្រក","Added to cart"));render();}
+$("fdMore").onclick=()=>{limit+=8;renderProducts();};
+$("fdSearch").oninput=e=>{query=e.target.value;limit=8;renderProducts();};
+new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+window.addEventListener("storage",e=>{if(e.key==="of_cart"){cart=mergeCart([],safeRead("of_cart",[]));render();}});
+render();
+fetch("/api/settings/public",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{if(!d.settings||d.settings.free_delivery_item_count==null||d.settings.delivery_fee==null)throw Error();settings=d.settings;renderProgress()}).catch(()=>{settingsError=true;renderProgress()});
+fetch("/api/foods",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{if(!Array.isArray(d.foods))throw Error();foods=d.foods;render()}).catch(()=>{catalogError=true;render()});
+if(!cartReady)fetch("/api/customer-state/"+encodeURIComponent(userId),{headers:{Authorization:"Bearer "+token},cache:"no-store"}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{cart=mergeCart(d.cart,safeRead("of_cart",[]));serverOK=true;cartReady=true;render();}).catch(()=>{cartReady=true;render();});
+})();
+</script>
+<script src="/static/js/customer/delivery-arrival-alert.js?v=arrival-tip-1"></script>
+</body></html>
