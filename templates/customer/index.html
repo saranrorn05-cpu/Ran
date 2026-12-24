@@ -1767,6 +1767,43 @@
             white-space: pre-line;
         }
         #desktopAccountNav[hidden], #desktopAccountNav [hidden], #homeBannerSlider[hidden] { display: none !important; }
+        /* Keep every desktop navigation link visible without horizontal scrolling. */
+        @media (min-width: 768px) {
+            body.customer-body .kc-home-navigation {
+                padding: 0;
+                overflow: visible;
+                top: 0;
+            }
+            .kc-home-navigation > .kc-home-nav-row {
+                box-sizing: border-box;
+                width: 100%;
+                max-width: 1280px;
+                padding: 8px clamp(12px, 2vw, 24px);
+                gap: 6px 12px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .kc-home-nav-row > div {
+                flex-wrap: wrap;
+                justify-content: center;
+                min-width: 0;
+                gap: 4px 8px;
+                margin-left: 0;
+            }
+            .kc-home-nav-row .nav-item,
+            .kc-home-nav-row .offer-nav-btn[data-offer] {
+                flex: 0 0 auto;
+                min-width: 0;
+                height: 44px;
+                padding: 0 8px;
+                font-size: clamp(12px, 1.1vw, 15px);
+                white-space: nowrap;
+            }
+            .kc-home-nav-row .hot-deal {
+                margin: 0;
+                flex: 0 0 auto;
+            }
+        }
     </style>
 </head>
 <body class="customer-body" aria-busy="true">
@@ -1846,8 +1883,8 @@
 </header>
 
     <!-- 3. DESKTOP NAVIGATION BAR (The Red Bar: hidden md:block bg-red-600 shadow-sm) -->
-    <nav class="nav-bar hidden md:block bg-red-600 shadow-sm w-full">
-        <div class="max-w-7xl mx-auto px-6 flex items-center justify-between text-white text-sm font-medium py-2.5">
+    <nav class="nav-bar kc-home-navigation hidden md:block bg-red-600 shadow-sm w-full">
+        <div class="kc-home-nav-row max-w-7xl mx-auto px-6 flex items-center justify-between text-white text-sm font-medium py-2.5">
             <div class="flex items-center gap-6">
                 <a href="#" class="nav-item active flex items-center gap-2 text-white hover:text-white/80 transition font-semibold" data-view="menu"><i class="fas fa-home"></i> ទំព័រដើម</a>
                 <a href="/guides.html" class="nav-item flex items-center gap-2 text-white hover:text-white/80 transition font-semibold"><i class="fas fa-book-open"></i> មេរៀនកសិកម្ម</a>
