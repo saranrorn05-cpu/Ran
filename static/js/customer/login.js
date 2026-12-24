@@ -19,7 +19,7 @@ const DASHBOARD_ROUTES = {
     "delivery staff": "/staff/dashboard",
     delivery: "/staff/dashboard",
     driver: "/staff/dashboard",
-    customer: "/dashboard.html",
+    customer: "/",
 };
 
 
@@ -125,7 +125,7 @@ function accountDestination(user, next = "") {
     if (role === "customer" && next.startsWith("/") && !next.startsWith("//") && !next.includes("\\")) {
         try {
             const target = new URL(next, window.location.origin);
-            const customerPaths = new Set(["/", "/checkout.html", "/history.html", "/my-account.html", "/guides.html", "/dashboard.html", "/food-detail.html"]);
+            const customerPaths = new Set(["/", "/checkout.html", "/history.html", "/my-account.html", "/guides.html", "/food-detail.html"]);
             if (target.origin === window.location.origin && customerPaths.has(target.pathname)) {
                 return target.pathname + target.search + target.hash;
             }

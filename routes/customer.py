@@ -70,7 +70,8 @@ def role_customer_dashboard():
 
 @router.get("/dashboard.html", response_class=HTMLResponse)
 def customer_dashboard():
-    return customer_page("customer-dashboard.html")
+    # Keep old customer dashboard links usable without showing its obsolete shell.
+    return RedirectResponse(url="/", status_code=302)
 
 
 @router.get("/contact.html", response_class=HTMLResponse)
