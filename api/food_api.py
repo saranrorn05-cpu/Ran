@@ -393,9 +393,15 @@ def list_foods(
         ]
 
     rows = list(db.foods.find(query).sort("created_at", DESCENDING))
+    # Reuse category lookups within this request; the catalog often has hundreds
+    # of foods but only a handful of categories.
+    category_names: dict[Any, str] = {}
     for row in rows:
-        category = db.categories.find_one({"_id": row.get("category_id")}) if row.get("category_id") else None
-        row["category_name"] = category["name"] if category else ""
+        category_id_for_row = row.get("category_id")
+        if category_id_for_row and category_id_for_row not in category_names:
+            category = db.categories.find_one({"_id": category_id_for_row})
+            category_names[category_id_for_row] = category["name"] if category else ""
+        row["category_name"] = category_names.get(category_id_for_row, "")
         _food_with_default_options(row)
         _show_cashew_reference(row)
         _show_brahman_reference(row)
