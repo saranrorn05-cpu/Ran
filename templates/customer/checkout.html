@@ -379,6 +379,26 @@
         .checkout-page-body .payment-option input:checked + span .checkout-payment-check {border:5px solid #2457dc;background:#fff;}
         .checkout-page-body .payment-option strong {font-size:14px;font-weight:700;color:#172033;}
         .checkout-page-body .payment-option small {font-size:12px;color:#64748b;line-height:1.4;}
+        .checkout-page-body .payment-option input[value="now"]:checked + span {background:#fff5f5;border-color:#dc1927;box-shadow:inset 0 0 0 1px #dc1927;}
+        .checkout-page-body .payment-option input[value="now"]:checked + span .checkout-payment-check {border-color:#dc1927;}
+        .checkout-page-body .payment-option input[value="now"] + span .checkout-payment-icon {background:#fff0f0;color:#d91522;}
+        .checkout-page-body #khqrCheckoutNotice:not([hidden]) {display:block;background:#fff4e5;border:1px solid #f1d9b6;border-radius:12px;padding:10px;line-height:1.6;margin:7px 0;color:#854d0e;}
+        .checkout-page-body #bakongPaymentBox[hidden] {display:none!important;}
+        .checkout-page-body #bakongPaymentBox:not([hidden]) {display:grid;gap:14px;max-width:520px;width:100%;margin:14px auto 0;padding:15px;border-radius:20px;background:#fff6f6;border:1px solid #edc2c6;box-sizing:border-box;}
+        .checkout-page-body #bakongPaymentBox .bakong-payment-head {display:flex;justify-content:space-between;align-items:center;gap:10px;min-width:0;}
+        .checkout-page-body #bakongPaymentBox .bakong-payment-head strong {display:block;color:#c90d1a;font-size:19px;}
+        .checkout-page-body #bakongPaymentBox .bakong-payment-head small {color:#64748b;font-size:12px;}
+        .checkout-page-body #bakongPaymentBox .bakong-qr-wrap {display:grid;gap:12px;min-width:0;grid-template-columns:minmax(0,1fr);justify-items:center;}
+        .checkout-page-body .khqr-order-card {width:min(100%,350px);padding:14px;background:#fff;border-radius:18px;border:1px solid #eadbdd;box-shadow:0 6px 18px #4f10100b;box-sizing:border-box;}
+        .checkout-page-body .khqr-brand-strip {display:block;text-align:center;border-radius:10px 10px 0 0;background:#d90813;padding:12px;color:white;font-size:27px;font-weight:900;letter-spacing:.025em;}
+        .checkout-page-body .khqr-order-meta {padding:14px 7px 12px;display:grid;gap:4px;text-align:left;border-bottom:1px dashed #cbd5e1;color:#172033;}
+        .checkout-page-body .khqr-order-meta strong {font-size:23px;color:#111827;}
+        .checkout-page-body .khqr-order-meta small {font-size:12px;color:#64748b;}
+        .checkout-page-body #bakongQrImage {display:block;width:100%;max-width:268px;height:auto;aspect-ratio:1;margin:14px auto 10px;object-fit:contain;}
+        .checkout-page-body .khqr-scan-instruction {text-align:center;margin:4px 0;font-size:12px;color:#64748b;}
+        .checkout-page-body #bakongPaymentBox .bakong-code-wrap {width:100%;display:grid;gap:10px;min-width:0;}
+        .checkout-page-body #bakongPaymentBox .primary-action {min-height:46px;width:100%;border-radius:12px;background:#d91522;color:#fff;font-weight:800;}
+        .checkout-page-body .khqr-safety-note {padding:10px;border-radius:10px;background:#fff;border:1px solid #f1d3d6;font-size:12px;color:#475569;line-height:1.6;}
         .checkout-page-body .checkout-coupon {display:block;border-radius:12px;padding:4px 12px;}
         .checkout-page-body .checkout-coupon[open] .checkout-coupon-row {margin-bottom:8px;}
         .checkout-page-body .checkout-coupon[open] .coupon-status {display:block;padding-bottom:8px;}
@@ -766,13 +786,22 @@
                             <div id="bakongPaymentBox" class="bakong-payment" hidden>
                                 <div class="bakong-payment-head">
                                     <div>
-                                        <strong>Bakong payment</strong>
-                                        <span id="bakongPaymentAmount">$0.00</span>
+                                        <strong>Bakong KHQR</strong>
+                                        <small>ABA · ACLEDA · KHQR</small>
                                     </div>
                                     <span id="bakongPaymentStatus" class="payment-status">Waiting</span>
                                 </div>
                                 <div class="bakong-qr-wrap">
-                                    <img id="bakongQrImage" class="bakong-qr" alt="Bakong KHQR">
+                                    <div class="khqr-order-card">
+                                        <div class="khqr-brand-strip">KHQR</div>
+                                        <div class="khqr-order-meta">
+                                            <small>K&amp;C Store · Order payment</small>
+                                            <strong id="bakongPaymentAmount" aria-live="polite">$0.00</strong>
+                                            <small>USD</small>
+                                        </div>
+                                        <img id="bakongQrImage" class="bakong-qr" alt="Bakong KHQR">
+                                        <p class="khqr-scan-instruction">ស្កេនជាមួយកម្មវិធីធនាគារដែលគាំទ្រ KHQR</p>
+                                    </div>
                                     <div class="bakong-code-wrap">
                                         <div class="bakong-loading" id="bakongQrLoading" role="status" aria-live="polite">
                                             <span class="bakong-loading-spinner" aria-hidden="true"></span>
@@ -780,6 +809,7 @@
                                             <small>សូមស្កេន QR និងបង់ប្រាក់។ ប្រព័ន្ធនឹងពិនិត្យម្តងក្រោយ 30 វិនាទី។</small>
                                         </div>
                                         <button id="confirmBakongPaidBtn" type="button" class="primary-action">Check payment</button>
+                                        <div class="khqr-safety-note">សូមពិនិត្យឈ្មោះអ្នកទទួល និងចំនួនប្រាក់ក្នុងកម្មវិធីធនាគារមុនពេលបង់។ / Verify the recipient and amount in your banking app before paying.</div>
                                     </div>
                                 </div>
                             </div>
