@@ -69,3 +69,10 @@ def test_ogg_duration_and_mono_guard():
         try: v.validate_ogg_duration(bad)
         except v.VoiceError: pass
         else: raise AssertionError("Unsafe audio accepted")
+
+def test_configuration_reports_safe_reason():
+    with patch.dict(os.environ,{"TELEGRAM_VOICE_ENABLED":"true","GOOGLE_SPEECH_SERVICE_ACCOUNT_JSON":"bad"},clear=True):
+        assert v.configuration_status() == "invalid JSON"
+    with patch.dict(os.environ,{"TELEGRAM_VOICE_ENABLED":"true","GOOGLE_SPEECH_SERVICE_ACCOUNT_JSON":json.dumps(ENV["GOOGLE_SPEECH_SERVICE_ACCOUNT_JSON"])},clear=True):
+        assert v.configuration_status() == "credential format ready"
+        assert v.enabled()

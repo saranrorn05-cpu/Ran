@@ -26,17 +26,33 @@ _count = 0
 class VoiceError(Exception):
     pass
 
-def credential_info():
+def _credential_state():
+    raw = os.getenv("GOOGLE_SPEECH_SERVICE_ACCOUNT_JSON", "").strip().lstrip("\ufeff")
+    if not raw:
+        return "missing credential", None
     try:
-        info = json.loads(os.getenv("GOOGLE_SPEECH_SERVICE_ACCOUNT_JSON", ""))
-        if (isinstance(info, dict) and info.get("type") == "service_account"
-            and info.get("token_uri") == "https://oauth2.googleapis.com/token"
-            and isinstance(info.get("private_key"), str) and "BEGIN PRIVATE KEY" in info["private_key"]
-            and isinstance(info.get("client_email"), str) and info["client_email"].endswith(".iam.gserviceaccount.com")):
-            return info
+        info = json.loads(raw)
+        # Railway text editors may produce a JSON-encoded string; accept one wrapper.
+        if isinstance(info, str):
+            info = json.loads(info.strip().lstrip("\ufeff"))
     except (ValueError, TypeError):
-        pass
-    return None
+        return "invalid JSON", None
+    if not isinstance(info, dict) or info.get("type") != "service_account":
+        return "not a service account JSON", None
+    if info.get("token_uri") != "https://oauth2.googleapis.com/token":
+        return "unexpected token endpoint", None
+    if not (isinstance(info.get("private_key"), str) and "BEGIN PRIVATE KEY" in info["private_key"]
+            and isinstance(info.get("client_email"), str) and info["client_email"].endswith(".iam.gserviceaccount.com")):
+        return "service account fields missing", None
+    return "credential format ready", info
+
+def credential_info():
+    return _credential_state()[1]
+
+def configuration_status():
+    if os.getenv("TELEGRAM_VOICE_ENABLED", "").lower() != "true":
+        return "disabled"
+    return _credential_state()[0]
 
 def enabled():
     return os.getenv("TELEGRAM_VOICE_ENABLED", "").lower() == "true" and credential_info() is not None
@@ -148,7 +164,7 @@ def _recognize(audio, language):
     import requests
     from google.oauth2 import service_account
     from google.auth.transport.requests import Request
-    info = json.loads(os.environ["GOOGLE_SPEECH_SERVICE_ACCOUNT_JSON"])
+    info = credential_info() or {}
     if info.get("type") != "service_account" or info.get("token_uri") != "https://oauth2.googleapis.com/token":
         raise VoiceError("Speech credential configuration not supported")
     credentials = service_account.Credentials.from_service_account_info(

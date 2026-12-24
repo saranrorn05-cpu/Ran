@@ -269,6 +269,7 @@ def configure_menu() -> None:
     """Register only the explicitly configured bot, after the server starts."""
     if not menu_configured():
         return
+    logger.warning("Telegram voice configuration: %s", voice_service.configuration_status())
     try:
         info = telegram_call("getMe", {})
         if not isinstance(info, dict) or str(info.get("username", "")).lower() != TELEGRAM_BOT_USERNAME.lstrip("@").lower():
