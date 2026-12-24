@@ -10,7 +10,9 @@
     <link rel="stylesheet" href="/static/css/customer/group3-style.css?v=delivery-policy-2">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.9.14/dist/dotlottie-wc.js" type="module"></script>
-</head>
+<style>
+#liveDeliveryPanel[hidden],#liveDeliveryPanel [hidden]{display:none!important}.live-delivery-panel{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:17px;min-width:0;box-shadow:0 3px 12px #0f172a0a;color:#17243b}.live-delivery-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.live-delivery-head h2{margin:3px 0;font-size:18px;line-height:1.5;color:#17243b}.live-delivery-head h2 i{color:#2457dc}.live-delivery-kicker{font-size:10px;font-weight:800;letter-spacing:.1em;color:#64748b}.live-delivery-badge{border-radius:99px;padding:5px 10px;background:#f1f5f9;color:#64748b;font-size:11px;font-weight:700;white-space:nowrap}.live-delivery-badge.is-live{color:#147647;background:#dcfce7}.live-delivery-panel>p{margin:12px 0;font-weight:700;color:#334155;line-height:1.6}.live-delivery-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:#f4f7fb;border-radius:12px;margin:10px 0}.live-delivery-meta small{display:block;color:#64748b;font-size:12px;line-height:1.5}.live-delivery-meta strong{font-size:20px;color:#2457dc}.live-delivery-button,.live-delivery-secondary{min-height:44px;border:0;background:#2457dc;color:white;border-radius:11px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer}.live-delivery-secondary{background:#edf3ff;color:#2457dc}.live-delivery-note{display:block;color:#64748b;font-size:11px;line-height:1.55;margin-top:10px}.live-delivery-note a{color:#2457dc;text-decoration:underline}#liveDeliveryMapStage{position:relative;isolation:isolate;margin:10px 0;border-radius:13px;overflow:hidden;border:1px solid #dbe4ed;background:#e2e8f0}#liveDeliveryMap{height:350px;width:100%;z-index:0}#liveDeliveryMapNotice{position:absolute;inset:0;z-index:900;display:grid;place-items:center;text-align:center;padding:15px;background:#e8eef5e8;pointer-events:none;font-size:13px;color:#475569}#liveDeliveryLogin{display:inline-flex;color:#2457dc;font-weight:700;margin:8px 0} @media(max-width:600px){.live-delivery-panel{padding:13px}.live-delivery-head h2{font-size:16px}#liveDeliveryMap{height:clamp(230px,42dvh,340px)}.live-delivery-button,.live-delivery-secondary{width:100%}}
+</style></head>
 <body class="customer-body payment-success-body">
     <div class="promo-bar" style="background: #2563eb !important; color: #ffffff !important;">
         <span><i class="fas fa-truck"></i> ដឹកជញ្ជូនឥតគិតថ្លៃ ចាប់ពី 3 មុខឡើងទៅ | K&amp;C Store</span>
@@ -95,6 +97,15 @@
                 </div>
             </section>
 
+            <section class="live-delivery-panel" id="liveDeliveryPanel" hidden aria-label="Live delivery location">
+    <div class="live-delivery-head"><div><span class="live-delivery-kicker">K&amp;C STORE · GPS</span><h2><i class="fas fa-map-location-dot" aria-hidden="true"></i> ទីតាំងអ្នកដឹកជញ្ជូន</h2></div><span id="liveDeliveryBadge" class="live-delivery-badge">GPS unavailable</span></div>
+    <p id="liveDeliveryStatus" role="status" aria-live="polite"></p>
+    <div class="live-delivery-meta"><div><small>ចម្ងាយប្រហែល (ចម្ងាយត្រង់)</small><strong id="liveDeliveryDistance">—</strong></div><div><small id="liveDeliveryTime"></small></div></div>
+    <button id="openLiveDeliveryMap" type="button" class="live-delivery-button" hidden><i class="fas fa-map"></i> មើលផែនទី</button><button id="closeLiveDeliveryMap" class="live-delivery-secondary" type="button" hidden>បិទផែនទី</button>
+    <div id="liveDeliveryMapStage" hidden><div id="liveDeliveryMap"></div><div id="liveDeliveryMapNotice" role="status"></div></div>
+    <a id="liveDeliveryLogin" href="/login" hidden>ចូលគណនី</a>
+    <small class="live-delivery-note">ទីតាំងបង្ហាញពេលអ្នកដឹកអនុញ្ញាត GPS និងទំព័រអ្នកដឹកនៅដំណើរការ។ មិនមែនជាពេលវេលាមកដល់ជាក់លាក់។ <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Report map issue</a></small>
+</section>
             <section class="payment-success-grid" aria-label="Payment summary">
                 <article class="payment-summary-panel">
                     <div class="success-section-head">
@@ -265,6 +276,6 @@
         });
     </script>
     <script src="/static/js/customer/store-language.js?v=2" defer></script>
-</body>
+<script src="/static/js/customer/live-delivery-map.js?v=1"></script></body>
 </html>
 

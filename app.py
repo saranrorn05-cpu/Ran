@@ -19,6 +19,7 @@ from api.contact_api import router as contact_api_router
 from api.customer_api import router as customer_api_router
 from api.customer_state_api import router as customer_state_api_router
 from api.delivery_api import drivers_router, restaurants_router
+from api.delivery_tracking_api import router as delivery_tracking_router, start_cleanup, stop_cleanup
 from api.expense_api import router as expense_api_router
 from api.food_api import categories_router, foods_router
 from api.guide_api import guides_router
@@ -118,6 +119,7 @@ def initialize_database_indexes() -> None:
         print(f"\n[WARNING] Could not initialize database indexes: {exc}")
         print("[WARNING] Please ensure MySQL is running and MYSQL_* settings are correct in your .env file.\n")
         return
+    start_cleanup()
     review_project = os.getenv("KC_RAILWAY_REVIEW_CATALOG_PROJECT", "").strip()
     if review_project:
         from database.database import get_db, run_in_transaction
@@ -157,12 +159,18 @@ def initialize_telegram_customer_menu() -> None:
         Thread(target=configure_menu, daemon=True, name="telegram-menu-setup").start()
 
 
+@app.on_event("shutdown")
+def stop_delivery_location_cleanup() -> None:
+    stop_cleanup()
+
+
 # API routers
 app.include_router(system_router)
 app.include_router(analytics_api_router)
 app.include_router(expense_api_router)
 app.include_router(restaurants_router)
 app.include_router(drivers_router)
+app.include_router(delivery_tracking_router)
 app.include_router(user_api_router)
 app.include_router(report_api_router)
 app.include_router(auth_api_router)

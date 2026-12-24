@@ -1228,6 +1228,7 @@ function deliveryLocationHtml(order, allowNavigation = true) {
                 ${mapUrl ? `<a class="delivery-view-pin" href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener noreferrer"><i class="fas fa-map-marker-alt"></i> មើលទីតាំង</a>` : ""}
             </div>
             ${!routeUrl ? "<small>មិនទាន់មានទីតាំងដែលអាចនាំផ្លូវបាន។</small>" : ""}
+            ${deliveryIsMine(order) && ["out for delivery","delivering","arrived"].includes(String(order.status||"").trim().toLowerCase()) ? `<div class="delivery-live-share"><button type="button" data-track-order="${escapeHtml(order.id || order._id)}" aria-pressed="false">ចែករំលែកទីតាំងអ្នកដឹក</button><small data-track-state>ចែករំលែកតែពេលកំពុងដឹក</small></div>` : ""}
         </div>
     `;
 }
