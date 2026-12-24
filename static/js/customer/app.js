@@ -1885,11 +1885,12 @@ function foodCardTemplate(food) {
                         <span class="text-blue-600 font-bold text-xs sm:text-sm">${money(food.price)}</span>
                         ${hasDiscount ? `<span class="text-[10px] text-gray-400 line-through">${money(originalPrice(food))}</span>` : ""}
                     </div>
-                    <button class="add-to-cart-btn w-6 h-6 rounded-full bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center text-xs shadow-sm transition"
+                    <button class="add-to-cart-btn store-card-add shadow-sm transition"
                         type="button" data-add="${escapeHtml(food.id)}"
                         title="${inStock ? 'ដាក់កន្ត្រក' : 'អស់ស្តុក'}"
+                        aria-label="${inStock ? 'បន្ថែមទៅកន្ត្រក ' + escapeHtml(food.name) : 'អស់ស្តុក ' + escapeHtml(food.name)}"
                         ${!inStock ? 'disabled style="opacity:0.4;cursor:not-allowed;"' : ''}>
-                        <svg class="store-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg>
+                        <span class="store-card-add-symbol" aria-hidden="true">+</span>
                     </button>
                 </div>
             </div>
