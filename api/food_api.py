@@ -317,6 +317,20 @@ def _keep_existing_water_ph_photo(row: dict[str, Any]) -> None:
         row["image"] = row["image_url"] = "https://upload.wikimedia.org/wikipedia/commons/6/69/PH-meter.jpg"
 
 
+
+def _keep_existing_calamansi_photo(row: dict[str, Any]) -> None:
+    """Recover the credited CC0 seedling photo only if its original upload disappeared."""
+    if str(row.get("_id")) != "AG-DRAFT-CALAMANSI" or row.get("status") != "Active":
+        return
+    filename = "75db43ab-46eb-4f8c-bdbf-5c2c7d246522.jpg"
+    path = "/uploads/" + filename
+    current = (row.get("image"), row.get("image_url"))
+    if path not in current or any(v not in (None, "", path) for v in current):
+        return
+    if not (UPLOADS_DIR / filename).is_file():
+        row["image"] = row["image_url"] = "/static/images/catalog-references/calamansi-seedling-inaturalist.jpg"
+
+
 _EQUIPMENT_ILLUSTRATION_IDS = {
     "66de5842958d41f6b106a89f1ad49611": "pump",
     "0b41fabc77754729aa42cc8fe37f2016": "spray",
@@ -388,6 +402,7 @@ def list_foods(
         _show_catalog_reference(row)
         _show_equipment_reference(row)
         _keep_existing_water_ph_photo(row)
+        _keep_existing_calamansi_photo(row)
         _show_equipment_illustration(row)
 
     if user_id:

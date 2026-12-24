@@ -2245,5 +2245,19 @@
     "Alan Levine (cogdogblog) / Wikimedia Commons · រូបយោងក្បាលបំបែកទឹកពីរផ្លូវ · cropped and resized.",
     "CC BY 2.0",
     "https://creativecommons.org/licenses/by/2.0/"
+  ],
+  "DRAFT-SEED-RED-ONION": [
+    "/static/images/catalog-references/red-onion-seed-reference.jpg",
+    "https://doi.org/10.17632/6cd8ysg63c.1",
+    "PRABIRA KUMAR sethy, Seasonal Vegetable Seed Dataset (2026), RED ONION/IMG_20231105_101809.jpg; cropped to loose seeds.",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "DRAFT-SEED-EGGPLANT-PURPLE": [
+    "/static/images/catalog-references/long-purple-eggplant-seed-reference.jpg",
+    "https://doi.org/10.17632/6cd8ysg63c.1",
+    "PRABIRA KUMAR sethy, Seasonal Vegetable Seed Dataset (2026), Brinjal Purple Long/IMG_20231105_080604.jpg; cropped to loose seeds.",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/"
   ]
 }
