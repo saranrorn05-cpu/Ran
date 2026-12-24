@@ -16,6 +16,8 @@ from urllib.parse import quote
 MAX_BYTES = 1_000_000
 MAX_DURATION = 30
 MAX_DAILY_REQUESTS = 30
+MONTHLY_SECONDS = 50 * 60
+RESERVED_SECONDS_PER_VOICE = 30
 LOCK = threading.Lock()
 _consents = {}
 _day = None
@@ -24,8 +26,44 @@ _count = 0
 class VoiceError(Exception):
     pass
 
+def credential_info():
+    try:
+        info = json.loads(os.getenv("GOOGLE_SPEECH_SERVICE_ACCOUNT_JSON", ""))
+        if (isinstance(info, dict) and info.get("type") == "service_account"
+            and info.get("token_uri") == "https://oauth2.googleapis.com/token"
+            and isinstance(info.get("private_key"), str) and "BEGIN PRIVATE KEY" in info["private_key"]
+            and isinstance(info.get("client_email"), str) and info["client_email"].endswith(".iam.gserviceaccount.com")):
+            return info
+    except (ValueError, TypeError):
+        pass
+    return None
+
 def enabled():
-    return os.getenv("TELEGRAM_VOICE_ENABLED", "").lower() == "true" and bool(os.getenv("GOOGLE_SPEECH_SERVICE_ACCOUNT_JSON", "").strip())
+    return os.getenv("TELEGRAM_VOICE_ENABLED", "").lower() == "true" and credential_info() is not None
+
+def reserve_monthly_voice():
+    """Reserve the maximum billed seconds per request, across process restarts.
+    A failure must stop the request before Google is contacted.
+    """
+    from database.database import get_db, run_in_transaction
+    # Google billing months use America/Los_Angeles. Reserve against that month.
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    month = datetime.now(ZoneInfo("America/Los_Angeles")).strftime("%Y-%m")
+    key = "telegram_voice_monthly_usage:" + month
+    def reserve():
+        settings = get_db().settings
+        record = settings.find_one({"_id": key}) or {}
+        used = int(record.get("reserved_seconds", 0))
+        if used < 0 or used + RESERVED_SECONDS_PER_VOICE > MONTHLY_SECONDS:
+            raise VoiceError("Monthly voice limit reached")
+        settings.update_one({"_id": key}, {"$set": {"reserved_seconds": used + RESERVED_SECONDS_PER_VOICE}}, upsert=True)
+    try:
+        run_in_transaction(reserve)
+    except VoiceError:
+        raise
+    except Exception:
+        raise VoiceError("Monthly voice quota unavailable") from None
 
 def consent(chat_id, language):
     if language not in {"km-KH", "en-US"} or not enabled():
@@ -77,6 +115,35 @@ def _download(file_id, token, telegram_call):
         raise VoiceError("Unsupported audio format")
     return bytes(data)
 
+def validate_ogg_duration(audio):
+    # Read the Ogg page headers without decoding or storing the audio. Reject
+    # chained streams, invalid granules, more than one channel and long inputs.
+    offset, last_granule, serial = 0, 0, None
+    while offset < len(audio):
+        if audio[offset:offset+4] != b"OggS" or offset + 27 > len(audio):
+            raise VoiceError("Invalid Ogg data")
+        pageserial = audio[offset+14:offset+18]
+        if serial is None:
+            serial = pageserial
+        elif serial != pageserial:
+            raise VoiceError("Multiple audio streams")
+        granule = int.from_bytes(audio[offset+6:offset+14], "little")
+        n = audio[offset+26]
+        end = offset+27+n
+        if end > len(audio):
+            raise VoiceError("Invalid Ogg data")
+        size = sum(audio[offset+27:end])
+        if end+size > len(audio):
+            raise VoiceError("Invalid Ogg data")
+        if offset == 0 and (audio[end:end+8] != b"OpusHead" or audio[end+9:end+10] != b"\x01"):
+            raise VoiceError("Mono Opus voice required")
+        if granule != 2**64-1:
+            last_granule = max(last_granule, granule)
+        offset = end+size
+    # Allow 1s max Opus pre-skip overhead; reserve 30 s by requiring <= 29s.
+    if not 0 < last_granule <= 29 * 48_000:
+        raise VoiceError("Voice audio too long or invalid")
+
 def _recognize(audio, language):
     import requests
     from google.oauth2 import service_account
@@ -117,6 +184,9 @@ def transcribe(chat_id, voice, token, telegram_call):
     language = take_consent(chat_id)
     try:
         audio = _download(voice["file_id"], token, telegram_call)
+        # Ogg Opus granules represent 48kHz samples: cap actual duration and channels.
+        validate_ogg_duration(audio)
+        reserve_monthly_voice()
         result = _recognize(audio, language)
         if not result:
             raise VoiceError("No speech detected")
