@@ -64,6 +64,7 @@ def telegram_call(method: str, payload: dict[str, Any]) -> Any:
 
 COMMANDS = [
     {"command": "start", "description": "ម៉ឺនុយដើម · Main menu"},
+    {"command": "menu", "description": "បង្ហាញម៉ឺនុយ · Show menu"},
     {"command": "shop", "description": "ទិញទំនិញ · Shop"},
     {"command": "orders", "description": "ការបញ្ជាទិញ · My orders"},
     {"command": "contact", "description": "ទំនាក់ទំនង · Contact"},
@@ -117,7 +118,7 @@ def menu_message(base: str, english: bool = False, command: str = "/start") -> t
 
 
 def handle_update(update: dict[str, Any]) -> None:
-    """Respond only to private customer chats; ignore all group posts."""
+    """Respond privately or to explicitly addressed public menu commands in groups."""
     base = public_store_url()
     message = update.get("message")
     callback = update.get("callback_query")
@@ -143,12 +144,36 @@ def handle_update(update: dict[str, Any]) -> None:
     if not isinstance(message, dict):
         return
     chat = message.get("chat") or {}
-    if chat.get("type") != "private" or not isinstance(chat.get("id"), int):
+    if not isinstance(chat.get("id"), int):
         return
     raw = message.get("text")
     if not isinstance(raw, str) or not raw.strip():
         return
-    command = raw.strip().split()[0].split("@")[0].lower()
+    directive = raw.strip().split()[0].lower()
+    command, _, addressed_bot = directive.partition("@")
+    if chat.get("type") in {"group", "supergroup"}:
+        # Shared customer groups must never receive other customers' orders,
+        # addresses, payment information, or messages not explicitly requested.
+        if addressed_bot != TELEGRAM_BOT_USERNAME.lstrip("@").lower():
+            return
+        if command not in {"/start", "/menu", "/shop", "/help", "/contact"}:
+            return
+        bot_url = "https://t.me/" + TELEGRAM_BOT_USERNAME.lstrip("@")
+        telegram_call("sendMessage", {
+            "chat_id": chat["id"],
+            "text": "🌱 <b>K&amp;C Store</b>\n\nសូមជ្រើសរើសមើលទំនិញ ឬមេរៀនកសិកម្ម។ សម្រាប់ការបញ្ជាទិញ និងព័ត៌មានគណនី សូមទាក់ទង Bot ផ្ទាល់ខ្លួន។",
+            "parse_mode": "HTML",
+            "reply_markup": {"inline_keyboard": [
+                [{"text": "🛒 ទិញទំនិញ", "url": base + "/"}],
+                [{"text": "📚 មេរៀនកសិកម្ម", "url": base + "/guides.html"},
+                 {"text": "☎️ ទំនាក់ទំនង", "url": base + "/contact.html"}],
+                [{"text": "💬 ចូល Bot ផ្ទាល់", "url": bot_url}],
+            ]},
+            "disable_web_page_preview": True,
+        })
+        return
+    if chat.get("type") != "private":
+        return
     text, keys = menu_message(base, english=command == "/english", command=command)
     telegram_call("sendMessage", {
         "chat_id": chat["id"], "text": text, "parse_mode": "HTML",

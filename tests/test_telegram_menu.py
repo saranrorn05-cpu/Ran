@@ -70,3 +70,17 @@ def test_register_only_matching_bot(configured):
     assert method == "setWebhook"
     assert payload["secret_token"] == bot.WEBHOOK_SECRET
     assert payload["url"] == "https://kc-stor.up.railway.app/api/telegram/webhook"
+
+
+def test_group_only_explicit_public_menu(configured):
+    group = {"message": {"chat": {"type": "supergroup", "id": -42}, "text": "/menu@KCStore_OrderBot"}}
+    assert bot.receive_webhook(group, bot.WEBHOOK_SECRET) == {"ok": True}
+    method, payload = configured.call_args.args
+    assert method == "sendMessage" and payload["chat_id"] == -42
+    urls = [b["url"] for row in payload["reply_markup"]["inline_keyboard"] for b in row]
+    assert "https://t.me/KCStore_OrderBot" in urls
+    assert not any("my-account" in url for url in urls)
+    configured.reset_mock()
+    group["message"]["text"] = "/orders@KCStore_OrderBot"
+    bot.receive_webhook(group, bot.WEBHOOK_SECRET)
+    configured.assert_not_called()
