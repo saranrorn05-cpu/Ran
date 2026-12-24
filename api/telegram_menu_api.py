@@ -81,8 +81,8 @@ def keyboard(base: str, english: bool = False) -> dict[str, Any]:
         ["🛒 ទិញទំនិញ", "📦 ការបញ្ជាទិញរបស់ខ្ញុំ", "📚 មេរៀនកសិកម្ម", "☎️ ទំនាក់ទំនង"]
     )
     return {"inline_keyboard": [
-        [{"text": labels[0], "url": base + "/"}],
-        [{"text": labels[1], "url": base + "/my-account.html"}],
+        [{"text": labels[0], "url": base + "/", "style": "success"}],
+        [{"text": labels[1], "url": base + "/my-account.html", "style": "primary"}],
         [{"text": labels[2], "url": base + "/guides.html"},
          {"text": labels[3], "url": base + "/contact.html"}],
         [{"text": "🇰🇭 ខ្មែរ", "callback_data": "menu_km"},
@@ -93,13 +93,18 @@ def keyboard(base: str, english: bool = False) -> dict[str, Any]:
 def menu_message(base: str, english: bool = False, command: str = "/start") -> tuple[str, dict[str, Any]]:
     if english:
         text = (
-            "🌱 <b>Welcome to K&amp;C Store!</b>\n\n"
-            "Explore food, agricultural supplies, seeds, plants and farming lessons.\n\n"
-            "Choose an option below to visit the store. Orders and account details remain on our website.\n"
-            "☎️ Support: 087 515 222"
+            "🌿 <b>K&amp;C Store</b>\n"
+            "<i>Welcome to your food &amp; farming marketplace.</i>\n\n"
+            "🛍 <b>Explore our store</b>\n"
+            "🌱 Seeds, plants &amp; fertilizers\n"
+            "🐓 Livestock &amp; farm equipment\n"
+            "🍽 Food &amp; drinks\n\n"
+            "📦 Shop and view your orders on our website.\n"
+            "☎️ Customer support: <b>087 515 222</b>\n\n"
+            "👇 <b>Where would you like to go?</b>"
         )
     else:
-        intro = "🌱 <b>សូមស្វាគមន៍មកកាន់ K&amp;C Store!</b>"
+        intro = "🌿 <b>K&amp;C Store</b>\n<i>សូមស្វាគមន៍មកកាន់ទីផ្សារកសិកម្ម និងម្ហូបអាហារ</i>"
         if command == "/orders":
             intro = "📦 <b>ការបញ្ជាទិញរបស់ខ្ញុំ</b>"
         elif command == "/contact":
@@ -110,9 +115,13 @@ def menu_message(base: str, english: bool = False, command: str = "/start") -> t
             intro = "🛒 <b>ទិញទំនិញ K&amp;C Store</b>"
         text = (
             intro + "\n\n"
-            "ម្ហូបអាហារ គ្រាប់ពូជ ជី កូនដំណាំ ឧបករណ៍ និងមេរៀនកសិកម្ម។\n\n"
-            "សូមជ្រើសរើសប៊ូតុងខាងក្រោម។ ការបញ្ជាទិញ និងព័ត៌មានគណនីមាននៅលើគេហទំព័រហាង។\n"
-            "☎️ 087 515 222"
+            "🛍 <b>ប្រភេទទំនិញ</b>\n"
+            "🌱 គ្រាប់ពូជ កូនដំណាំ និងជី\n"
+            "🐓 សត្វចិញ្ចឹម និងឧបករណ៍កសិកម្ម\n"
+            "🍽 ម្ហូបអាហារ និងភេសជ្ជៈ\n\n"
+            "📦 ទិញទំនិញ និងតាមដានការបញ្ជាទិញលើគេហទំព័រ។\n"
+            "☎️ ជំនួយអតិថិជន៖ <b>087 515 222</b>\n\n"
+            "👇 <b>សូមជ្រើសរើសម៉ឺនុយ</b>"
         )
     return text, keyboard(base, english)
 
@@ -164,10 +173,10 @@ def handle_update(update: dict[str, Any]) -> None:
             "text": "🌱 <b>K&amp;C Store</b>\n\nសូមជ្រើសរើសមើលទំនិញ ឬមេរៀនកសិកម្ម។ សម្រាប់ការបញ្ជាទិញ និងព័ត៌មានគណនី សូមទាក់ទង Bot ផ្ទាល់ខ្លួន។",
             "parse_mode": "HTML",
             "reply_markup": {"inline_keyboard": [
-                [{"text": "🛒 ទិញទំនិញ", "url": base + "/"}],
+                [{"text": "🛒 ទិញទំនិញ", "url": base + "/", "style": "success"}],
                 [{"text": "📚 មេរៀនកសិកម្ម", "url": base + "/guides.html"},
                  {"text": "☎️ ទំនាក់ទំនង", "url": base + "/contact.html"}],
-                [{"text": "💬 ចូល Bot ផ្ទាល់", "url": bot_url}],
+                [{"text": "💬 ចូល Bot ផ្ទាល់", "url": bot_url, "style": "primary"}],
             ]},
             "disable_web_page_preview": True,
         })

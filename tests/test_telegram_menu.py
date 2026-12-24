@@ -26,6 +26,9 @@ def test_start_private_chat(configured):
     assert payload["chat_id"] == 42
     assert "K&amp;C Store" in payload["text"]
     links = [b["url"] for row in payload["reply_markup"]["inline_keyboard"] for b in row if "url" in b]
+    assert payload["reply_markup"]["inline_keyboard"][0][0]["style"] == "success"
+    assert payload["reply_markup"]["inline_keyboard"][1][0]["style"] == "primary"
+    assert "ប្រភេទទំនិញ" in payload["text"]
     assert links == [
         "https://kc-stor.up.railway.app/",
         "https://kc-stor.up.railway.app/my-account.html",
