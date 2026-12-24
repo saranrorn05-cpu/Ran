@@ -12,6 +12,7 @@ from typing import Any
 from urllib.parse import urlparse
 
 from fastapi import APIRouter, Header, HTTPException
+from utils.telegram_shop_assistant import answer as shop_answer
 
 from config import (
     PUBLIC_BASE_URL, TELEGRAM_BOT_TOKEN, TELEGRAM_BOT_USERNAME, TELEGRAM_ENABLED,
@@ -66,6 +67,8 @@ COMMANDS = [
     {"command": "start", "description": "ម៉ឺនុយដើម · Main menu"},
     {"command": "menu", "description": "បង្ហាញម៉ឺនុយ · Show menu"},
     {"command": "shop", "description": "ទិញទំនិញ · Shop"},
+    {"command": "search", "description": "ស្វែងរកទំនិញ · Search stock"},
+    {"command": "invoice", "description": "វិក្កយបត្រ · My invoices"},
     {"command": "orders", "description": "ការបញ្ជាទិញ · My orders"},
     {"command": "contact", "description": "ទំនាក់ទំនង · Contact"},
     {"command": "help", "description": "ជំនួយ · Help"},
@@ -83,6 +86,7 @@ def keyboard(base: str, english: bool = False) -> dict[str, Any]:
     return {"inline_keyboard": [
         [{"text": labels[0], "url": base + "/", "style": "success"}],
         [{"text": labels[1], "url": base + "/my-account.html", "style": "primary"}],
+        [{"text": "🧾 My invoices" if english else "🧾 វិក្កយបត្ររបស់ខ្ញុំ", "url": base + "/history.html"}],
         [{"text": labels[2], "url": base + "/guides.html"},
          {"text": labels[3], "url": base + "/contact.html"}],
         [{"text": "🇰🇭 ខ្មែរ", "callback_data": "menu_km"},
@@ -99,6 +103,7 @@ def menu_message(base: str, english: bool = False, command: str = "/start") -> t
             "🌱 Seeds, plants &amp; fertilizers\n"
             "🐓 Livestock &amp; farm equipment\n"
             "🍽 Food &amp; drinks\n\n"
+            "🔎 Type a product name to check price and stock.\n"
             "📦 Shop and view your orders on our website.\n"
             "☎️ Customer support: <b>087 515 222</b>\n\n"
             "👇 <b>Where would you like to go?</b>"
@@ -119,6 +124,7 @@ def menu_message(base: str, english: bool = False, command: str = "/start") -> t
             "🌱 គ្រាប់ពូជ កូនដំណាំ និងជី\n"
             "🐓 សត្វចិញ្ចឹម និងឧបករណ៍កសិកម្ម\n"
             "🍽 ម្ហូបអាហារ និងភេសជ្ជៈ\n\n"
+            "🔎 វាយឈ្មោះទំនិញ ដើម្បីឆែកតម្លៃ និងស្តុក។\n"
             "📦 ទិញទំនិញ និងតាមដានការបញ្ជាទិញលើគេហទំព័រ។\n"
             "☎️ ជំនួយអតិថិជន៖ <b>087 515 222</b>\n\n"
             "👇 <b>សូមជ្រើសរើសម៉ឺនុយ</b>"
@@ -183,7 +189,23 @@ def handle_update(update: dict[str, Any]) -> None:
         return
     if chat.get("type") != "private":
         return
-    text, keys = menu_message(base, english=command == "/english", command=command)
+    if command == "/invoice":
+        text, keys = shop_answer("វិក្កយបត្រ", base)
+    elif command == "/search":
+        question = raw.strip().partition(" ")[2] or "សួស្តី"
+        try:
+            text, keys = shop_answer(question, base)
+        except Exception:
+            logger.warning("Telegram catalog lookup unavailable")
+            text, keys = menu_message(base)
+    elif not command.startswith("/"):
+        try:
+            text, keys = shop_answer(raw.strip(), base)
+        except Exception:
+            logger.warning("Telegram catalog lookup unavailable")
+            text, keys = menu_message(base)
+    else:
+        text, keys = menu_message(base, english=command == "/english", command=command)
     telegram_call("sendMessage", {
         "chat_id": chat["id"], "text": text, "parse_mode": "HTML",
         "reply_markup": keys, "disable_web_page_preview": True,

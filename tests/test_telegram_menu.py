@@ -32,6 +32,7 @@ def test_start_private_chat(configured):
     assert links == [
         "https://kc-stor.up.railway.app/",
         "https://kc-stor.up.railway.app/my-account.html",
+        "https://kc-stor.up.railway.app/history.html",
         "https://kc-stor.up.railway.app/guides.html",
         "https://kc-stor.up.railway.app/contact.html",
     ]
