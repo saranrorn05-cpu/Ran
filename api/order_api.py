@@ -525,7 +525,19 @@ def coupon_is_active(coupon: dict[str, Any]) -> bool:
     return True
 
 
-def build_khqr_payload(order_code: str, amount: float) -> str:
+def bakong_online_configured() -> bool:
+    merchant = str(BAKONG_MERCHANT or "").strip().lower()
+    name = str(BAKONG_MERCHANT_NAME or "").strip().lower()
+    return bool(
+        BAKONG_TOKEN and merchant and "@" in merchant and
+        merchant != "merchant@example" and name and name != "food ecommerce shop" and
+        str(BAKONG_CURRENCY or "").upper() == "USD"
+    )
+
+
+def build_khqr_payload(order_code: str, amount: float, *, strict_online: bool = False) -> str:
+    if strict_online and not bakong_online_configured():
+        raise HTTPException(status_code=503, detail="KHQR online payment is not configured. Please contact the store.")
     try:
         return KHQR(BAKONG_TOKEN).create_qr(
             account_id=BAKONG_MERCHANT,
@@ -538,8 +550,9 @@ def build_khqr_payload(order_code: str, amount: float) -> str:
             terminal_label="Online",
             static=False,
         )
-    except Exception:
-        pass
+    except Exception as exc:
+        if strict_online:
+            raise HTTPException(status_code=503, detail="Unable to generate a valid KHQR. No online payment was created.") from exc
 
     currency = BAKONG_CURRENCY.upper()
     currency_code = CURRENCY_CODES.get(currency, "840")
@@ -565,8 +578,10 @@ def build_khqr_payload(order_code: str, amount: float) -> str:
     return f"{payload_with_crc_tag}{crc16_ccitt_false(payload_with_crc_tag)}"
 
 
-def build_bakong_payment(order_code: str, amount: float) -> dict[str, Any]:
-    qr_payload = build_khqr_payload(order_code, amount)
+def build_bakong_payment(order_code: str, amount: float, *, strict_online: bool = False) -> dict[str, Any]:
+    qr_payload = build_khqr_payload(order_code, amount, strict_online=strict_online)
+    if strict_online and (not isinstance(qr_payload, str) or not qr_payload.startswith("000201")):
+        raise HTTPException(status_code=503, detail="Invalid KHQR. No online payment was created.")
     md5_hash = KHQR(BAKONG_TOKEN).generate_md5(qr_payload)
 
     return {
@@ -1443,7 +1458,7 @@ def create_order_transaction_body(
     }
 
     if normalized_payment_method == "Bakong":
-        order_doc["payment"] = build_bakong_payment(order_code, final_total)
+        order_doc["payment"] = build_bakong_payment(order_code, final_total, strict_online=True)
     elif pay_on_delivery_qr:
         order_doc["payment"] = build_bakong_payment(order_code, final_total)
         order_doc["payment"]["provider"] = "Pay on Delivery QR"

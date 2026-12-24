@@ -734,7 +734,7 @@
                                     <input type="radio" name="payment_timing" value="now">
                                     <span><i class="fas fa-qrcode checkout-payment-icon" aria-hidden="true"></i><span class="checkout-payment-copy">
                                         <strong>QR Payment</strong>
-                                        <small>Bakong KHQR</small></span><i class="checkout-payment-check" aria-hidden="true"></i></span>
+                                        <small id="khqrAvailabilityText">Bakong KHQR</small></span><i class="checkout-payment-check" aria-hidden="true"></i></span>
                                 </label>
                                 <label class="payment-option">
                                     <input type="radio" name="payment_timing" value="wallet">
@@ -744,6 +744,7 @@
                                         <small>ទិញម្តងបាន +5 points, 100 points = $1</small></span><i class="checkout-payment-check" aria-hidden="true"></i></span>
                                 </label>
                             </fieldset>
+                            <div id="khqrCheckoutNotice" role="status" class="coupon-status" hidden></div>
                             <small id="deliveryFailurePolicyStatus" class="coupon-status" hidden></small>
                             <input type="hidden" name="payment_method" id="checkoutPaymentMethod" value="Pay on Delivery QR">
                             <input type="hidden" name="coupon_code" id="checkoutCouponCode">
@@ -840,7 +841,7 @@
 </dialog>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <script src="/static/js/customer/catalog-images.js?v=photo-review-2"></script>
-    <script src="/static/js/customer/app.js?v=checkout-mobile-3"></script>
+    <script src="/static/js/customer/app.js?v=checkout-khqr-4"></script>
     <script src="/static/js/customer/delivery-arrival-alert.js?v=arrival-tip-1"></script>
     <script src="/static/js/customer/store-language.js?v=checkout-mobile-3" defer></script>
     <script>

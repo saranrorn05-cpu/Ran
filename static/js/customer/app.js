@@ -2358,6 +2358,16 @@ async function buyCartNow() {
 }
 
 async function placeOrderWithQR() {
+    try {
+        const available = await api("/payments/bakong/availability");
+        if (!available.configured) {
+            toast("KHQR មិនទាន់អាចប្រើបាន / KHQR unavailable. សូមទាក់ទងហាង។");
+            return;
+        }
+    } catch (_) {
+        toast("មិនអាចពិនិត្យ KHQR បាន / Cannot verify KHQR. Please try again.");
+        return;
+    }
     if (!state.cart.length) {
         toast("Add food to cart before checkout");
         return;
@@ -2397,27 +2407,16 @@ async function placeOrderWithQR() {
         
         if (payment.bakong_qr) {
             showBakongPayment(order);
+            document.querySelector("#bakongPaymentBox")?.scrollIntoView({behavior: "smooth", block: "center"});
             startBakongPolling(order.id);
             await loadWallet();
             await loadOrders();
             toast(`Scan QR to pay for order ${order.order_code}`);
         } else {
-            const qrData = `ORDER:${order.order_code}|TOTAL:${order.total}|PHONE:${order.phone}`;
-            const box = document.querySelector("#bakongPaymentBox");
-            if (box) {
-                state.bakongOrderId = order.id;
-                state.bakongQr = qrData;
-                box.hidden = false;
-                document.querySelector("#bakongPaymentAmount").textContent = money(order.total);
-                document.querySelector("#bakongQrImage").src = qrImageUrl(qrData);
-                const loading = document.querySelector("#bakongQrLoading strong");
-                if (loading) loading.textContent = "កំពុងរង់ចាំការទូទាត់...";
-                setBakongStatus("Waiting", "");
-            }
-            startBakongPolling(order.id);
-            await loadWallet();
-            await loadOrders();
-            toast(`Scan QR to pay for order ${order.order_code}`);
+            // Never present a fabricated, non-bank QR as a payable code.
+            hideBakongPayment();
+            toast("KHQR unavailable. Do not pay; contact the store for assistance.");
+
         }
     } catch (error) {
         toast(error.message);
@@ -3463,6 +3462,24 @@ async function init() {
     if (document.querySelector("#cartItems")) {
         renderCart();
         showCheckoutStep("cart");
+        if (new URLSearchParams(window.location.search).get("payment") === "khqr" && document.querySelector("#checkoutForm")) {
+            const online = document.querySelector("#checkoutForm input[name='payment_timing'][value='now']");
+            const notice = document.querySelector("#khqrCheckoutNotice");
+            if (online) online.checked = true;
+            updateCheckoutPaymentChoice();
+            if (state.cart.length) showCheckoutStep("info");
+            else toast("សូមដាក់ទំនិញក្នុងកន្ត្រកសិន / Add items to your cart first.");
+            if (notice) {
+                notice.hidden = false;
+                notice.textContent = "KHQR: ពិនិត្យទំនិញ បំពេញព័ត៌មាន រួចចុចបញ្ជាទិញ។ / Review your order and confirm to generate the QR.";
+                try {
+                    const available = await api("/payments/bakong/availability");
+                    if (!available.configured) notice.textContent = "KHQR មិនទាន់អាចប្រើបាន។ សូមទាក់ទងហាង ឬជ្រើសវិធីផ្សេង។ / KHQR is unavailable. Contact the store or choose another method.";
+                } catch (_) {
+                    notice.textContent = "មិនអាចពិនិត្យ KHQR បាន។ / Cannot check KHQR availability.";
+                }
+            }
+        }
     }
 
     if (views.menu) {

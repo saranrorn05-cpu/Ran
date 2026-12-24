@@ -146,7 +146,8 @@ def payment_menu(base: str, english: bool) -> tuple[str, dict[str, Any]]:
                "💳 <b>មជ្ឈមណ្ឌលទូទាត់ប្រាក់</b>\n\n"
                "ជ្រើសរើសវិធីទូទាត់ក្នុង K&amp;C Store។ តម្លៃ និង QR ត្រូវផ្ទៀងនៅទំព័របញ្ជាទិញ។")
     return caption, {"inline_keyboard":[
-        [{"text":"💳 Open Payment" if english else "💳 បើកការទូទាត់", "web_app":{"url":base + "/telegram-payment.html" + ("?lang=en" if english else "")}, "style":"primary"}],
+        [{"text":"🔴 Pay by Bakong KHQR" if english else "🔴 ទូទាត់តាម Bakong KHQR", "web_app":{"url":base + "/checkout.html?payment=khqr" + ("&lang=en" if english else "")}, "style":"danger"}],
+        [{"text":"💳 Other payment options" if english else "💳 ជម្រើសទូទាត់ផ្សេងទៀត", "web_app":{"url":base + "/telegram-payment.html" + ("?lang=en" if english else "")}, "style":"primary"}],
         [{"text":"🛒 Checkout" if english else "🛒 បញ្ជាទិញ", "url":base + "/checkout.html", "style":"success"}],
         [{"text":"🧾 Invoices" if english else "🧾 វិក្កយបត្រ", "url":base + "/history.html"}],
         [{"text":"« Back to menu" if english else "« ត្រឡប់ម៉ឺនុយ", "callback_data":"back_en" if english else "back_km"}],

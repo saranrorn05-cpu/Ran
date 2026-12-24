@@ -15,11 +15,17 @@ from pydantic import BaseModel
 
 from config import BAKONG_TOKEN, BAKONG_WEBHOOK_SECRET, TELEGRAM_BOT_USERNAME, TELEGRAM_ENABLED
 from database.database import get_db, now_iso, serialize_doc
-from api.order_api import dispatch_new_order_notifications
+from api.order_api import dispatch_new_order_notifications, bakong_online_configured
 from utils.telegram_service import notify_payment_paid
 
 
 router = APIRouter(prefix="/api/payments", tags=["payments"])
+
+
+@router.get("/bakong/availability")
+def bakong_availability() -> dict[str, bool]:
+    # Configuration only; no secrets, customer data, or external verification calls.
+    return {"configured": bakong_online_configured()}
 
 
 @router.get("/qr")

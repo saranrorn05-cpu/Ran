@@ -96,7 +96,8 @@ def test_payment_menu_private_only(configured):
     method,payload=configured.call_args.args
     assert method=="sendPhoto" and "kc-telegram-payment.jpg" in payload["photo"]
     keys=payload["reply_markup"]["inline_keyboard"]
-    assert keys[0][0]["web_app"]["url"].endswith("/telegram-payment.html")
+    assert keys[0][0]["web_app"]["url"].endswith("/checkout.html?payment=khqr")
+    assert keys[1][0]["web_app"]["url"].endswith("/telegram-payment.html")
     assert "Binance" not in str(payload) and "USDT" not in str(payload)
     configured.reset_mock()
     update["message"]["chat"]={"type":"group","id":-42}
