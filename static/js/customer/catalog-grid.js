@@ -34,7 +34,7 @@
             return matchesUnifiedCategory(food,state.selectedCategory) && location &&
                 (state.selectedSpeed === "all" || deliverySpeedKey(food) === state.selectedSpeed) &&
                 offerMatches(food) &&
-                `${food.name} ${food.description || ""} ${food.category_name || ""} ${loc}`.toLowerCase().includes(needle);
+                `${food.name} ${window.KCStoreLanguage?.productName(food.name,"en") || ""} ${window.KCStoreLanguage?.productName(food.name,"km") || ""} ${food.description || ""} ${food.category_name || ""} ${loc}`.toLowerCase().includes(needle);
         });
 
         const filter = state.selectedCategory || "all";
@@ -42,7 +42,7 @@
             state.selectedSpeed === "all" && (!state.selectedOffer || state.selectedOffer === "all");
         const remaining = showPreviews ? previews.filter(row =>
             (filter === "all" || filter === row.group || filter === row.category) &&
-            `${row.name} ${row.subgroup}`.toLowerCase().includes(needle)) : [];
+            `${row.name} ${window.KCStoreLanguage?.productName(row.name,"en") || ""} ${window.KCStoreLanguage?.productName(row.name,"km") || ""} ${row.subgroup}`.toLowerCase().includes(needle)) : [];
         const cards = current.map(row=>[row,false]).concat(remaining.map(row=>[row,true]));
         const orderable = current.filter(row => Number(row.stock) > 0).length;
         const soldOut = current.length - orderable;

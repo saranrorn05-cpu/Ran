@@ -1399,19 +1399,1643 @@
     "Confirm password"
   ]
 ];
+    const PRODUCT_PAIRS = [
+  [
+    "កូនមាន់ស្រុក",
+    "Local chicken chick"
+  ],
+  [
+    "មាន់កាត់បីសាស (ត្រូវបញ្ជាក់ខ្សែពូជពីអ្នកលក់)",
+    "Three-way crossbred chicken (breed lines to be confirmed)"
+  ],
+  [
+    "មេមាន់ស្រុកពូជពង",
+    "Local laying hen"
+  ],
+  [
+    "មាន់ឈ្មោលសម្រាប់បន្តពូជ",
+    "Breeding rooster"
+  ],
+  [
+    "មាន់ Leghorn",
+    "Leghorn chicken"
+  ],
+  [
+    "មាន់ Rhode Island Red",
+    "Rhode Island Red chicken"
+  ],
+  [
+    "មាន់ Plymouth Rock",
+    "Plymouth Rock chicken"
+  ],
+  [
+    "មាន់ Sussex",
+    "Sussex chicken"
+  ],
+  [
+    "មេទាពង",
+    "Laying duck"
+  ],
+  [
+    "ទា Muscovy",
+    "Muscovy duck"
+  ],
+  [
+    "ទា Pekin",
+    "Pekin duck"
+  ],
+  [
+    "ទា Khaki Campbell",
+    "Khaki Campbell duck"
+  ],
+  [
+    "ទា Indian Runner",
+    "Indian Runner duck"
+  ],
+  [
+    "ទា Rouen",
+    "Rouen duck"
+  ],
+  [
+    "ជ្រូកញីក្រមុំសម្រាប់បន្តពូជ",
+    "Breeding gilt"
+  ],
+  [
+    "កូនជ្រូកស្រុក",
+    "Local piglet"
+  ],
+  [
+    "ជ្រូក Duroc",
+    "Duroc pig"
+  ],
+  [
+    "ជ្រូក Landrace",
+    "Landrace pig"
+  ],
+  [
+    "ជ្រូក Large White",
+    "Large White pig"
+  ],
+  [
+    "ជ្រូក Berkshire",
+    "Berkshire pig"
+  ],
+  [
+    "មេគោស្រុក",
+    "Local cow"
+  ],
+  [
+    "កូនក្របីស្រុកផ្តាច់ដោះ",
+    "Weaned local buffalo calf"
+  ],
+  [
+    "គោ Brahman",
+    "Brahman cattle"
+  ],
+  [
+    "គោ Angus",
+    "Angus cattle"
+  ],
+  [
+    "គោ Holstein",
+    "Holstein cattle"
+  ],
+  [
+    "គោ Jersey",
+    "Jersey cattle"
+  ],
+  [
+    "ក្របី Murrah",
+    "Murrah buffalo"
+  ],
+  [
+    "ក្របី Nili-Ravi",
+    "Nili-Ravi buffalo"
+  ],
+  [
+    "មេពពែស្រុកសម្រាប់បន្តពូជ",
+    "Local breeding doe"
+  ],
+  [
+    "កូនពពែស្រុក",
+    "Local goat kid"
+  ],
+  [
+    "ពពែ Boer",
+    "Boer goat"
+  ],
+  [
+    "ពពែ Saanen",
+    "Saanen goat"
+  ],
+  [
+    "ពពែ Nubian",
+    "Nubian goat"
+  ],
+  [
+    "ចៀម Dorper",
+    "Dorper sheep"
+  ],
+  [
+    "ចៀម Katahdin",
+    "Katahdin sheep"
+  ],
+  [
+    "ក្រួចចិញ្ចឹម",
+    "Domestic quail"
+  ],
+  [
+    "ក្ងានចិញ្ចឹម",
+    "Domestic goose"
+  ],
+  [
+    "ទួរគីចិញ្ចឹម",
+    "Domestic turkey"
+  ],
+  [
+    "មាន់ Guinea fowl ចិញ្ចឹម",
+    "Domestic guinea fowl"
+  ],
+  [
+    "កូនទន្សាយចិញ្ចឹម",
+    "Young domestic rabbit"
+  ],
+  [
+    "ទន្សាយ New Zealand",
+    "New Zealand rabbit"
+  ],
+  [
+    "ទន្សាយ Rex",
+    "Rex rabbit"
+  ],
+  [
+    "មាន់ Orpington",
+    "Orpington chicken"
+  ],
+  [
+    "មាន់ Australorp",
+    "Australorp chicken"
+  ],
+  [
+    "មាន់ Wyandotte",
+    "Wyandotte chicken"
+  ],
+  [
+    "មាន់ Brahma",
+    "Brahma chicken"
+  ],
+  [
+    "មាន់ Cochin",
+    "Cochin chicken"
+  ],
+  [
+    "មាន់ Delaware",
+    "Delaware chicken"
+  ],
+  [
+    "មាន់ New Hampshire",
+    "New Hampshire chicken"
+  ],
+  [
+    "មាន់ Buckeye",
+    "Buckeye chicken"
+  ],
+  [
+    "មាន់ Barnevelder",
+    "Barnevelder chicken"
+  ],
+  [
+    "មាន់ Welsummer",
+    "Welsummer chicken"
+  ],
+  [
+    "មាន់ Marans",
+    "Marans chicken"
+  ],
+  [
+    "មាន់ Faverolles",
+    "Faverolles chicken"
+  ],
+  [
+    "ទា Aylesbury",
+    "Aylesbury duck"
+  ],
+  [
+    "ទា Cayuga",
+    "Cayuga duck"
+  ],
+  [
+    "ទា Welsh Harlequin",
+    "Welsh Harlequin duck"
+  ],
+  [
+    "ទា Silver Appleyard",
+    "Silver Appleyard duck"
+  ],
+  [
+    "ទា Buff",
+    "Buff duck"
+  ],
+  [
+    "ទា Blue Swedish",
+    "Blue Swedish duck"
+  ],
+  [
+    "ទា Saxony",
+    "Saxony duck"
+  ],
+  [
+    "ទា Ancona",
+    "Ancona duck"
+  ],
+  [
+    "ជ្រូក Hampshire",
+    "Hampshire pig"
+  ],
+  [
+    "ជ្រូក Pietrain",
+    "Pietrain pig"
+  ],
+  [
+    "ជ្រូក Tamworth",
+    "Tamworth pig"
+  ],
+  [
+    "ជ្រូក Gloucestershire Old Spots",
+    "Gloucestershire Old Spots pig"
+  ],
+  [
+    "ជ្រូក Chester White",
+    "Chester White pig"
+  ],
+  [
+    "ជ្រូក Poland China",
+    "Poland China pig"
+  ],
+  [
+    "ជ្រូក Hereford",
+    "Hereford pig"
+  ],
+  [
+    "ជ្រូក British Saddleback",
+    "British Saddleback pig"
+  ],
+  [
+    "គោ Hereford",
+    "Hereford cattle"
+  ],
+  [
+    "គោ Simmental",
+    "Simmental cattle"
+  ],
+  [
+    "គោ Charolais",
+    "Charolais cattle"
+  ],
+  [
+    "គោ Limousin",
+    "Limousin cattle"
+  ],
+  [
+    "គោ Brown Swiss",
+    "Brown Swiss cattle"
+  ],
+  [
+    "គោ Ayrshire",
+    "Ayrshire cattle"
+  ],
+  [
+    "គោ Shorthorn",
+    "Shorthorn cattle"
+  ],
+  [
+    "គោ Santa Gertrudis",
+    "Santa Gertrudis cattle"
+  ],
+  [
+    "គោ Brangus",
+    "Brangus cattle"
+  ],
+  [
+    "ក្របី Jaffarabadi",
+    "Jaffarabadi buffalo"
+  ],
+  [
+    "ក្របី Mehsana",
+    "Mehsana buffalo"
+  ],
+  [
+    "ក្របី Surti",
+    "Surti buffalo"
+  ],
+  [
+    "ពពែ Alpine",
+    "Alpine goat"
+  ],
+  [
+    "ពពែ Toggenburg",
+    "Toggenburg goat"
+  ],
+  [
+    "ពពែ LaMancha",
+    "LaMancha goat"
+  ],
+  [
+    "ពពែ Oberhasli",
+    "Oberhasli goat"
+  ],
+  [
+    "ពពែ Kiko",
+    "Kiko goat"
+  ],
+  [
+    "ពពែ Spanish",
+    "Spanish goat"
+  ],
+  [
+    "ចៀម Suffolk",
+    "Suffolk sheep"
+  ],
+  [
+    "ចៀម Dorset",
+    "Dorset sheep"
+  ],
+  [
+    "ចៀម Texel",
+    "Texel sheep"
+  ],
+  [
+    "ចៀម Merino",
+    "Merino sheep"
+  ],
+  [
+    "ចៀម Romney",
+    "Romney sheep"
+  ],
+  [
+    "ទួរគី Narragansett",
+    "Narragansett turkey"
+  ],
+  [
+    "ទួរគី Bourbon Red",
+    "Bourbon Red turkey"
+  ],
+  [
+    "ក្ងាន Toulouse",
+    "Toulouse goose"
+  ],
+  [
+    "ក្ងាន Embden",
+    "Embden goose"
+  ],
+  [
+    "ទន្សាយ Californian",
+    "Californian rabbit"
+  ],
+  [
+    "ទន្សាយ Flemish Giant",
+    "Flemish Giant rabbit"
+  ],
+  [
+    "ទន្សាយ American Chinchilla",
+    "American Chinchilla rabbit"
+  ],
+  [
+    "ជីកំប៉ុស្តពីស្លឹកឈើ",
+    "Leaf compost"
+  ],
+  [
+    "ជីដង្កូវដី",
+    "Worm castings"
+  ],
+  [
+    "ជីសរីរាង្គគ្រាប់",
+    "Organic fertilizer pellets"
+  ],
+  [
+    "ជីស្លឹកឈើពុក",
+    "Leaf mold"
+  ],
+  [
+    "ជីកំប៉ុស្តលាមកគោកែច្នៃ",
+    "Composted cow manure"
+  ],
+  [
+    "ជីកំប៉ុស្តលាមកមាន់កែច្នៃ",
+    "Composted chicken manure"
+  ],
+  [
+    "ជីកំប៉ុស្តលាមកពពែកែច្នៃ",
+    "Composted goat manure"
+  ],
+  [
+    "ជីសារាយសមុទ្រសម្រាប់ដំណាំ",
+    "Seaweed fertilizer"
+  ],
+  [
+    "ជីទឹកអ៊ីមុលស្យុងត្រីសម្រាប់ដំណាំ",
+    "Fish emulsion fertilizer"
+  ],
+  [
+    "សំបកឈើធ្វើជីកំប៉ុស្ត",
+    "Composted bark"
+  ],
+  [
+    "សរសៃដូងសម្រាប់លាយដីដាំ",
+    "Coconut coir growing medium"
+  ],
+  [
+    "ធ្យូងជីវៈសម្រាប់កែលម្អដី",
+    "Horticultural biochar"
+  ],
+  [
+    "អង្កាមកែច្នៃសម្រាប់លាយដីដាំ",
+    "Processed rice hull growing medium"
+  ],
+  [
+    "ដីលាយសរីរាង្គសម្រាប់ផើង",
+    "Organic potting mix"
+  ],
+  [
+    "កម្ទេចឈើសម្រាប់គ្របដី",
+    "Wood chip mulch"
+  ],
+  [
+    "កូនស្វាយ",
+    "Mango seedling"
+  ],
+  [
+    "កូនចេក",
+    "Banana sucker"
+  ],
+  [
+    "កូនល្ហុង",
+    "Papaya seedling"
+  ],
+  [
+    "កូនត្របែក",
+    "Guava seedling"
+  ],
+  [
+    "កូនខ្នុរ",
+    "Jackfruit seedling"
+  ],
+  [
+    "កូនក្រូចឆ្មារ",
+    "Lime seedling"
+  ],
+  [
+    "កូនក្រូចថ្លុង",
+    "Pomelo seedling"
+  ],
+  [
+    "កូនក្រូចពោធិ៍សាត់",
+    "Pursat mandarin seedling"
+  ],
+  [
+    "កូនដូង",
+    "Coconut seedling"
+  ],
+  [
+    "កូនល្មុត",
+    "Sapodilla seedling"
+  ],
+  [
+    "កូនមៀន",
+    "Longan seedling"
+  ],
+  [
+    "កូនសាវម៉ាវ",
+    "Rambutan seedling"
+  ],
+  [
+    "កូនទៀបបារាំង",
+    "Soursop seedling"
+  ],
+  [
+    "កូនស្ពឺ",
+    "Starfruit seedling"
+  ],
+  [
+    "កូនអម្ពិល",
+    "Tamarind seedling"
+  ],
+  [
+    "កូនស្វាយចន្ទី",
+    "Cashew seedling"
+  ],
+  [
+    "កូនផ្កាម្លិះ",
+    "Jasmine plant"
+  ],
+  [
+    "កូនផ្កាកុលាប",
+    "Rose plant"
+  ],
+  [
+    "កូនផ្កាអ័រគីដេ",
+    "Orchid plant"
+  ],
+  [
+    "កូនផ្កាច្បារ",
+    "Hibiscus plant"
+  ],
+  [
+    "កូនផ្កាក្រដាស",
+    "Bougainvillea plant"
+  ],
+  [
+    "កូនផ្កា Gardenia (Gardenia jasminoides)",
+    "Gardenia plant (Gardenia jasminoides)"
+  ],
+  [
+    "កូនផ្កាស្បៃរឿង",
+    "Marigold plant"
+  ],
+  [
+    "កូនផ្កាឈូករ័ត្ន",
+    "Sunflower plant"
+  ],
+  [
+    "កូនផ្កាហ្ស៊ីនីយ៉ា",
+    "Zinnia plant"
+  ],
+  [
+    "កូនផ្កាគ្រីសាន់ធីម",
+    "Chrysanthemum plant"
+  ],
+  [
+    "កូនផ្កាពេទុយនីយ៉ា",
+    "Petunia plant"
+  ],
+  [
+    "កូនផ្កាទៀន",
+    "Balsam plant"
+  ],
+  [
+    "កូនផ្កាជឺបេរ៉ា (Gerbera daisy)",
+    "Gerbera daisy plant"
+  ],
+  [
+    "កូនផ្កាលម្អ Canna",
+    "Canna ornamental plant"
+  ],
+  [
+    "កូនទុរេន",
+    "Durian seedling"
+  ],
+  [
+    "កូនមង្ឃុត",
+    "Mangosteen seedling"
+  ],
+  [
+    "កូនប័រ",
+    "Avocado seedling"
+  ],
+  [
+    "កូនក្រូចផ្អែម (Sweet orange)",
+    "Sweet orange seedling"
+  ],
+  [
+    "កូនក្រូចកាឡាម៉ាន់ស៊ី (Calamansi)",
+    "Calamansi seedling"
+  ],
+  [
+    "កូនគូលែន",
+    "Lychee seedling"
+  ],
+  [
+    "កូនពុទ្រា",
+    "Jujube seedling"
+  ],
+  [
+    "កូនទៀបស្រុក (Sugar apple)",
+    "Sugar apple seedling"
+  ],
+  [
+    "កូនស្រកានាគ",
+    "Dragon fruit plant"
+  ],
+  [
+    "កូនម្នាស់",
+    "Pineapple plant"
+  ],
+  [
+    "កូនស្ត្របឺរី",
+    "Strawberry plant"
+  ],
+  [
+    "កូនផាសិន (Passion fruit)",
+    "Passion fruit plant"
+  ],
+  [
+    "កូនមន (Mulberry)",
+    "Mulberry seedling"
+  ],
+  [
+    "កូនជម្ពូ (Wax apple)",
+    "Wax apple seedling"
+  ],
+  [
+    "កូនទទឹម",
+    "Pomegranate seedling"
+  ],
+  [
+    "កូនទំពាំងបាយជូរ",
+    "Grape plant"
+  ],
+  [
+    "កូនល្វាហូបផ្លែ (Common fig)",
+    "Common fig seedling"
+  ],
+  [
+    "កូនម្កាក់",
+    "Ambarella seedling"
+  ],
+  [
+    "កូនត្រឡឹងទឹង (Bilimbi)",
+    "Bilimbi seedling"
+  ],
+  [
+    "កូនផ្លែសាឡាក់ (Snake fruit)",
+    "Snake fruit seedling"
+  ],
+  [
+    "គ្រាប់ពូជល្ពៅ",
+    "Pumpkin seeds"
+  ],
+  [
+    "គ្រាប់ពូជត្រសក់",
+    "Cucumber seeds"
+  ],
+  [
+    "គ្រាប់ពូជឪឡឹក",
+    "Watermelon seeds"
+  ],
+  [
+    "គ្រាប់ពូជត្រសក់ស្រូវ (Muskmelon)",
+    "Muskmelon seeds"
+  ],
+  [
+    "កូនត្រឡាចត្រៀមដាំ",
+    "Wax gourd transplant"
+  ],
+  [
+    "កូនឃ្លោកត្រៀមដាំ",
+    "Bottle gourd transplant"
+  ],
+  [
+    "កូនម្រះត្រៀមដាំ",
+    "Bitter melon transplant"
+  ],
+  [
+    "គ្រាប់ពូជននោង (Ridged gourd)",
+    "Ridged gourd seeds"
+  ],
+  [
+    "គ្រាប់ពូជសណ្ដែកកួរ",
+    "Yardlong bean seeds"
+  ],
+  [
+    "គ្រាប់ពូជពោតបារាំង (Okra)",
+    "Okra seeds"
+  ],
+  [
+    "កូនត្រប់វែង (Eggplant)",
+    "Long eggplant seedling"
+  ],
+  [
+    "កូនប៉េងប៉ោះ",
+    "Tomato seedling"
+  ],
+  [
+    "កូនម្ទេស (Chili pepper)",
+    "Chili pepper seedling"
+  ],
+  [
+    "កូនម្ទេសប្លោក (Bell pepper)",
+    "Bell pepper seedling"
+  ],
+  [
+    "កូនស្ពៃតឿ (Pak choi)",
+    "Pak choi seedling"
+  ],
+  [
+    "កូនស្ពៃក្ដោប",
+    "Cabbage seedling"
+  ],
+  [
+    "កូនខាត់ណា (Gai lan)",
+    "Chinese broccoli (gai lan) seedling"
+  ],
+  [
+    "កូនប្រូខូលី (Broccoli)",
+    "Broccoli seedling"
+  ],
+  [
+    "កូនផ្កាខាត់ណាស (Cauliflower)",
+    "Cauliflower seedling"
+  ],
+  [
+    "កូនសាឡាត់ (Leaf lettuce)",
+    "Leaf lettuce seedling"
+  ],
+  [
+    "កូនសែលឡឺរីត្រៀមដាំ",
+    "Celery transplant"
+  ],
+  [
+    "គ្រាប់ពូជឆៃថាវស (Daikon)",
+    "White daikon radish seeds"
+  ],
+  [
+    "ដើមត្រកួនសម្រាប់ដាំបន្ត",
+    "Water spinach cuttings"
+  ],
+  [
+    "គ្រាប់ពូជផ្ទី (Edible amaranth)",
+    "Edible amaranth seeds"
+  ],
+  [
+    "គ្រាប់ពូជពោតផ្អែម",
+    "Sweet corn seeds"
+  ],
+  [
+    "គ្រាប់ពូជសណ្ដែកបាយ",
+    "Mung bean seeds"
+  ],
+  [
+    "កូនជីរនាងវងត្រៀមដាំ",
+    "Thai basil cuttings for planting"
+  ],
+  [
+    "គ្រាប់ពូជល្ង",
+    "Sesame seeds"
+  ],
+  [
+    "គុម្ពខ្ទឹមស្លឹកឆាយវ៍សម្រាប់ដាំ",
+    "Chives clump for planting"
+  ],
+  [
+    "កំណាត់វល្លិដំឡូងជ្វា",
+    "Sweet potato vine cuttings"
+  ],
+  [
+    "មើមរមៀតពូជ",
+    "Turmeric planting rhizome"
+  ],
+  [
+    "មើមខ្ញីពូជ",
+    "Ginger planting rhizome"
+  ],
+  [
+    "មើមរំដេងពូជ",
+    "Galangal planting rhizome"
+  ],
+  [
+    "កូនស្លឹកគ្រៃ",
+    "Lemongrass seedling"
+  ],
+  [
+    "គ្រាប់ពូជជីវ៉ាន់ស៊ុយ (Coriander)",
+    "Coriander seeds"
+  ],
+  [
+    "កូនជីរនាងវង (Thai basil)",
+    "Thai basil seedling"
+  ],
+  [
+    "កូនម្រះព្រៅ (Holy basil)",
+    "Holy basil seedling"
+  ],
+  [
+    "កូនជីរអង្កាម (Mint)",
+    "Mint seedling"
+  ],
+  [
+    "កូនស្លឹកតើយ",
+    "Pandan seedling"
+  ],
+  [
+    "កូនគូឆាយ (Garlic chives)",
+    "Garlic chive seedling"
+  ],
+  [
+    "កូនខ្ទឹមស្លឹក (Green onion)",
+    "Green onion seedling"
+  ],
+  [
+    "កូនម្រេច",
+    "Black pepper seedling"
+  ],
+  [
+    "កូនកៅស៊ូ (Hevea brasiliensis)",
+    "Rubber tree seedling (Hevea brasiliensis)"
+  ],
+  [
+    "កូនកាកាវ (Cacao)",
+    "Cacao seedling"
+  ],
+  [
+    "កូនកាហ្វេ (Coffee)",
+    "Coffee seedling"
+  ],
+  [
+    "កូនអំពៅ (Sugarcane)",
+    "Sugarcane plant"
+  ],
+  [
+    "កូនផ្កាឈូក (Lotus)",
+    "Lotus plant"
+  ],
+  [
+    "កូនផ្កាព្រលិត (Water lily)",
+    "Water lily plant"
+  ],
+  [
+    "កូនផ្កាកូស្មូស (Cosmos)",
+    "Cosmos plant"
+  ],
+  [
+    "កូនផ្កាផ្កាយប្រាំ (Pentas)",
+    "Pentas plant"
+  ],
+  [
+    "គ្រាប់ពូជសាឡាត់បៃតង",
+    "Green lettuce seeds"
+  ],
+  [
+    "គ្រាប់ពូជសាឡាត់ក្រហម",
+    "Red lettuce seeds"
+  ],
+  [
+    "គ្រាប់ពូជសាឡាត់រ៉ូម៉ែន",
+    "Romaine lettuce seeds"
+  ],
+  [
+    "គ្រាប់ពូជត្រកួន",
+    "Water spinach seeds"
+  ],
+  [
+    "គ្រាប់ពូជផ្ទីបៃតង",
+    "Green amaranth seeds"
+  ],
+  [
+    "គ្រាប់ពូជផ្ទីក្រហម",
+    "Red amaranth seeds"
+  ],
+  [
+    "គ្រាប់ពូជស្ពៃតឿ",
+    "Bok choy seeds"
+  ],
+  [
+    "គ្រាប់ពូជស្ពៃចង្កឹះ",
+    "Choy sum seeds"
+  ],
+  [
+    "គ្រាប់ពូជស្ពៃខៀវ",
+    "Mustard green seeds"
+  ],
+  [
+    "គ្រាប់ពូជស្ពៃបូកគោ",
+    "Napa cabbage seeds"
+  ],
+  [
+    "គ្រាប់ពូជស្ពៃក្តោបបៃតង",
+    "Green cabbage seeds"
+  ],
+  [
+    "គ្រាប់ពូជស្ពៃក្តោបស្វាយ",
+    "Purple cabbage seeds"
+  ],
+  [
+    "គ្រាប់ពូជខាត់ណាស្លឹក",
+    "Kale seeds"
+  ],
+  [
+    "គ្រាប់ពូជខាត់ណាចិន",
+    "Chinese kale seeds"
+  ],
+  [
+    "គ្រាប់ពូជស្វីសឆាដ",
+    "Swiss chard seeds"
+  ],
+  [
+    "គ្រាប់ពូជស្ពីណាច",
+    "Spinach seeds"
+  ],
+  [
+    "គ្រាប់ពូជម្រុំ",
+    "Moringa seeds"
+  ],
+  [
+    "គ្រាប់ពូជពោតបារាំង",
+    "Okra seeds"
+  ],
+  [
+    "គ្រាប់ពូជត្រប់វែងស្វាយ",
+    "Long purple eggplant seeds"
+  ],
+  [
+    "គ្រាប់ពូជត្រប់មូលបៃតង",
+    "Round green eggplant seeds"
+  ],
+  [
+    "គ្រាប់ពូជម្រះ",
+    "Bitter melon seeds"
+  ],
+  [
+    "គ្រាប់ពូជននោង",
+    "Ridged gourd (luffa) seeds"
+  ],
+  [
+    "គ្រាប់ពូជត្រឡាច",
+    "Wax gourd seeds"
+  ],
+  [
+    "គ្រាប់ពូជឃ្លោក",
+    "Bottle gourd seeds"
+  ],
+  [
+    "គ្រាប់ពូជហ្ស៊ូគីនីមូល",
+    "Round zucchini seeds"
+  ],
+  [
+    "គ្រាប់ពូជល្ពៅបារាំង",
+    "Winter squash seeds"
+  ],
+  [
+    "គ្រាប់ពូជម្ទេសប្លោក",
+    "Bell pepper seeds"
+  ],
+  [
+    "គ្រាប់ពូជផ្កាខាត់ណាបៃតង",
+    "Broccoli seeds"
+  ],
+  [
+    "គ្រាប់ពូជផ្កាខាត់ណាស",
+    "Cauliflower seeds"
+  ],
+  [
+    "គ្រាប់ពូជឆៃថាវស",
+    "White radish seeds"
+  ],
+  [
+    "គ្រាប់ពូជឆៃថាវក្រហម",
+    "Red radish seeds"
+  ],
+  [
+    "គ្រាប់ពូជការ៉ុត",
+    "Carrot seeds"
+  ],
+  [
+    "គ្រាប់ពូជប៊ីត",
+    "Beetroot seeds"
+  ],
+  [
+    "គ្រាប់ពូជធើនីប",
+    "Turnip seeds"
+  ],
+  [
+    "គ្រាប់ពូជខ្ទឹមស្លឹក",
+    "Scallion seeds"
+  ],
+  [
+    "គ្រាប់ពូជខ្ទឹមបារាំងក្រហម",
+    "Red onion seeds"
+  ],
+  [
+    "គ្រាប់ពូជខ្ទឹមលីក",
+    "Leek seeds"
+  ],
+  [
+    "គ្រាប់ពូជសែលឡឺរី",
+    "Celery seeds"
+  ],
+  [
+    "គ្រាប់ពូជសណ្ដែកកួរវែង",
+    "Yardlong bean seeds"
+  ],
+  [
+    "គ្រាប់ពូជសណ្ដែកបារាំង",
+    "Green bean seeds"
+  ],
+  [
+    "គ្រាប់ពូជសណ្ដែកសៀង",
+    "Soybean seeds"
+  ],
+  [
+    "គ្រាប់ពូជសណ្ដែកដី",
+    "Peanut seeds"
+  ],
+  [
+    "គ្រាប់ពូជសណ្ដែកខ្មៅ",
+    "Black bean seeds"
+  ],
+  [
+    "គ្រាប់ពូជសណ្ដែកក្រហម",
+    "Large red kidney bean seeds"
+  ],
+  [
+    "គ្រាប់ពូជសណ្ដែកស",
+    "White bean seeds"
+  ],
+  [
+    "គ្រាប់ពូជសណ្ដែកព្រាប",
+    "Pigeon pea seeds"
+  ],
+  [
+    "គ្រាប់ពូជសណ្ដែកពារាំង",
+    "Pea seeds"
+  ],
+  [
+    "គ្រាប់ពូជសណ្ដែកជ្រុង",
+    "Lablab bean seeds"
+  ],
+  [
+    "គ្រាប់ពូជសណ្ដែកពពាយ",
+    "Winged bean seeds"
+  ],
+  [
+    "គ្រាប់ពូជល្ងស",
+    "White sesame seeds"
+  ],
+  [
+    "គ្រាប់ពូជល្ងខ្មៅ",
+    "Black sesame seeds"
+  ],
+  [
+    "គ្រាប់ពូជស័រហ្គុំ",
+    "Sorghum seeds"
+  ],
+  [
+    "គ្រាប់ពូជមីលេត",
+    "Millet seeds"
+  ],
+  [
+    "គ្រាប់ពូជស្គួយ",
+    "Job's tears seeds"
+  ],
+  [
+    "គ្រាប់ពូជជីរនាងវង",
+    "Thai basil seeds"
+  ],
+  [
+    "គ្រាប់ពូជម្រះព្រៅ",
+    "Holy basil seeds"
+  ],
+  [
+    "គ្រាប់ពូជជីរវ៉ាន់ស៊ុយ",
+    "Coriander seeds"
+  ],
+  [
+    "គ្រាប់ពូជ Dill (Anethum graveolens)",
+    "Dill seeds (Anethum graveolens)"
+  ],
+  [
+    "គ្រាប់ពូជហ្វេនែល",
+    "Fennel seeds"
+  ],
+  [
+    "គ្រាប់ពូជប៉ាស្លី",
+    "Parsley seeds"
+  ],
+  [
+    "ប៉ែលជីកដី",
+    "Digging spade"
+  ],
+  [
+    "ប៉ែលដៃតូចសម្រាប់ដាំកូនដំណាំ",
+    "Hand trowel for transplanting"
+  ],
+  [
+    "ចបកាប់ដី",
+    "Garden hoe"
+  ],
+  [
+    "ដង្កាប់ដកស្មៅដោយដៃ",
+    "Hand weeder"
+  ],
+  [
+    "រនាស់ប្រមូលស្លឹកឈើ",
+    "Leaf rake"
+  ],
+  [
+    "រនាស់ដែកសម្រាប់ពង្រាបដី",
+    "Steel leveling rake"
+  ],
+  [
+    "សមដៃសម្រាប់បំបែកដីក្នុងផើង",
+    "Hand garden fork"
+  ],
+  [
+    "សមដៃវែងសម្រាប់បង្វិលកំប៉ុស្ត",
+    "Long-handled compost fork"
+  ],
+  [
+    "រទេះរុញដឹកដីមួយកង់",
+    "Single-wheel wheelbarrow"
+  ],
+  [
+    "ស្រោមដៃធ្វើសួន",
+    "Gardening gloves"
+  ],
+  [
+    "ឧបករណ៍ដៃចោះរន្ធដាំគ្រាប់",
+    "Hand seed dibber"
+  ],
+  [
+    "ប្រដាប់រោយគ្រាប់ពូជដោយដៃ",
+    "Hand seed dispenser"
+  ],
+  [
+    "សំណាញ់រែងដី",
+    "Soil sieve"
+  ],
+  [
+    "ស្លាបព្រាដងដីសម្រាប់ច្រកផើង",
+    "Potting soil scoop"
+  ],
+  [
+    "ប្រដាប់បង្ហាប់ដីដោយដៃ",
+    "Hand soil tamper"
+  ],
+  [
+    "ប្រដាប់ចោះរន្ធដាំមើមផ្កាដោយដៃ",
+    "Hand bulb planter"
+  ],
+  [
+    "កម្រាលដាក់ដីពេលប្ដូរផើង",
+    "Repotting mat"
+  ],
+  [
+    "បន្ទះទ្រជង្គង់ពេលធ្វើសួន",
+    "Garden kneeling pad"
+  ],
+  [
+    "ខ្សែទន់ចងដើមដំណាំ",
+    "Soft plant ties"
+  ],
+  [
+    "បង្គោលឫស្សីទ្រដើមដំណាំ",
+    "Bamboo plant stakes"
+  ],
+  [
+    "ស្លាកសម្គាល់កូនដំណាំ",
+    "Seedling labels"
+  ],
+  [
+    "កន្ត្រកសម្រាប់ប្រមូលផល",
+    "Harvest basket"
+  ],
+  [
+    "ថាសបណ្ដុះកូនដំណាំច្រើនរន្ធ",
+    "Multi-cell seedling tray"
+  ],
+  [
+    "ធុងស្រោចទឹកមានក្បាលផ្កាឈូក",
+    "Watering can with rose head"
+  ],
+  [
+    "ដងបាញ់ទឹកវែងសម្រាប់ស្រោចផើង",
+    "Long watering wand"
+  ],
+  [
+    "ទុយោស្រោចទឹកសួន",
+    "Garden hose"
+  ],
+  [
+    "រង្វង់រមូរទុយោទឹក",
+    "Hose reel"
+  ],
+  [
+    "បង្គោលនាំទុយោទឹកកុំឱ្យប៉ះដំណាំ",
+    "Hose guide stake"
+  ],
+  [
+    "ក្បាលបំបែកទឹកពីក្បាលរ៉ូប៊ីណេទៅទុយោពីរ",
+    "Two-way tap hose splitter"
+  ],
+  [
+    "ក្បាលបាញ់ទឹកកាន់ដៃ",
+    "Handheld spray nozzle"
+  ],
+  [
+    "ក្បាលតំណដោះដាក់រហ័សសម្រាប់ទុយោ",
+    "Quick-connect hose fitting"
+  ],
+  [
+    "តំណជួសជុលទុយោដែលកាត់ដាច់",
+    "Hose repair joiner"
+  ],
+  [
+    "បំពង់ស្រោចទឹកតំណក់មានរន្ធស្រាប់",
+    "Perforated drip irrigation line"
+  ],
+  [
+    "ក្បាលបញ្ចេញទឹកតំណក់សម្រាប់ដំណាំមួយដើម",
+    "Individual plant drip emitter"
+  ],
+  [
+    "ទុយោខ្នាតតូចនាំទឹកទៅក្បាលតំណក់",
+    "Drip micro-tube"
+  ],
+  [
+    "ជើងទ្រក្បាលតំណក់ជាប់នឹងដី",
+    "Ground drip emitter stake"
+  ],
+  [
+    "គម្របបិទចុងបំពង់ស្រោចស្រព",
+    "Irrigation pipe end cap"
+  ],
+  [
+    "តំណរាងអក្សរ T សម្រាប់បែងចែកបំពង់ទឹក",
+    "T-shaped pipe connector"
+  ],
+  [
+    "តំណកែងសម្រាប់បំពង់ទឹក",
+    "Pipe elbow fitting"
+  ],
+  [
+    "វ៉ាល់បិទបើកទឹកតាមខ្សែស្រោចស្រព",
+    "Drip shutoff valve"
+  ],
+  [
+    "តម្រងសំណាញ់សម្រាប់ប្រព័ន្ធស្រោចតំណក់",
+    "Mesh drip irrigation filter"
+  ],
+  [
+    "ឧបករណ៍រក្សាសម្ពាធទឹកសម្រាប់ប្រព័ន្ធស្រោចតំណក់",
+    "Drip pressure regulator"
+  ],
+  [
+    "បំពង់វាស់បរិមាណទឹកភ្លៀង",
+    "Rain gauge"
+  ],
+  [
+    "ក្បាលបាញ់ទឹករំកិលទៅមកសម្រាប់សួន",
+    "Oscillating garden sprinkler"
+  ],
+  [
+    "ធុងស្តុកទឹកភ្លៀងមានគម្រប",
+    "Covered rainwater barrel"
+  ],
+  [
+    "វ៉ាល់អណ្ដែតបិទទឹកពេលធុងពេញ",
+    "Float shutoff valve"
+  ],
+  [
+    "ធុងចំណីមាន់បែបព្យួរ",
+    "Hanging chicken feeder"
+  ],
+  [
+    "កែវផ្ដល់ទឹកមាន់បំពេញដោយស្វ័យទំនាញ",
+    "Gravity chicken drinker"
+  ],
+  [
+    "ថាសរាបដាក់ចំណីកូនមាន់",
+    "Flat chick feed tray"
+  ],
+  [
+    "រានដាក់ស្មៅស្ងួតឱ្យពពែស៊ី",
+    "Goat hay rack"
+  ],
+  [
+    "អាងទឹកផឹកសម្រាប់គោ",
+    "Cattle drinking trough"
+  ],
+  [
+    "ស្នូកចំណីសម្រាប់ជ្រូក",
+    "Pig feed trough"
+  ],
+  [
+    "ដបទឹកផឹកសម្រាប់ទ្រុងទន្សាយ",
+    "Rabbit drinking bottle"
+  ],
+  [
+    "ដួងសម្រាប់ដួសចំណីសត្វ",
+    "Animal feed scoop"
+  ],
+  [
+    "ធុងបិទជិតសម្រាប់ទុកចំណីសត្វ",
+    "Sealed animal feed bin"
+  ],
+  [
+    "ជញ្ជីងចានថ្លឹងចំណីសត្វ",
+    "Feed pan scale"
+  ],
+  [
+    "កន្ត្រកលួសសម្រាប់ប្រមូលស៊ុតមាន់",
+    "Wire egg collection basket"
+  ],
+  [
+    "ថាសមានរន្ធសម្រាប់ដាក់ស៊ុត",
+    "Perforated egg tray"
+  ],
+  [
+    "ប្រអប់សំបុកឱ្យមេមាន់ពង",
+    "Hen nesting box"
+  ],
+  [
+    "ទ្រនំសម្រាប់មាន់",
+    "Chicken perch"
+  ],
+  [
+    "របាំងរង្វង់សម្រាប់តំបន់ចិញ្ចឹមកូនមាន់",
+    "Chick brooder guard ring"
+  ],
+  [
+    "ប្រអប់ដឹកសត្វតូចមានរន្ធខ្យល់",
+    "Ventilated small animal carrier"
+  ],
+  [
+    "កម្រាលកៅស៊ូសម្រាប់ក្រោលសត្វ",
+    "Rubber livestock stall mat"
+  ],
+  [
+    "សមប្រមូលកម្រាលចំបើងក្នុងក្រោល",
+    "Bedding pitchfork"
+  ],
+  [
+    "ច្រាសដុសរោមសត្វចិញ្ចឹម",
+    "Livestock grooming brush"
+  ],
+  [
+    "សិតរោមសម្រាប់ឆ្មា",
+    "Cat grooming comb"
+  ],
+  [
+    "ប្រដាប់ចូកសម្អាតលាមកក្នុងទ្រុង",
+    "Kennel waste scoop"
+  ],
+  [
+    "ច្រាសដុសសម្អាតអាងទឹកសត្វ",
+    "Animal trough scrub brush"
+  ],
+  [
+    "ឧបករណ៍វាស់ pH ទឹកឌីជីថល",
+    "Digital water pH meter"
+  ],
+  [
+    "ស្ទីគ័រស្អិតពណ៌លឿងចាប់សត្វល្អិត",
+    "Yellow sticky insect trap"
+  ],
+  [
+    "អេប៉ុងដាំបន្លែលើទឹក",
+    "Hydroponic growing sponge"
+  ],
+  [
+    "ទុយោស្រោចទឹកសួន 15 ម៉ែត្រ",
+    "15 m garden hose"
+  ],
+  [
+    "ជីសារាយសមុទ្រសម្រាប់ដំណាំ 500 mL",
+    "Seaweed fertilizer, 500 mL"
+  ],
+  [
+    "ជីទឹកអ៊ីមុលស្យុងត្រីសម្រាប់ដំណាំ 500 mL",
+    "Fish emulsion fertilizer, 500 mL"
+  ],
+  [
+    "កូនគោ Brahman",
+    "Brahman calf"
+  ],
+  [
+    "កូនក្របី",
+    "Buffalo calf"
+  ],
+  [
+    "កូនគោពូជសាច់",
+    "Beef cattle calf"
+  ],
+  [
+    "កូនមាន់ពូជសាច់",
+    "Broiler chick"
+  ],
+  [
+    "កូនទាកាប៉ាពូជសាច់",
+    "Muscovy duckling (meat breed)"
+  ],
+  [
+    "កូនពពែពូជសាច់",
+    "Meat goat kid"
+  ],
+  [
+    "កូនជ្រូកពូជសាច់",
+    "Meat piglet"
+  ],
+  [
+    "កូនបង្កងទឹកសាប",
+    "Freshwater prawn juvenile"
+  ],
+  [
+    "កូនបង្គាពូជ",
+    "Shrimp seed stock"
+  ],
+  [
+    "គ្រាប់ពូជប៉េងប៉ោះ",
+    "Tomato seeds"
+  ],
+  [
+    "ជីអ៊ុយរ៉េ Urea 46-0-0 គុណភាពខ្ពស់",
+    "High-quality urea fertilizer 46-0-0"
+  ],
+  [
+    "ជីធម្មជាតិកំប៉ុស្តជីវសរីរាង្គ Organic Compost",
+    "Organic compost fertilizer"
+  ],
+  [
+    "ជី NPK 15-15-15 ផ្កាយបី",
+    "Three Stars NPK fertilizer 15-15-15"
+  ],
+  [
+    "ជីទឹកបំប៉នឫស និងស្លឹក Bio-Roots Gold",
+    "Bio-Roots Gold liquid root and foliar nutrient"
+  ],
+  [
+    "កូនមាន់ស្រែបង្កាត់ពូជ អាយុ ២១ ថ្ងៃ (ចាក់វ៉ាក់សាំងរួច)",
+    "Crossbred local chicks, 21 days old (vaccinated)"
+  ],
+  [
+    "កូនទាកាប៉ាពូជធំធាត់លឿន (អាយុ ១៥ ថ្ងៃ)",
+    "Fast-growing Muscovy ducklings (15 days old)"
+  ],
+  [
+    "ពូជជ្រូកកាត់សាច់ Duroc-Cambodia (ទម្ងន់ ១០-១២ គីឡូ)",
+    "Duroc-Cambodia meat crossbred pig (10–12 kg)"
+  ],
+  [
+    "ថ្នាំកម្ចាត់ដង្កូវ និងទ្រីបជីវសាស្ត្រ Bio-Neem Extra",
+    "Bio-Neem Extra biological insecticide for caterpillars and thrips"
+  ],
+  [
+    "ថ្នាំការពារ និងព្យាបាលផ្សិតដំណាំ Mancozeb 80% WP",
+    "Mancozeb 80% WP crop fungicide"
+  ],
+  [
+    "ថ្នាំកម្ចាត់ខ្យងស៊ីសំណាបស្រូវ Snail-Kill 70WP",
+    "Snail-Kill 70WP rice seedling snail control"
+  ],
+  [
+    "គ្រាប់ពូជស្រូវផ្ការំដួលសុទ្ធ Phka Rumduol Seed",
+    "Pure Phka Rumduol rice seed"
+  ],
+  [
+    "គ្រាប់ពូជពោតដំណើបផ្អែម F1 Sweet Corn",
+    "F1 sweet waxy corn seeds"
+  ],
+  [
+    "គ្រាប់ពូជម្ទេសដៃនាង និងម្ទេសអាចម៍សត្វ F1",
+    "F1 finger chili and bird's-eye chili seeds"
+  ],
+  [
+    "ម៉ាស៊ីនបូមទឹកប្រភេទ 12W",
+    "12 W water pump"
+  ],
+  [
+    "ភីហ្សា Margherita",
+    "Margherita Pizza"
+  ],
+  [
+    "ប៊ឺហ្គឺឈីសពីរជាន់",
+    "Double Cheese Burger"
+  ],
+  [
+    "បាយឆាគ្រឿងសមុទ្រ",
+    "Seafood Fried Rice"
+  ],
+  [
+    "កូកាកូឡា",
+    "Coca Cola"
+  ],
+  [
+    "ភីហ្សាមាន់ BBQ",
+    "BBQ Chicken Pizza"
+  ],
+  [
+    "ប៊ឺហ្គឺត្រី",
+    "Fish Burger"
+  ],
+  [
+    "បាយឡុកឡាក់សាច់គោ",
+    "Beef Lok Lak Rice"
+  ],
+  [
+    "ទឹកក្រឡុកស្វាយ",
+    "Mango Smoothie"
+  ],
+  [
+    "ភីហ្សាបន្លែ",
+    "Vegetable Pizza"
+  ],
+  [
+    "ប៊ឺហ្គឺមាន់ហឹរ",
+    "Spicy Chicken Burger"
+  ],
+  [
+    "ផាត់ថៃ",
+    "Pad Thai"
+  ],
+  [
+    "ប៊ឺហ្គឺសាច់គោបែបបុរាណ",
+    "Classic Beef Burger"
+  ],
+  [
+    "តែទឹកដោះគោ",
+    "Milk Tea"
+  ],
+  [
+    "ភីហ្សាសាច់ចម្រុះ",
+    "Meat Lovers Pizza"
+  ],
+  [
+    "ប៊ឺហ្គឺបេកុន",
+    "Bacon Burger"
+  ],
+  [
+    "បាយមាន់តេរីយ៉ាគី",
+    "Teriyaki Chicken Bowl"
+  ],
+  [
+    "ទឹករ៉ែ",
+    "Mineral Water"
+  ],
+  [
+    "ភីហ្សាផ្សិត",
+    "Mushroom Pizza"
+  ],
+  [
+    "ប៊ឺហ្គឺបន្លែ",
+    "Veggie Burger"
+  ],
+  [
+    "មីតុងយ៉ាំ",
+    "Tom Yum Noodle"
+  ],
+  [
+    "សូដាផាសិន",
+    "Passion Soda"
+  ],
+  [
+    "ភីហ្សាឈីសបួនមុខ",
+    "Four Cheese Pizza"
+  ],
+  [
+    "មីសាច់គោហឹរ",
+    "Spicy Beef Noodle"
+  ],
+  [
+    "ទឹកក្រឡុកប័រ",
+    "Avocado Shake"
+  ],
+  [
+    "ទឹកក្រូចច្របាច់ស្រស់",
+    "Fresh Orange Juice"
+  ],
+  [
+    "ភីហ្សា Pepperoni",
+    "Pepperoni Pizza"
+  ],
+  [
+    "ប៊ឺហ្គឺមាន់",
+    "Chicken Burger"
+  ],
+  [
+    "បាយមាន់",
+    "Chicken Rice Bowl"
+  ],
+  [
+    "តែក្រូចឆ្មារត្រជាក់",
+    "Iced Lemon Tea"
+  ],
+  [
+    "ភីហ្សាហាវ៉ៃ",
+    "Hawaiian Pizza"
+  ]
+];
+    PAIRS.push(...[["ប្រូម៉ូសិនអាហារឆ្ងាញ់ៗ ដឹកជូនដល់កន្លែង","Delicious food promotions, delivered to your door"],["កម្ម៉ង់ម្ហូប និងភេសជ្ជៈស្រស់ៗ ក្តៅៗ ដឹកជញ្ជូនរហ័សទាន់ចិត្ត","Order fresh food and drinks with fast, reliable delivery"],["កម្ម៉ង់ឥឡូវនេះ","Order now"],["K&C Store - ដៃគូកសិករខ្មែរ (ពូជ & ជីគុណភាពខ្ពស់)","K&C Store - Cambodian farmers' partner (quality seeds & fertilizers)"],["ផ្គត់ផ្គង់ជី ថ្នាំ ពូជដំណាំ និងពូជសត្វស្តង់ដារ រួមជាមួយមេរៀនកសិកម្ម","Quality fertilizers, crop care, seeds and livestock, plus farming lessons"],["មើលបច្ចេកទេស","View techniques"],["រូបយោង","Reference photo"],["រូបគំនូរយោង","Reference illustration"],["មិនមែនរូបទំនិញពិត","Not an actual product photo"]]);
     const tidy = (value) => String(value ?? "").replace(/\s+/g, " ").trim();
     const toEnglish = new Map(), toKhmer = new Map();
     for (const [km, en] of PAIRS) {
         toEnglish.set(tidy(km), en);
         if (!toKhmer.has(tidy(en))) toKhmer.set(tidy(en), km);
     }
-    const unitPairs = {"គ្រឿង":"units","ក្បាល":"heads","ដើម":"plants","កញ្ចប់":"packs","ដុំ":"pieces","គីឡូ":"kg","ដប":"bottles","ថង់":"bags","ម៉ែត្រ":"m"};
-    const unitReverse = Object.fromEntries(Object.entries(unitPairs).map(([k,v]) => [v,k]));
+    const productToEnglish = new Map(), productToKhmer = new Map();
+    for (const [km, en] of PRODUCT_PAIRS) {
+        productToEnglish.set(tidy(km), en);
+        if (!productToKhmer.has(tidy(en))) productToKhmer.set(tidy(en), km);
+    }
+    function productName(value, lang) {
+        const original = String(value ?? "");
+        return (lang === "en" ? productToEnglish : productToKhmer).get(tidy(original)) ?? original;
+    }
+    const unitPairs = {"គ្រឿង":"units","ក្បាល":"heads","ដើម":"plants","កញ្ចប់":"packs","ដុំ":"pieces","គីឡូ":"kg","ដប":"bottles","ថង់":"bags","ម៉ែត្រ":"m","ចាន":"plates","កែវ":"cups","ប្រអប់":"boxes","បាវ":"sacks","លីត្រ":"liters","animal":"heads","plant":"plants","item":"items","pack":"packs","meter":"m","bottle":"bottles","set":"sets"};
+    const unitReverse = {"units":"គ្រឿង","heads":"ក្បាល","plants":"ដើម","packs":"កញ្ចប់","pieces":"ដុំ","kg":"គីឡូ","bottles":"ដប","bags":"ថង់","m":"ម៉ែត្រ","plates":"ចាន","cups":"កែវ","boxes":"ប្រអប់","sacks":"បាវ","liters":"លីត្រ","sets":"ឈុត","animal":"ក្បាល","plant":"ដើម","item":"គ្រឿង","pack":"កញ្ចប់","meter":"ម៉ែត្រ","bottle":"ដប","set":"ឈុត"};
     function translateText(value, lang) {
         const raw = String(value ?? "");
         const key = tidy(raw);
         if (!key) return raw;
-        let result = (lang === "en" ? toEnglish : toKhmer).get(key);
+        let result = (lang === "en" ? productToEnglish : productToKhmer).get(key) ?? (lang === "en" ? toEnglish : toKhmer).get(key);
         if (result === undefined && lang === "en") {
             let m = key.match(/^ស្តុក[៖:]\s*([\d,.]+)\s*(.*)$/);
             if (m) result = "Stock: " + m[1] + (m[2] ? " " + (unitPairs[m[2]] || m[2]) : "");
@@ -1419,11 +3043,11 @@
             if (m) result = "Products " + m[1] + " · Orderable " + m[2] + " · Out of stock " + m[3] + " · Not yet for sale " + m[4];
             m = key.match(/^(\d+)\s*មុខ$/); if (m) result = m[1] + " items";
             m = key.match(/^កន្ត្រក\s*(\d+)$/); if (m) result = "Cart " + m[1];
-            m = key.match(/^បន្ថែមទៅកន្ត្រក\s+(.+)$/); if (m) result = "Add to cart: " + m[1];
-            m = key.match(/^មើលព័ត៌មានលម្អិត\s+(.+)$/); if (m) result = "View details: " + m[1];
+            m = key.match(/^បន្ថែមទៅកន្ត្រក\s+(.+)$/); if (m) result = "Add to cart: " + productName(m[1], "en");
+            m = key.match(/^មើលព័ត៌មានលម្អិត\s+(.+)$/); if (m) result = "View details: " + productName(m[1], "en");
         }
         if (result === undefined && lang === "km") {
-            let m = key.match(/^Stock:\s*([\d,.]+)\s*(.*)$/i);
+            let m = key.match(/^(?:Stock:|ស្តុក[៖:])\s*([\d,.]+)\s*(.*)$/i);
             if (m) result = "ស្តុក៖ " + m[1] + (m[2] ? " " + (unitReverse[m[2]] || m[2]) : "");
             m = key.match(/^(\d+)\s+items?$/i); if (m) result = m[1] + " មុខ";
             m = key.match(/^Cart\s*(\d+)$/); if (m) result = "កន្ត្រក " + m[1];
@@ -1436,8 +3060,8 @@
     let language = "km";
     try { language = global.localStorage.getItem(STORAGE_KEY) === "en" ? "en" : "km"; } catch (_) {}
     const textCache = new WeakMap(), attrCache = new WeakMap();
-    const SKIP_TEXT = "script,style,noscript,svg,code,pre,textarea,[contenteditable=true],#accountName,#accountEmail,#detailPageTitle,#fdBreadcrumbName,#fdSubtitle,.product-card h3,.product-search-name,[data-kc-lang-badge],[data-kc-language-toggle],#languageSection label";
-    const SKIP_ATTR = "script,style,svg,[contenteditable=true],[data-kc-language-toggle],[data-kc-lang-badge],.product-card h3,.product-search-name,#detailPageTitle,#fdBreadcrumbName,#fdSubtitle";
+    const SKIP_TEXT = "script,style,noscript,svg,code,pre,textarea,[contenteditable=true],#accountName,#accountEmail,#fdSubtitle,[data-kc-lang-badge],[data-kc-language-toggle],#languageSection label";
+    const SKIP_ATTR = "script,style,svg,[contenteditable=true],[data-kc-language-toggle],[data-kc-lang-badge],#fdSubtitle";
     function ignoredText(node) {
         const parent = node.parentElement;
         if (!parent || parent.closest(SKIP_TEXT)) return true;
@@ -1508,7 +3132,7 @@
         if (!originalTitle) originalTitle = document.title;
         document.title = translateText(originalTitle, language);
     }
-    global.KCStoreLanguage = { translateText, getLanguage: () => language, setLanguage: applyLanguage };
+    global.KCStoreLanguage = { translateText, productName, getLanguage: () => language, setLanguage: applyLanguage };
     function initialize() {
         applyLanguage(language, false);
         document.addEventListener("change", (event) => {

@@ -17,7 +17,7 @@
     }
     function scoreProduct(product, query) {
         const normalized = normalize(query);
-        return Math.min(...[product.name, product.name_en, product.english_name]
+        return Math.min(...[product.name, product.name_en, product.english_name, global.KCStoreLanguage?.productName(product.name, "en"), global.KCStoreLanguage?.productName(product.name, "km")]
             .map((name) => nameScore(name, normalized)));
     }
     function suggest(products, query, limit = 8) {

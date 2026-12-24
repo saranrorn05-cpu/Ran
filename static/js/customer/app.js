@@ -1680,7 +1680,7 @@ function renderFoods() {
         const foodLoc = String(food.location || "ភ្នំពេញ");
         const matchesLocation = !state.selectedLocation || state.selectedLocation === "all" ||
             foodLoc.toLowerCase().includes(state.selectedLocation.toLowerCase());
-        const haystack = `${food.name} ${food.description || ""} ${food.category_name || ""} ${foodLoc}`.toLowerCase();
+        const haystack = `${food.name} ${window.KCStoreLanguage?.productName(food.name,"en") || ""} ${window.KCStoreLanguage?.productName(food.name,"km") || ""} ${food.description || ""} ${food.category_name || ""} ${foodLoc}`.toLowerCase();
         return matchesCategory && matchesSpeed && matchesLocation && offerMatches(food) && haystack.includes(needle);
     });
 
