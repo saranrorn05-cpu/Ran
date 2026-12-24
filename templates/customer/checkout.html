@@ -327,6 +327,11 @@
         .checkout-page-body textarea, .checkout-page-body select {
             font-family: system-ui, -apple-system, "Noto Sans Khmer", "Khmer OS System", sans-serif !important;
         }
+        .checkout-page-body .checkout-page-shell :is(h2,h3,p,span,strong,small,label,legend,summary,button,input,textarea,select,a) {
+            font-family: system-ui, -apple-system, "Noto Sans Khmer", "Khmer OS System", sans-serif !important;
+        }
+        .checkout-page-body .summary-lines > [hidden] {display:none !important;}
+        .checkout-page-body .payment-option:has(input:disabled) > span {opacity:.65;cursor:not-allowed;}
         .checkout-page-body .checkout-page-shell {background:transparent;border:0;box-shadow:none; padding:0;}
         .checkout-page-body .checkout-step-panel,.checkout-page-body .checkout-panel {border-radius:16px;box-shadow:0 3px 16px #0f172a08;}
         .checkout-page-body .checkout-steps {background:#fff;border:1px solid #e2e8f0;box-shadow:none;}
