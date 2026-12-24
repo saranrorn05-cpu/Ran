@@ -589,7 +589,7 @@ document.querySelector("#cancelOrderBtn")?.addEventListener("click", cancelCurre
 
 // A single, verified Khmer recording. Never fall back to unrelated or truncated speech.
 const KHMER_ORDER_CONFIRMATION_TEXT = "សូមអរគុណ ការបញ្ជាទិញរបស់លោកអ្នកទទួលបានជោគជ័យហើយ។ សូមអរគុណសម្រាប់ការគាំទ្រ K&C Store។";
-const KHMER_ORDER_CONFIRMATION_AUDIO = "/static/audio/order-success-km-exact-v2.mp3";
+const KHMER_ORDER_CONFIRMATION_AUDIO = "/static/audio/order-success-km-brand-v3.mp3";
 let confirmationAudio = null;
 let confirmationClipAvailable = false;
 let confirmationClipChecked = false;
