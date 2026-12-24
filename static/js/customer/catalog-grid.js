@@ -41,7 +41,7 @@
         const showPreviews = (!state.selectedLocation || state.selectedLocation === "all") &&
             state.selectedSpeed === "all" && (!state.selectedOffer || state.selectedOffer === "all");
         const remaining = showPreviews ? previews.filter(row =>
-            (filter === "all" || filter === row.group || filter === row.category) &&
+            (filter === row.group || matchesUnifiedCategory({category_id: row.category}, filter)) &&
             `${row.name} ${window.KCStoreLanguage?.productName(row.name,"en") || ""} ${window.KCStoreLanguage?.productName(row.name,"km") || ""} ${row.subgroup}`.toLowerCase().includes(needle)) : [];
         const cards = current.map(row=>[row,false]).concat(remaining.map(row=>[row,true]));
         const orderable = current.filter(row => Number(row.stock) > 0).length;

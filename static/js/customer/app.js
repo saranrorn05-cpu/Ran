@@ -1488,6 +1488,8 @@ const UNIFIED_FILTER_PILLS = [
     { id: "agri_fert_pest", label: "ជី & ថ្នាំកសិកម្ម", icon: "fa-seedling", emoji: "🌱" },
     { id: "agri_seed", label: "គ្រាប់ពូជដំណាំ", icon: "fa-wheat-awn", emoji: "🌾" },
     { id: "agri_live", label: "ពូជសត្វចិញ្ចឹម", icon: "fa-paw", emoji: "🐥" },
+    { id: "agri_plants", label: "កូនឈើ និងផ្កា", icon: "fa-seedling", emoji: "🌱" },
+    { id: "agri_supplies", label: "ឧបករណ៍កសិកម្ម", icon: "fa-tools", emoji: "🛠️" },
     { id: "guides", label: "មេរៀន & ការថែទាំ", icon: "fa-book-open", emoji: "📚" },
 ];
 
@@ -1589,30 +1591,24 @@ function productsPerPage() {
     return Math.max(8, productGridColumns() * 4);
 }
 
+// Use actual catalog categories, never words inside the product title.
+const STORE_CATEGORY_GROUPS = {
+    cat1: "food_drinks", cat2: "food_drinks", cat3: "food_drinks", cat4: "food_drinks",
+    cat_live: "agri_live", cat_aqua: "agri_live",
+    cat_fert: "agri_fert_pest", cat_pest: "agri_fert_pest",
+    cat_seed: "agri_seed",
+    cat_plants: "agri_plants", "86286f221f9143eaae386a8038d5e6d6": "agri_plants",
+    cat_supplies: "agri_supplies", "5dd4673bc37b442e896650830963f88c": "agri_supplies",
+};
+
 function matchesUnifiedCategory(food, categoryKey) {
     if (!categoryKey || categoryKey === "all") return true;
-    const catId = String(food.category_id || "").toLowerCase();
-    const catName = String(food.category_name || "").toLowerCase();
-    const name = String(food.name || "").toLowerCase();
-
-    if (categoryKey === "food_drinks") {
-        return ["cat1", "cat2", "cat3", "cat4"].includes(catId) ||
-            /pizza|burger|asian|drink|bowl|ភីហ្សា|ប៊ឺហ្គឺ|បាយ|មី|ភេសជ្ជៈ|ម្ហូប|កាហ្វេ|តែ/i.test(catName + " " + name);
+    const catId = String(food.category_id || "").trim().toLowerCase();
+    const group = STORE_CATEGORY_GROUPS[catId];
+    if (categoryKey === "agri_agriculture") {
+        return ["agri_plants", "agri_live", "agri_supplies"].includes(group);
     }
-    if (categoryKey === "agri_live") {
-        return ["cat_live", "cat_aqua"].includes(catId) ||
-            (catId !== "cat_seed" && /live|សត្វ|មាន់|ទា|ជ្រូក|ត្រី|គោ|ក្របី|ពពែ|បង្គា|បង្កង/i.test(catName + " " + name)) ||
-            /កូនសត្វ/i.test(catName + " " + name);
-    }
-    if (categoryKey === "agri_fert_pest") {
-        return ["cat_fert", "cat_pest"].includes(catId) ||
-            /fert|pest|ជី|ថ្នាំ|urea|npk|compost|ជីសរីរាង្គ|ថ្នាំសម្លាប់/i.test(catName + " " + name);
-    }
-    if (categoryKey === "agri_seed") {
-        return catId === "cat_seed" ||
-            /seed|គ្រាប់ពូជ|ពូជដំណាំ/i.test(catName + " " + name);
-    }
-    return catId === categoryKey;
+    return group === categoryKey || catId === categoryKey;
 }
 
 function pageNumbers(current, total) {
@@ -1842,7 +1838,7 @@ function foodCardTemplate(food) {
     const sample = String(food.id || "").startsWith("demo_agri_");
     const repeatCount = Number(food.repeat_order_count || 0);
     const location = food.location || "ភ្នំពេញ";
-    const isAgri = String(food.category_id || "").includes("agri") || (food.category_name && (food.category_name.includes("ជី") || food.category_name.includes("ពូជ") || food.category_name.includes("កសិ")));
+    const isAgri = String(STORE_CATEGORY_GROUPS[String(food.category_id || "").toLowerCase()] || "").startsWith("agri_");
     const catEmoji = isAgri ? "🌾" : "🍽️";
     const catName = escapeHtml(food.category_name || (isAgri ? "កសិកម្ម" : "ម្ហូប"));
 
