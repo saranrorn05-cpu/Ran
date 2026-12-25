@@ -1,6 +1,6 @@
-# Ran — Online Food Ordering & Delivery System
+# K&C Store — Agriculture, Food & Delivery Marketplace
 
-Professional online food ordering, delivery, and restaurant management system built with FastAPI, MySQL, HTML/CSS, and vanilla JavaScript.
+Online marketplace for agricultural supplies, seeds, livestock, food and drinks, with delivery and store management. Built with FastAPI, MySQL, HTML/CSS, and JavaScript.
 
 This repository includes customer ordering, admin management, restaurant menu/order handling, delivery workflow, reviews, reporting, Telegram notifications, email delivery status, wallet/loyalty points, promo codes, banner management, and Bakong/QR payment flow.
 
@@ -51,19 +51,11 @@ docker compose up -d --build
 | Delivery dashboard | [Open delivery orders](http://127.0.0.1:8001/delivery/orders) |
 | API documentation | [Swagger UI](http://127.0.0.1:8001/docs) |
 
-## Demo Accounts
+## Account access
 
-After seeding a fresh database, use these local demo accounts:
-
-| Role | Email | Password |
-| --- | --- | --- |
-| Admin | `admin@example.com` | `admin123` |
-| Staff | `staff@example.com` | `staff123` |
-| Restaurant | `restaurant@example.com` | `restaurant123` |
-| Customer | `customer@example.com` | `customer123` |
-| Delivery | `delivery@example.com` | `delivery123` |
-
-> Demo credentials are for local testing only. Do not use them in production.
+- Customers register or sign in through the storefront.
+- Admin and staff use their individually authorized accounts.
+- Local test credentials are not published here. Never share real passwords or API keys in this repository.
 
 ## Main Features
 
@@ -71,7 +63,7 @@ After seeding a fresh database, use these local demo accounts:
 - Admin dashboard for food, categories, orders, delivery failures, users, staff activity, reviews, reports, promo codes, and homepage banners.
 - Restaurant and delivery dashboards with role-based workflow screens.
 - Order lifecycle with stock deduction, cancellation policy, delivery failure handling, notifications, and audit history.
-- Payments through Bakong KHQR, Pay on Delivery QR, wallet balance, and loyalty points.
+- Checkout and wallet/loyalty points. Automated Bakong KHQR and ABA PayWay require valid provider credentials before live processing.
 - Marketing tools including promo codes/coupons, free delivery pass, and homepage banner/slider management.
 - Realtime WebSocket notifications with Khmer audio prompts for customers, restaurants, and delivery staff.
 
