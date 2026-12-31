@@ -304,3 +304,18 @@ CREATE TABLE IF NOT EXISTS order_payments (
       amount DECIMAL(18,2), metadata JSON NOT NULL,
       FOREIGN KEY (order_id) REFERENCES orders (_id) ON DELETE CASCADE
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `wallet_topups` (
+  `_id` VARCHAR(96) COLLATE utf8mb4_bin NOT NULL PRIMARY KEY,
+  `user_id` VARCHAR(96) COLLATE utf8mb4_bin NULL,
+  `transaction_id` VARCHAR(255) NULL,
+  `merchant_id` VARCHAR(255) NULL,
+  `amount_cents` BIGINT NULL,
+  `currency` VARCHAR(255) NULL,
+  `status` VARCHAR(255) NULL,
+  `created_at` VARCHAR(40) NULL,
+  `extra` JSON NOT NULL,
+  `present` JSON NOT NULL,
+  UNIQUE KEY `uq_wallet_topups_0` (`transaction_id`),
+  KEY `ix_wallet_topups_0` (`user_id`,`status`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
