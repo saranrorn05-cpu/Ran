@@ -269,7 +269,11 @@ async function api(path, options = {}) {
         throw new Error("Your session expired. Please log in again.");
     }
     if (!response.ok || data.success === false) {
-        throw new Error(data.error || data.detail || "Request failed");
+        const detail = data.detail;
+        const error = new Error(data.error || (typeof detail === "string" ? detail : detail?.message) || "Request failed");
+        error.status = response.status;
+        error.detail = detail;
+        throw error;
     }
     return data;
 }
@@ -2705,6 +2709,24 @@ function startBakongPolling(orderId) {
     );
 }
 
+function showPendingPayWayOrder(error) {
+    if (error.status !== 409 || error.detail?.code !== "PAYWAY_PENDING_ORDER") return false;
+    const panel = document.querySelector("#pendingPayWayNotice");
+    const link = document.querySelector("#resumePayWayOrder");
+    const message = document.querySelector("#pendingPayWayMessage");
+    if (!panel || !link || !message || !error.detail.order_id) return false;
+    const english = localStorage.getItem("kc_store_language") === "en";
+    message.textContent = english
+        ? "An earlier order is awaiting payment. Review its items and amount before paying. Your current cart is saved."
+        : "បងមានការបញ្ជាទិញមុនមិនទាន់បង់ប្រាក់។ សូមពិនិត្យទំនិញ និងចំនួនទឹកប្រាក់ចាស់មុនបង់។ កន្ត្រកថ្មីនៅដដែល។";
+    link.textContent = english ? "Review and pay existing order" : "មើល និងបង់ប្រាក់ការបញ្ជាទិញមុន";
+    link.href = "/payment-success.html?order_id=" + encodeURIComponent(error.detail.order_id);
+    panel.hidden = false;
+    panel.scrollIntoView?.({behavior: "smooth", block: "center"});
+    link.focus?.({preventScroll: true});
+    return true;
+}
+
 async function placeOrder() {
     if (!state.cart.length) {
         toast("Add food to cart before checkout");
@@ -2753,7 +2775,7 @@ async function placeOrder() {
         await loadOrders();
         openPaymentSuccess(data.order);
     } catch (error) {
-        toast(error.message);
+        if (!showPendingPayWayOrder(error)) toast(error.message);
     }
 }
 

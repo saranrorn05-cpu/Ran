@@ -45,7 +45,14 @@ def test_manual_payway_order_lifecycle(mongo_db, monkeypatch):
     assert order["payment"]["payment_url"] == URL
     assert "bakong_qr" not in order["payment"]
     assert mongo_db.foods.find_one({"_id":"food1"})["stock"] == 6
-    assert c.post("/api/orders",headers=buyer,json=data).status_code == 409
+    duplicate = c.post("/api/orders",headers=buyer,json=data)
+    assert duplicate.status_code == 409
+    assert duplicate.json()["detail"]["code"] == "PAYWAY_PENDING_ORDER"
+    assert duplicate.json()["detail"]["order_id"] == oid
+    assert c.post("/api/orders",headers={"Authorization":"other"},json=data).status_code == 403
+    # A changed, unavailable cart must not prevent resuming the earlier order.
+    changed = data | {"items":[{"food_id":"missing","qty":1}]}
+    assert c.post("/api/orders",headers=buyer,json=changed).json()["detail"]["order_id"] == oid
     assert mongo_db.foods.find_one({"_id":"food1"})["stock"] == 6
     assert not calls
     assert c.get(base).status_code == 401

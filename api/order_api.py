@@ -1301,6 +1301,18 @@ def create_order_transaction_body(
 ) -> dict[str, Any]:
     db = get_db()
 
+    # Resume the authenticated customer's existing order before validating a new cart.
+    if str(payload.payment_method or "").strip().casefold() == MANUAL_PAYWAY_METHOD.casefold() and payload.user_id:
+        pending = db.orders.find_one({"user_id": payload.user_id, "payment_method": MANUAL_PAYWAY_METHOD,
+                                      "status": "Pending", "payment_status": "Pending"})
+        if pending:
+            raise HTTPException(409, detail={
+                "code": "PAYWAY_PENDING_ORDER",
+                "message": "You already have an unpaid PayWay order.",
+                "order_id": str(pending["_id"]),
+                "order_code": str(pending.get("order_code") or ""),
+            })
+
     if not payload.items:
         raise HTTPException(
             status_code=400,
@@ -1412,9 +1424,6 @@ def create_order_transaction_body(
             raise HTTPException(400, "Log in to pay by ABA PayWay Link.")
         if final_total <= 0:
             raise HTTPException(400, "Choose another payment method for a zero-total order.")
-        if db.orders.find_one({"user_id": payload.user_id, "payment_method": MANUAL_PAYWAY_METHOD,
-                               "status": "Pending", "payment_status": "Pending"}):
-            raise HTTPException(409, "You already have a pending PayWay order. Open History to pay or contact the store before creating another.")
     payment_status = payload.payment_status
     pay_on_delivery_qr = is_pay_on_delivery_qr(payload.payment_method, normalized_order_type)
 

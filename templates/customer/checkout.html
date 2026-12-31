@@ -771,6 +771,11 @@
                                         <small>ទិញម្តងបាន +5 points, 100 points = $1</small></span><i class="checkout-payment-check" aria-hidden="true"></i></span>
                                 </label>
                             </fieldset>
+                            <div id="pendingPayWayNotice" role="status" hidden style="border:1px solid #b9c8fb;border-radius:14px;background:#f5f7ff;color:#172554;padding:14px;margin:12px 0;">
+                                <strong>ABA PayWay · Pending</strong>
+                                <p id="pendingPayWayMessage" style="margin:8px 0 12px;"></p>
+                                <a id="resumePayWayOrder" class="buy-now-btn" style="display:block;text-align:center;text-decoration:none;" href="/history.html">មើល និងបង់ប្រាក់ការបញ្ជាទិញមុន</a>
+                            </div>
                             <div id="khqrCheckoutNotice" role="status" class="coupon-status" hidden></div>
                             <small id="deliveryFailurePolicyStatus" class="coupon-status" hidden></small>
                             <input type="hidden" name="payment_method" id="checkoutPaymentMethod" value="Pay on Delivery QR">
@@ -878,7 +883,7 @@
 </dialog>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <script src="/static/js/customer/catalog-images.js?v=photo-review-2"></script>
-    <script src="/static/js/customer/app.js?v=payway-manual-2"></script>
+    <script src="/static/js/customer/app.js?v=payway-resume-1"></script>
     <script src="/static/js/customer/delivery-arrival-alert.js?v=arrival-tip-1"></script>
     <script src="/static/js/customer/store-language.js?v=checkout-mobile-3" defer></script>
     <script>
