@@ -1495,15 +1495,19 @@ const UNIFIED_FILTER_PILLS = [
     { id: "guides", label: "មេរៀន & ការថែទាំ", icon: "fa-book-open", emoji: "📚" },
 ];
 
-async function loadMenu() {
+function fetchMenuData() {
     const currentUserId = state.user?.id || state.user?._id || state.user?.user_id || "";
     const foodEndpoint = currentUserId ? `/foods?user_id=${encodeURIComponent(currentUserId)}` : "/foods";
-    const [categories, foods, banners, guidesRes] = await Promise.allSettled([
+    return Promise.allSettled([
         api("/categories"),
         api(foodEndpoint),
         api("/banners/public"),
         api("/guides"),
     ]);
+}
+
+async function loadMenu(prefetchedData = null) {
+    const [categories, foods, banners, guidesRes] = await (prefetchedData || fetchMenuData());
     state.catalogError = categories.status === "rejected" || foods.status === "rejected";
     state.categories = categories.value?.categories || [];
     state.foods = foods.value?.foods || [];
@@ -1646,6 +1650,13 @@ function renderFoods() {
     const needle = state.search.toLowerCase().trim();
     const grid = document.querySelector("#foodGrid");
     if (!grid) return;
+
+    // An empty array before the first API response is not an empty catalog.
+    if (!state.catalogLoaded) {
+        grid.innerHTML = `<div class="empty" role="status" aria-live="polite" style="grid-column: 1/-1; padding: 24px;"><i class="fas fa-spinner fa-spin" aria-hidden="true"></i><p>កំពុងទាញយកទំនិញ សូមរង់ចាំបន្តិច... / Loading products...</p></div>`;
+        renderPagination("#foodPagination", 1, 1);
+        return;
+    }
 
     if (state.catalogError && state.selectedCategory !== "guides") {
         grid.innerHTML = `<div class="empty" style="grid-column: 1/-1; padding: 24px;"><i class="fas fa-circle-exclamation" aria-hidden="true"></i><p>មិនអាចទាញយកទិន្នន័យផលិតផលបានទេ។ សូមពិនិត្យ Server ឬ Database។</p><button type="button" class="ghost-btn" id="retryCatalogBtn">ព្យាយាមម្ដងទៀត</button></div>`;
@@ -3448,6 +3459,9 @@ async function init() {
     setupHomepageInitialLoader();
     if (window.location.pathname.startsWith("/login")) handleGoogleLogin();
     accountLabel();
+    // Start public catalog reads while customer settings/cart are loading.
+    // Apply results only after the existing customer initialization finishes.
+    const initialMenuData = views.menu && window.location.hash !== "#cart" ? fetchMenuData() : null;
     await loadCustomerStorage();
     await loadPublicSettings();
     await loadWallet();
@@ -3488,7 +3502,7 @@ async function init() {
                 window.location.replace("/checkout.html");
                 return;
             }
-            await loadMenu();
+            await loadMenu(initialMenuData);
             await loadOrders();
             const requestedView = new URLSearchParams(window.location.search).get("view");
             if (views[requestedView]) showView(requestedView);

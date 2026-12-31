@@ -393,14 +393,15 @@ def list_foods(
         ]
 
     rows = list(db.foods.find(query).sort("created_at", DESCENDING))
-    # Reuse category lookups within this request; the catalog often has hundreds
-    # of foods but only a handful of categories.
-    category_names: dict[Any, str] = {}
+    # Fetch categories in one read rather than opening one database connection
+    # per category. This keeps public catalog loading fast over remote MySQL.
+    category_ids = list({row["category_id"] for row in rows if row.get("category_id")})
+    category_names = {
+        category["_id"]: category["name"]
+        for category in db.categories.find({"_id": {"$in": category_ids}})
+    } if category_ids else {}
     for row in rows:
         category_id_for_row = row.get("category_id")
-        if category_id_for_row and category_id_for_row not in category_names:
-            category = db.categories.find_one({"_id": category_id_for_row})
-            category_names[category_id_for_row] = category["name"] if category else ""
         row["category_name"] = category_names.get(category_id_for_row, "")
         _food_with_default_options(row)
         _show_cashew_reference(row)

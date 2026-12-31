@@ -9,7 +9,7 @@
     count.setAttribute("aria-live", "polite");
     grid.before(count);
     renderFoods = function renderStoreCatalog() {
-        if (state.catalogError || state.selectedCategory === "guides") {
+        if (!state.catalogLoaded || state.catalogError || state.selectedCategory === "guides") {
             count.textContent = "";
             return original();
         }
