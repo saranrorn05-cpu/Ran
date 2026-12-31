@@ -40,11 +40,13 @@ from models.order import (
     OrderCreate,
     OrderStatusUpdate,
     PaymentStatusUpdate,
+    ManualPayWayConfirm, ManualPayWayCancel,
 )
 from api.settings_api import (
     app_setting_float,
     app_setting_int,
 )
+from utils.payway_manual import METHOD as MANUAL_PAYWAY_METHOD, is_manual_payway, build_manual_payment, bank_reference_key
 from utils.email_service import send_order_status_email
 from utils.telegram_service import notify_payment_paid, notify_new_order
 from api.websocket_api import manager
@@ -314,7 +316,7 @@ def is_online_bakong_payment(order: dict[str, Any]) -> bool:
 
 
 def should_wait_for_online_payment(order: dict[str, Any]) -> bool:
-    return is_online_bakong_payment(order) and not is_paid_payment(order)
+    return (is_online_bakong_payment(order) or is_manual_payway(order)) and not is_paid_payment(order)
 
 
 def reserve_new_order_notification(order: dict[str, Any], source: str) -> bool:
@@ -1026,6 +1028,8 @@ def apply_failure_refund_side_effects(
     refunded_by: str,
     note: str = "",
 ) -> dict[str, Any]:
+    if is_manual_payway(order):
+        raise HTTPException(409, "PayWay refunds require a real bank refund and separate reconciliation; no automatic refund was made.")
     if order.get("delivery_failure_refunded_at") or str(order.get("payment_status") or "").lower() == "refunded":
         return {
             "delivery_failure_admin_status": "Refunded",
@@ -1150,6 +1154,8 @@ def list_orders(
 
     rows = list(db.orders.find(query).sort("created_at", DESCENDING))
 
+    if role not in {"admin", "customer"}:
+        rows = [row for row in rows if not (is_manual_payway(row) and not is_paid_payment(row))]
     for row in rows:
         attach_order_details(row)
 
@@ -1250,29 +1256,43 @@ def list_driver_orders(driver_id: str, current_user: dict[str, Any] = Depends(ge
     }
 
 
+def require_manual_order_access(order, current_user):
+    if not is_manual_payway(order):
+        return
+    if not current_user:
+        raise HTTPException(401, "Please sign in to view payment instructions.")
+    user_id = str(current_user.get("_id") or "")
+    role = normalize_role(current_user.get("role_name"))
+    if user_id == str(order.get("user_id") or "") or role == "admin":
+        return
+    if is_paid_payment(order) and (role in {"restaurant", "restaurant owner", "staff"} or
+            (role in {"delivery", "delivery staff", "driver"} and order_driver_id(order) == user_id)):
+        return
+    raise HTTPException(403, "You cannot access this PayWay order.")
+
+
 @router.get("/code/{order_code}")
-def get_order_by_code(order_code: str) -> dict[str, Any]:
+def get_order_by_code(order_code: str, current_user: dict | None = Depends(get_optional_user)) -> dict[str, Any]:
     db = get_db()
 
     order = db.orders.find_one({"order_code": order_code})
     if not order:
         raise HTTPException(status_code=404, detail="Order not found")
 
-    order_id = str(order["_id"])
+    require_manual_order_access(order, current_user)
     attach_order_details(order)
 
-    return {
-        "success": True,
-        "order": serialize_doc(order),
-    }
+    return {"success": True, "order": serialize_doc(order)}
 
 
 @router.get("/{order_id}")
-def get_order(order_id: str) -> dict[str, Any]:
-    return {
-        "success": True,
-        "order": get_order_with_items(order_id),
-    }
+def get_order(order_id: str, current_user: dict | None = Depends(get_optional_user)) -> dict[str, Any]:
+    order = get_db().orders.find_one({"_id": order_id})
+    if not order:
+        raise HTTPException(404, "Order not found")
+    require_manual_order_access(order, current_user)
+    attach_order_details(order)
+    return {"success": True, "order": serialize_doc(order)}
 
 
 def create_order_transaction_body(
@@ -1386,6 +1406,15 @@ def create_order_transaction_body(
     )
 
     normalized_payment_method = str(payload.payment_method or "").strip()
+    if normalized_payment_method.casefold() == MANUAL_PAYWAY_METHOD.casefold():
+        normalized_payment_method = MANUAL_PAYWAY_METHOD
+        if not payload.user_id:
+            raise HTTPException(400, "Log in to pay by ABA PayWay Link.")
+        if final_total <= 0:
+            raise HTTPException(400, "Choose another payment method for a zero-total order.")
+        if db.orders.find_one({"user_id": payload.user_id, "payment_method": MANUAL_PAYWAY_METHOD,
+                               "status": "Pending", "payment_status": "Pending"}):
+            raise HTTPException(409, "You already have a pending PayWay order. Open History to pay or contact the store before creating another.")
     payment_status = payload.payment_status
     pay_on_delivery_qr = is_pay_on_delivery_qr(payload.payment_method, normalized_order_type)
 
@@ -1417,7 +1446,7 @@ def create_order_transaction_body(
             raise HTTPException(status_code=400, detail="Wallet balance or points is required")
 
         payment_status = "Paid" if final_total <= 0 else "Pending"
-    elif normalized_payment_method == "Bakong" or pay_on_delivery_qr:
+    elif normalized_payment_method in {"Bakong", MANUAL_PAYWAY_METHOD} or pay_on_delivery_qr:
         payment_status = "Pending"
 
     loyalty_points_pending = loyalty_points_per_order(db) if payload.user_id else 0
@@ -1459,6 +1488,8 @@ def create_order_transaction_body(
 
     if normalized_payment_method == "Bakong":
         order_doc["payment"] = build_bakong_payment(order_code, final_total, strict_online=True)
+    elif normalized_payment_method == MANUAL_PAYWAY_METHOD:
+        order_doc["payment"] = build_manual_payment(final_total)
     elif pay_on_delivery_qr:
         order_doc["payment"] = build_bakong_payment(order_code, final_total)
         order_doc["payment"]["provider"] = "Pay on Delivery QR"
@@ -1551,6 +1582,16 @@ def create_order_transaction_body(
         "created_at": now_iso(),
     })
     if should_wait_for_online_payment(order_doc):
+        if is_manual_payway(order_doc):
+            add_order_realtime_tasks(
+                background_tasks, order_doc,
+                dashboard_type="manual_payment_pending",
+                dashboard_title="ABA PayWay: waiting for manual verification",
+                dashboard_message=f"Order {order_code} needs bank payment verification.",
+                customer_type="payment_pending", customer_title="Payment pending",
+                customer_message="PayWay Link payment requires admin verification.",
+                dashboard_roles=["admin"],
+            )
         return {
             "success": True,
             "message": "Order created successfully. Restaurant will be notified after payment is confirmed.",
@@ -1616,6 +1657,8 @@ def update_order_status(
     if not order:
         raise HTTPException(status_code=404, detail="Order not found")
 
+    if is_manual_payway(order) and (not is_paid_payment(order) or payload.status == "Cancelled"):
+        raise HTTPException(409, "Verify PayWay payment first. Use the manual PayWay cancellation/refund process.")
     if order["status"] == "Cancelled":
         raise HTTPException(
             status_code=400,
@@ -1777,6 +1820,8 @@ def accept_delivery_order(
     order = db.orders.find_one({"_id": order_id})
     if not order:
         raise HTTPException(status_code=404, detail="Order not found")
+    if is_manual_payway(order) and not is_paid_payment(order):
+        raise HTTPException(409, "PayWay payment is not verified")
     if str(order.get("order_type", "")).strip().lower() != "delivery":
         raise HTTPException(status_code=400, detail="Only delivery orders can be accepted")
 
@@ -2002,6 +2047,8 @@ def mark_delivery_failed(
     order = db.orders.find_one({"_id": order_id})
     if not order:
         raise HTTPException(status_code=404, detail="Order not found")
+    if is_manual_payway(order) and not is_paid_payment(order):
+        raise HTTPException(409, "PayWay payment is not verified")
     if not is_delivery_order_doc(order):
         raise HTTPException(status_code=400, detail="Only delivery orders can be marked failed")
 
@@ -2393,6 +2440,8 @@ def update_payment_status(
     if not order:
         raise HTTPException(status_code=404, detail="Order not found")
 
+    if is_manual_payway(order):
+        raise HTTPException(409, "Use the admin PayWay verification action.")
     update_data: dict[str, Any] = {
         "payment_status": payload.payment_status,
         "updated_at": now_iso(),
@@ -2462,6 +2511,8 @@ def cancel_order(order_id: str, background_tasks: BackgroundTasks, current_user:
     if str(order.get("user_id") or "") != str(current_user.get("_id") or "") and normalize_role(current_user.get("role_name")) not in {"admin", "restaurant", "staff"}:
         raise HTTPException(status_code=403, detail="You cannot cancel this order")
 
+    if is_manual_payway(order):
+        raise HTTPException(409, "Contact the store to cancel this PayWay order after checking bank payment.")
     if order["status"] == "Cancelled":
         raise HTTPException(
             status_code=400,
@@ -2513,6 +2564,8 @@ def delete_order(order_id: str) -> dict[str, Any]:
     if not order:
         raise HTTPException(status_code=404, detail="Order not found")
 
+    if is_manual_payway(order):
+        raise HTTPException(409, "Keep PayWay orders for payment reconciliation.")
     db.order_items.delete_many({"order_id": order_id})
     db.orders.delete_one({"_id": order_id})
 
@@ -2520,3 +2573,82 @@ def delete_order(order_id: str) -> dict[str, Any]:
         "success": True,
         "message": "Order deleted successfully",
     }
+
+
+@router.post("/{order_id}/payway-manual-confirm")
+def confirm_manual_payway(
+    order_id: str, payload: ManualPayWayConfirm, background_tasks: BackgroundTasks,
+    admin: dict = Depends(require_admin),
+) -> dict[str, Any]:
+    if not payload.bank_receipt_verified:
+        raise HTTPException(400, "Check the actual bank deposit before confirming.")
+    try:
+        ref_key = bank_reference_key(payload.bank_reference)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+
+    def settle():
+        db = get_db()
+        order = db.orders.find_one({"_id": order_id})
+        if not order or not is_manual_payway(order):
+            raise HTTPException(404, "Manual PayWay order not found")
+        existing = db.payment_webhooks.find_one({"_id": ref_key})
+        if existing:
+            if existing.get("order_id") == order_id and is_paid_payment(order):
+                if payload.received_khr != int(existing.get("amount_khr") or 0):
+                    raise HTTPException(400, "Received amount does not match.")
+                return order, False
+            raise HTTPException(409, "This bank reference was already used.")
+        if order.get("status") != "Pending" or order.get("payment_status") != "Pending":
+            raise HTTPException(409, "Order is no longer awaiting payment.")
+        expected = int((order.get("payment") or {}).get("amount_khr") or 0)
+        if expected <= 0 or payload.received_khr != expected:
+            raise HTTPException(400, "Received KHR must exactly match the stored order amount.")
+        now = now_iso()
+        db.payment_webhooks.insert_one({
+            "_id": ref_key, "transaction_id": ref_key, "order_id": order_id,
+            "order_code": order["order_code"], "amount": order["total"],
+            "currency": "KHR", "amount_khr": expected, "status": "MANUALLY_VERIFIED",
+            "created_at": now, "verified_by": str(admin.get("_id") or ""),
+        })
+        db.orders.update_one({"_id": order_id, "payment_status": "Pending"}, {"$set": {
+            "payment_status": "Paid", "payment.payment_status": "Paid",
+            "payment.paid_at": now, "payment.manual_verified_by": str(admin.get("_id") or ""),
+            "updated_at": now,
+        }})
+        write_order_audit(db, order_id, "payway_manually_verified", actor_role="Admin",
+                          actor_id=str(admin.get("_id") or ""), message="Admin verified PayWay bank receipt.",
+                          details={"amount_khr": expected, "currency": "KHR"})
+        db.notifications.insert_one({
+            "_id": generate_object_id(), "user_id": order.get("user_id"), "order_id": order_id,
+            "title": "Payment verified", "message": f"ABA PayWay payment for {order['order_code']} was verified by admin.",
+            "is_read": 0, "created_at": now,
+        })
+        return db.orders.find_one({"_id": order_id}), True
+
+    order, changed = run_in_transaction(settle)
+    if changed:
+        dispatch_new_order_notifications(background_tasks, order, source="manual_payway_verified")
+        background_tasks.add_task(notify_payment_paid, order_id, "manual_payway_verified")
+    return {"success": True, "order": get_order_with_items(order_id)}
+
+
+@router.post("/{order_id}/payway-manual-cancel")
+def cancel_manual_payway(
+    order_id: str, payload: ManualPayWayCancel, admin: dict = Depends(require_admin),
+) -> dict[str, Any]:
+    if not payload.no_payment_verified:
+        raise HTTPException(400, "Verify there is no bank deposit before cancelling.")
+    def cancel():
+        order = get_db().orders.find_one({"_id": order_id})
+        if not order or not is_manual_payway(order):
+            raise HTTPException(404, "Manual PayWay order not found")
+        if order.get("status") != "Pending" or order.get("payment_status") != "Pending":
+            raise HTTPException(409, "Only unpaid pending orders can be cancelled here.")
+        db = get_db()
+        apply_cancel_side_effects(db, order, order_id, cancelled_by="Admin")
+        db.orders.update_one({"_id": order_id}, {"$set": {
+            "payment_status": "Cancelled", "payment.payment_status": "Cancelled",
+        }})
+    run_in_transaction(cancel)
+    return {"success": True, "order": get_order_with_items(order_id)}

@@ -16,6 +16,7 @@ from pydantic import BaseModel
 from config import BAKONG_TOKEN, BAKONG_WEBHOOK_SECRET, TELEGRAM_BOT_USERNAME, TELEGRAM_ENABLED
 from database.database import get_db, now_iso, serialize_doc
 from api.order_api import dispatch_new_order_notifications, bakong_online_configured
+from utils.payway_manual import is_manual_payway
 from utils.telegram_service import notify_payment_paid
 
 
@@ -112,6 +113,8 @@ def check_bakong_payment(
     if not order:
         raise HTTPException(status_code=404, detail="Order not found")
 
+    if is_manual_payway(order):
+        raise HTTPException(409, "This is a manually verified PayWay payment, not Bakong.")
     paid = order.get("payment_status") == "Paid"
     bakong_status = "PAID" if paid else "UNPAID"
     check_error = None
@@ -213,6 +216,8 @@ async def bakong_webhook(
         if not order:
             raise HTTPException(status_code=404, detail="Order not found")
 
+        if is_manual_payway(order):
+            raise HTTPException(409, "This order uses manual PayWay verification.")
         expected_amount = round(float(order.get("total") or 0), 2)
         if round(float(payload.amount or 0), 2) != expected_amount:
             raise HTTPException(status_code=400, detail="Webhook amount does not match the order total")

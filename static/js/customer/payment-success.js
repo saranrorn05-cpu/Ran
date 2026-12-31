@@ -197,7 +197,7 @@ function canReviewOrder(order) {
 }
 
 function canCancelOrder(order) {
-    return normalizeStatus(order?.status) === "Pending";
+    return normalizeStatus(order?.status) === "Pending" && order?.payment_method !== "ABA PayWay Link";
 }
 
 function renderCancelButton(order) {
@@ -376,6 +376,24 @@ function renderOrder(order) {
     currentOrder = order;
     const isPaid = String(order.payment_status || "").toLowerCase() === "paid";
     const isBakong = String(order.payment_method || "").toLowerCase() === "bakong";
+    const manual = order.payment_method === "ABA PayWay Link";
+    const manualPending = manual && !isPaid && order.status === "Pending" && order.payment_status === "Pending";
+    const panel = document.querySelector("#manualPayWayPanel");
+    const payment = order.payment || {};
+    if (panel) {
+        const validLink = manualPending && payment.payment_url === "https://link.payway.com.kh/ABAPAYJz615878F" && Number(payment.amount_khr) > 0;
+        panel.hidden = !validLink;
+        if (validLink) {
+            document.querySelector("#manualPayWayAmount").textContent = `${Number(payment.amount_khr).toLocaleString("en-US")} KHR`;
+            document.querySelector("#manualPayWayRate").textContent = `1 USD = ${Number(payment.rate_khr_per_usd).toLocaleString("en-US")} KHR · Store rate`;
+            document.querySelector("#manualPayWayOrder").textContent = `Order: ${order.order_code}`;
+            document.querySelector("#manualPayWayOpen").href = payment.payment_url;
+        }
+    }
+    const trackingPanel = document.querySelector(".order-tracking-panel");
+    if (trackingPanel) trackingPanel.hidden = manualPending;
+    const animation = document.querySelector(".payment-success-animation");
+    if (animation) animation.hidden = manualPending || (manual && order.status === "Cancelled");
     const successTitle = document.querySelector("#successTitle");
     const successKicker = document.querySelector("#successKicker");
 
@@ -384,6 +402,15 @@ function renderOrder(order) {
     document.querySelector("#successMessage").textContent = isPaid
         ? `Order ${order.order_code} has been paid successfully. Thank you for your purchase.`
         : `Order ${order.order_code} has been placed successfully. Payment will be collected on delivery.`;
+    if (manualPending) {
+        successTitle.textContent = "រង់ចាំការទូទាត់ / Payment pending";
+        successKicker.textContent = "ABA PayWay Link";
+        document.querySelector("#successMessage").textContent = "Order " + order.order_code + " បានរក្សាទុក។ សូមបង់តាម Link និងរង់ចាំ Admin ផ្ទៀងផ្ទាត់ការទូទាត់។";
+    } else if (manual && order.status === "Cancelled") {
+        successTitle.textContent = "Order cancelled";
+        successKicker.textContent = "Cancelled";
+        document.querySelector("#successMessage").textContent = "កុំបង់ប្រាក់សម្រាប់ Order ដែលលុបចោល។ បើបានបង់ សូមទាក់ទងហាង។";
+    }
     document.querySelector("#successOrderCode").textContent = order.order_code || "-";
     document.querySelector("#successDeliveryFee").textContent = Number(order.delivery_fee || 0) > 0 ? money(order.delivery_fee) : "Free";
     const tipAmount = Number(order.tip_amount || 0);
@@ -450,7 +477,7 @@ async function fetchAndRenderOrder({ silent = false } = {}) {
         if (!silent) {
             toast(error.message);
             document.querySelector("#successMessage").textContent =
-                "Payment completed. We could not load the receipt details right now.";
+                "We could not load this order. Sign in and use History to review it.";
             document.querySelector("#successItems").innerHTML =
                 `<div class="empty">Use History to review your recent orders.</div>`;
         }
@@ -470,7 +497,7 @@ async function loadPaymentSuccess() {
 
     if (!orderId) {
         document.querySelector("#successMessage").textContent =
-            "Payment completed, but no order id was provided for the receipt.";
+            "No order ID was provided. Use History to review your orders.";
         document.querySelector("#successItems").innerHTML =
             `<div class="empty">Use History to review your recent orders.</div>`;
         document.querySelector("#orderTrackingCurrent").textContent =
@@ -634,7 +661,7 @@ async function tryPlayConfirmationOnce() {
     }
 }
 function renderOrderConfirmation(order) {
-    const valid = order && order.order_code && !["cancelled", "delivery failed", "failed"].includes(String(order.status || "").toLowerCase());
+    const valid = order && order.order_code && !(order.payment_method === "ABA PayWay Link" && order.payment_status !== "Paid") && !["cancelled", "delivery failed", "failed"].includes(String(order.status || "").toLowerCase());
     validConfirmationOrder = valid ? String(order.id || order._id || currentOrderId || "") : "";
     const caption = document.querySelector("#orderConfirmationKhmer");
     if (caption) {

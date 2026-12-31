@@ -864,6 +864,10 @@ function renderCheckoutSummary() {
     if (totalNode) totalNode.textContent = money(total);
     const confirmTotal = document.querySelector("#checkoutConfirmTotal");
     if (confirmTotal) confirmTotal.textContent = money(total);
+    const paywayPreview = document.querySelector("#paywayPreview");
+    if (paywayPreview) paywayPreview.textContent = getCheckoutPaymentTiming() === "payway"
+        ? `ត្រូវបង់ ${Math.round(total * 4050).toLocaleString("en-US")} KHR · 1 USD = 4,050 KHR`
+        : "1 USD = 4,050 KHR (store rate)";
     syncCheckoutModeFields();
     renderFreeDeliveryPassBox();
     renderWalletSummary();
@@ -2313,7 +2317,7 @@ function updateCheckoutPaymentChoice() {
     const timing = getCheckoutPaymentTiming();
     const methodInput = document.querySelector("#checkoutPaymentMethod");
     if (methodInput) {
-        methodInput.value = timing === "now" ? "Bakong" : timing === "wallet" ? "Wallet" : deliveryCheckout ? "Pay on Delivery QR" : "Cash";
+        methodInput.value = timing === "now" ? "Bakong" : timing === "payway" ? "ABA PayWay Link" : timing === "wallet" ? "Wallet" : deliveryCheckout ? "Pay on Delivery QR" : "Cash";
     }
     if (timing !== "now") hideBakongPayment();
     renderCheckoutSummary();
@@ -2741,6 +2745,10 @@ async function placeOrder() {
             return;
         }
         clearCheckoutCart();
+        if (data.order?.payment_method === "ABA PayWay Link") {
+            openPaymentSuccess(data.order);
+            return;
+        }
         await loadWallet();
         await loadOrders();
         openPaymentSuccess(data.order);
@@ -3488,7 +3496,11 @@ async function init() {
                 notice.textContent = "KHQR: ពិនិត្យទំនិញ បំពេញព័ត៌មាន រួចចុចបញ្ជាទិញ។ / Review your order and confirm to generate the QR.";
                 try {
                     const available = await api("/payments/bakong/availability");
-                    if (!available.configured) notice.textContent = "KHQR មិនទាន់អាចប្រើបាន។ សូមទាក់ទងហាង ឬជ្រើសវិធីផ្សេង។ / KHQR is unavailable. Contact the store or choose another method.";
+                    if (!available.configured) {
+                        const manual = document.querySelector("#checkoutForm input[name='payment_timing'][value='payway']");
+                        if (manual) { manual.checked = true; updateCheckoutPaymentChoice(); }
+                        notice.textContent = "KHQR ស្វ័យប្រវត្តិមិនទាន់មាន។ អាចបង់តាម ABA PayWay Link ជាបណ្ដោះអាសន្ន ដោយ Admin ផ្ទៀងផ្ទាត់។ / Manual PayWay Link available.";
+                    }
                 } catch (_) {
                     notice.textContent = "មិនអាចពិនិត្យ KHQR បាន។ / Cannot check KHQR availability.";
                 }

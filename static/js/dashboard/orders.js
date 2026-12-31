@@ -75,6 +75,8 @@ function renderOrderTable() {
                         nextLabel = "បញ្ជូនអ្នកដឹក";
                     }
 
+                    const manualPending = order.payment_method === "ABA PayWay Link" && order.payment_status === "Pending" && order.status === "Pending";
+                    if (manualPending) next = "";
                     return `
                     <tr>
                         <td><strong>${escapeHtml(order.order_code || order.id)}</strong><br><span>${escapeHtml(order.order_type || "-")}</span></td>
@@ -93,6 +95,9 @@ function renderOrderTable() {
                                     ? `<button class="status-btn" type="button" data-direct-status="${escapeHtml(order.id)}" data-next-status="${next}">${nextLabel}</button>`
                                     : `<span class="muted-cell">-</span>`
                                 }
+                                ${manualPending && normalizeRole(state.user?.role_name) === "admin" ? `
+                                    <button class="status-btn" type="button" data-payway-verify="${escapeHtml(order.id)}" data-khr="${Number(order.payment?.amount_khr || 0)}">Verify ABA ${Number(order.payment?.amount_khr || 0).toLocaleString("en-US")} KHR</button>
+                                    <button class="ghost-btn" type="button" data-payway-cancel="${escapeHtml(order.id)}">Cancel unpaid</button>` : ""}
                                 <button class="ghost-btn" type="button" data-view-order="${escapeHtml(order.id)}">Details</button>
                             </div>
                         </td>
@@ -228,6 +233,28 @@ function wireOrdersEvents() {
         renderOrderTable();
     });
     document.body.addEventListener("click", (event) => {
+        const verify = event.target.closest("button[data-payway-verify]");
+        if (verify) {
+            const reference = window.prompt("Open your bank statement and enter the actual received transaction reference.");
+            if (!reference) return;
+            const amount = window.prompt(`Enter the actual received KHR (expected ${verify.dataset.khr}).`);
+            if (!amount || !/^\d+$/.test(amount)) return;
+            if (!window.confirm("Confirm you independently checked the bank deposit, identified this order, and the amount matches?")) return;
+            verify.disabled = true;
+            api(`/orders/${encodeURIComponent(verify.dataset.paywayVerify)}/payway-manual-confirm`, {
+                method: "POST", body: JSON.stringify({bank_reference: reference, received_khr: Number(amount), bank_receipt_verified: true})
+            }).then(() => refreshOrdersTable()).catch(error => toast(error.message)).finally(() => { verify.disabled = false; });
+            return;
+        }
+        const cancel = event.target.closest("button[data-payway-cancel]");
+        if (cancel) {
+            if (!window.confirm("Cancel only after confirming no bank payment was received and the customer will not pay this cancelled order.")) return;
+            cancel.disabled = true;
+            api(`/orders/${encodeURIComponent(cancel.dataset.paywayCancel)}/payway-manual-cancel`, {
+                method: "POST", body: JSON.stringify({no_payment_verified: true})
+            }).then(() => refreshOrdersTable()).catch(error => toast(error.message)).finally(() => { cancel.disabled = false; });
+            return;
+        }
         const viewButton = event.target.closest("button[data-view-order]");
         if (viewButton) {
             openOrderDetail(viewButton.dataset.viewOrder);

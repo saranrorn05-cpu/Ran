@@ -556,6 +556,7 @@
         }
 
         function canCancelHistoryOrder(order) {
+            if (order?.payment_method === "ABA PayWay Link") return false;
             return String(order.status || "") === "Pending";
         }
 
@@ -783,7 +784,7 @@
                             ${canCancelHistoryOrder(order) ? `<button class="history-action-btn danger" type="button" data-cancel-order="${escapeHtml(orderId)}"><i class="fas fa-ban" aria-hidden="true"></i> Cancel</button>` : ""}
                             <button class="history-action-btn" type="button" data-print-invoice="${escapeHtml(orderId)}"><i class="fas fa-print" aria-hidden="true"></i> Invoice</button>
                             ${canReviewHistoryOrder(order) ? `<a class="history-action-btn" href="/review.html?order_id=${encodeURIComponent(orderId)}"><i class="fas fa-star" aria-hidden="true"></i> Rating</a>` : ""}
-                            <a class="history-track-link" href="/payment-success.html?order_id=${encodeURIComponent(orderId)}"><i class="fas fa-location-dot" aria-hidden="true"></i> តាមដាន</a>
+                            <a class="history-track-link" href="/payment-success.html?order_id=${encodeURIComponent(orderId)}"><i class="fas fa-location-dot" aria-hidden="true"></i> ${order.payment_method === "ABA PayWay Link" && order.status === "Pending" && order.payment_status === "Pending" ? "បង់ប្រាក់ / Pay" : "តាមដាន"}</a>
                         </div>
                     </div>
                 </article>

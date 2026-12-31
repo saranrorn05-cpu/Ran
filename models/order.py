@@ -71,3 +71,13 @@ class DeliveryFailureAdminActionRequest(BaseModel):
 
 class PaymentStatusUpdate(BaseModel):
     payment_status: str
+
+
+class ManualPayWayConfirm(BaseModel):
+    bank_reference: str = Field(min_length=4, max_length=100)
+    received_khr: int = Field(gt=0, strict=True)
+    bank_receipt_verified: bool = False
+
+
+class ManualPayWayCancel(BaseModel):
+    no_payment_verified: bool = False

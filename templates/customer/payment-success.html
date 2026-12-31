@@ -60,8 +60,8 @@
                     <dotlottie-wc src="https://lottie.host/67a7e777-08e0-4ed7-ad40-c7fd69dab0a8/0if2VRsLqZ.json" style="width: 300px;height: 300px" autoplay loop></dotlottie-wc>
                 </div>
                 <div class="payment-success-copy">
-                    <span id="successKicker" class="success-kicker">Payment Successfully</span>
-                    <h1 id="successTitle">Your order is paid.</h1>
+                    <span id="successKicker" class="success-kicker">Order details</span>
+                    <h1 id="successTitle">Loading order...</h1>
                     <p id="successMessage">We are loading your purchase details.</p>
                     <p id="orderConfirmationKhmer" lang="km" hidden style="font-size:15px;line-height:1.8;color:#166534;font-weight:700;margin:10px 0 0;"></p>
                     <div class="payment-success-actions">
@@ -75,6 +75,17 @@
                 </div>
             </section>
 
+            <section id="manualPayWayPanel" class="payment-summary-panel" hidden style="margin:18px 0;padding:20px;border:1px solid #bfdbfe;border-radius:16px;background:#eff6ff;color:#172554;text-align:center;" aria-label="ABA PayWay payment">
+                <h2>ABA PayWay Link</h2>
+                <p>អ្នកទទួល: RORN SARAN · រង់ចាំផ្ទៀងផ្ទាត់ / Awaiting manual verification</p>
+                <p><strong id="manualPayWayAmount" style="font-size:1.8rem;"></strong></p>
+                <p id="manualPayWayRate"></p>
+                <p id="manualPayWayOrder"></p>
+                <p>បញ្ចូលចំនួន KHR ខាងលើនៅលើ ABA Link។ ក្រោយបង់រួច រក្សាទុក Bank Ref និងលេខ Order ទាក់ទងហាង 087 515 222។ កុំបង់ម្ដងទៀត ប្រសិនបើបានបង់រួច។</p>
+                <a id="manualPayWayOpen" class="primary-action" target="_blank" rel="noopener noreferrer" style="display:inline-flex;justify-content:center;padding:14px 24px;">បើក ABA PayWay / Pay in KHR</a>
+                <p><a href="/contact.html">ទាក់ទងហាង / Contact store</a></p>
+                <small>Payment Link only. Admin confirms the actual bank receipt before the order is prepared. This is not automatic KHQR.</small>
+            </section>
             <section class="order-tracking-panel" aria-label="តាមដានការបញ្ជាទិញ">
                 <div class="success-section-head">
                     <span>តាមដានការបញ្ជាទិញ</span>
@@ -111,7 +122,7 @@
                 <article class="payment-summary-panel">
                     <div class="success-section-head">
                         <span>Receipt</span>
-                        <strong id="paymentStatusBadge" class="payment-status paid">Paid</strong>
+                        <strong id="paymentStatusBadge" class="payment-status">Loading</strong>
                     </div>
                     <dl class="receipt-list">
                         <div>
@@ -210,7 +221,7 @@
     </footer>
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
-    <script src="/static/js/customer/payment-success.js?v=voice-km-single-5"></script>
+    <script src="/static/js/customer/payment-success.js?v=payway-manual-1"></script>
     <script src="/static/js/customer/delivery-arrival-alert.js?v=arrival-tip-1"></script>
 
     <script src="/static/js/customer/store-language.js?v=2" defer></script>
