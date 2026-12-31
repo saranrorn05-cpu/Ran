@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field
 
 from config import UPLOADS_DIR
 from api.settings_api import app_setting_float
-from database.database import generate_object_id, get_db, now_iso, serialize_doc
+from database.database import generate_object_id, get_db, now_iso, serialize_doc, run_in_transaction
 
 
 router = APIRouter(prefix="/api/users", tags=["users"])
@@ -117,31 +117,17 @@ def get_wallet(user_id: str) -> dict[str, Any]:
 
 @router.post("/{user_id}/wallet/top-up", dependencies=[Depends(require_owner_or_roles("admin"))])
 def top_up_wallet(user_id: str, payload: WalletTopUpRequest) -> dict[str, Any]:
-    db = get_db()
-    user = db.users.find_one({"_id": user_id})
-    if not user:
-        raise HTTPException(status_code=404, detail="User not found")
-    amount = round(float(payload.amount), 2)
-    db.users.update_one(
-        {"_id": user_id},
-        {
-            "$inc": {"wallet_balance": amount},
-            "$set": {"updated_at": now_iso()},
-        },
-    )
-    db.wallet_transactions.insert_one({
-        "_id": generate_object_id(),
-        "user_id": user_id,
-        "type": "top_up",
-        "amount": amount,
-        "description": "Wallet top-up",
-        "created_at": now_iso(),
-    })
-    return wallet_summary(db, user_id)
+    # The former direct balance mutation accepted an amount without any bank
+    # settlement. Fail closed until a verified bank top-up integration exists.
+    raise HTTPException(status_code=503, detail="Automatic Top Up is not available. Do not transfer money for wallet credit.")
 
 
 @router.post("/{user_id}/wallet/redeem-points", dependencies=[Depends(require_owner_or_roles("admin"))])
 def redeem_points(user_id: str, payload: PointsRedeemRequest) -> dict[str, Any]:
+    return run_in_transaction(lambda: _redeem_points(user_id, payload))
+
+
+def _redeem_points(user_id: str, payload: PointsRedeemRequest) -> dict[str, Any]:
     db = get_db()
     user = db.users.find_one({"_id": user_id})
     if not user:
@@ -177,12 +163,16 @@ def redeem_points(user_id: str, payload: PointsRedeemRequest) -> dict[str, Any]:
 
 @router.post("/{user_id}/free-delivery-pass", dependencies=[Depends(require_owner_or_roles("admin"))])
 def buy_free_delivery_pass(user_id: str) -> dict[str, Any]:
+    return run_in_transaction(lambda: _buy_free_delivery_pass(user_id))
+
+
+def _buy_free_delivery_pass(user_id: str) -> dict[str, Any]:
     db = get_db()
     user = db.users.find_one({"_id": user_id})
     if not user:
         raise HTTPException(status_code=404, detail="User not found")
 
-    price = round(app_setting_float(db, "monthly_free_delivery_price", 5.0), 2)
+    price = max(0.0, round(app_setting_float(db, "monthly_free_delivery_price", 5.0), 2))
     min_order = round(app_setting_float(db, "monthly_free_delivery_min_order", 10.0), 2)
     balance = round(float(user.get("wallet_balance") or 0), 2)
     if balance < price:
